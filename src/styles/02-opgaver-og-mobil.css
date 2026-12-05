@@ -470,3 +470,15 @@
     width: 96vw;
   }
 }
+
+/* Udviklersiden ?film=1 (5. december 2026). */
+.film-kort {
+  border-top: 2px solid var(--blaek-lys);
+  padding-top: 0.75rem;
+  margin-top: 1.25rem;
+}
+.film-trin {
+  margin: 0.5rem 0 0.75rem;
+  padding-left: 1.5rem;
+  line-height: 1.5;
+}
