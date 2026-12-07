@@ -29,7 +29,7 @@ Warm, faded colours like an old photograph: warm browns, cream paper, muted gree
 A quiet, gentle childhood memory seen from a child's point of view. Calm and a little melancholic, never scary.
 Absolutely no text, letters, numbers or symbols anywhere. Writing on paper is shown only as short unreadable grey strokes.
 No faces of adults: adults are only hands, sleeves or a dark silhouette. No logos, no watermark.
-Keep the green notebook, the small shadow creature and the child's blue sleeves exactly as in the attached reference sheet.
+Keep the green notebook, the small shadow creature and the child's blue sleeves exactly as in the reference sheet, but only show the notebook or the shadow creature if the scene below names them. Pencil writing is only short straight grey dashes, never handwriting or loops.
 ```
 
 ## Stilark (laves først, uden STIL foran)
