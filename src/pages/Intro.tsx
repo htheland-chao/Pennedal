@@ -1,19 +1,19 @@
-import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type MouseEvent } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState, type MouseEvent } from 'react';
 import { t, type TekstId } from '../content';
 import { tegnkortTilLerred } from '../game/pixel/lerred';
 import {
-  INTRO_B,
-  INTRO_H,
   STUDIE_MAERKE,
   tegnKaelder,
   tegnLand,
   tegnMaane,
   tegnRegn,
+  tegnSkuffefront,
   tegnVaerelse,
 } from '../game/pixel/intro';
 import { useApp } from '../components/Kontekst';
 import { LaesOpKnap, type Del } from '../components/Tekst';
 import { TrailerKlip, type KlipId } from './intro/IntroTrailer';
+import { KaelderLiv, LandLiv, pos, VaerelsesLiv } from './intro/IntroLiv';
 
 const KLIP: SceneId[] = ['steder', 'bane', 'venner', 'kamp'];
 /** Scener, der viser det samme billede, beholder det, så zoom og regn fortsætter uden et klip. */
@@ -66,7 +66,7 @@ const PAUSE_MS = 1500;
 /** Studiets navn står så længe. */
 const STUDIE_MS = 4000;
 
-type Billeder = Record<'aaben' | 'lukket' | 'regn' | 'land' | 'kaelder' | 'maerke' | 'm1' | 'm2' | 'm3', string>;
+type Billeder = Record<'aaben' | 'lukket' | 'regn' | 'land' | 'kaelder' | 'front' | 'maerke' | 'm1' | 'm2' | 'm3', string>;
 
 let cache: Billeder | null | undefined;
 /** Tegner alle billeder én gang. I et miljø uden canvas (fx enhedstests) bliver det null, og introen viser kun tekst. */
@@ -80,6 +80,7 @@ function hentBilleder(): Billeder | null {
       regn: url(tegnRegn()),
       land: url(tegnLand()),
       kaelder: url(tegnKaelder()),
+      front: url(tegnSkuffefront()),
       maerke: url(tegnkortTilLerred(STUDIE_MAERKE)),
       m1: url(tegnMaane(9, '#f3ead2')),
       m2: url(tegnMaane(5, '#f0c45a')),
@@ -90,14 +91,6 @@ function hentBilleder(): Billeder | null {
   }
   return cache;
 }
-
-/** Placering i procent af billedet (320 x 180), så alt skalerer med skærmen. */
-const pos = (x: number, y: number, w?: number, h?: number): CSSProperties => ({
-  left: `${(x / INTRO_B) * 100}%`,
-  top: `${(y / INTRO_H) * 100}%`,
-  ...(w !== undefined ? { width: `${(w / INTRO_B) * 100}%` } : {}),
-  ...(h !== undefined ? { height: `${(h / INTRO_H) * 100}%` } : {}),
-});
 
 function Maaner({ b }: { b: Billeder }) {
   return (
@@ -121,12 +114,14 @@ function Billede({ scene, b, mild }: { scene: SceneId; b: Billeder; mild: boolea
         <span className="intro-lag intro-vindue" style={pos(122, 22, 76, 66)}>
           <img className="intro-regn" src={b.regn} alt="" />
         </span>
+        <VaerelsesLiv lukket={scene === 'skuffe'} />
       </>
     );
   if (scene === 'kaelder' || scene === 'opgave' || scene === 'opgave2')
     return (
       <span className="intro-lag intro-zoom">
         <img className="intro-lag" src={b.kaelder} alt="" />
+        <KaelderLiv front={b.front} rasler={scene === 'kaelder' && !mild} />
         <span className="intro-lag intro-skuffelys" style={pos(137, 130, 24, 18)} />
         <span className="intro-lag intro-vignet" />
       </span>
@@ -136,6 +131,7 @@ function Billede({ scene, b, mild }: { scene: SceneId; b: Billeder; mild: boolea
       <span className={`intro-lag intro-pan${scene === 'moerke' ? ' falmer' : ''}`}>
         <img className="intro-lag" src={b.land} alt="" />
         <Maaner b={b} />
+        <LandLiv moerke={scene === 'moerke'} />
       </span>
       {scene === 'moerke' && <span className="intro-lag intro-skygge" />}
     </>
