@@ -72,6 +72,27 @@ export function tegnVaerelse(skuffeAaben: boolean): HTMLCanvasElement {
     felt(g, 154, 126, 56, 1, '#7a4e33');
     felt(g, 178, 133, 8, 2, '#c4ab7c');
   }
+  // Et tæppe under bordet.
+  for (let y = 165; y < 175; y++) for (let x = 110; x < 210; x++) felt(g, x, y, 1, 1, y === 165 || y === 174 || x === 110 || x === 209 ? '#4a2b1b' : (x >> 3) % 2 === (y >> 2) % 2 ? '#6b3f27' : '#7a2e1f');
+  // En stol til venstre for bordet.
+  felt(g, 64, 96, 4, 74, '#4a2b1b');
+  felt(g, 64, 96, 22, 4, '#6b3f27');
+  felt(g, 64, 132, 30, 5, '#6b3f27');
+  felt(g, 66, 104, 18, 2, '#4a3426');
+  felt(g, 66, 114, 18, 2, '#4a3426');
+  felt(g, 88, 137, 4, 33, '#4a2b1b');
+  // Papirer, et blækhus og en bordlampe. Lampens lys er et eget lag (CSS), så det kan blafre.
+  felt(g, 132, 109, 22, 3, '#d9d2bd');
+  felt(g, 134, 108, 20, 2, '#f3ead2');
+  for (let x = 137; x < 151; x += 4) felt(g, x, 108, 2, 1, '#a7aab8');
+  felt(g, 186, 106, 6, 6, '#28467c');
+  felt(g, 186, 106, 6, 1, '#698fc1');
+  felt(g, 188, 104, 2, 2, '#1b1b24');
+  felt(g, 208, 109, 12, 3, '#3a2a20');
+  felt(g, 213, 96, 2, 13, '#3a2a20');
+  felt(g, 206, 92, 14, 5, '#d9b56f');
+  felt(g, 206, 92, 14, 1, '#f0c45a');
+  felt(g, 208, 97, 10, 1, '#ffe9a8');
   // En blyant på bordet.
   felt(g, 112, 109, 14, 2, '#e5c03a');
   felt(g, 126, 109, 2, 2, '#f6d7c3');
@@ -178,11 +199,37 @@ export function tegnKaelder(): HTMLCanvasElement {
       felt(g, x, y, 20, 1, '#6b4a2b');
       felt(g, x + 8, y + 6, 4, 2, '#c4ab7c');
     }
+  // En pære i en ledning fra loftet. Lyset er et eget lag (CSS), så det kan blafre.
+  felt(g, 63, 0, 1, 40, '#4f4a57');
+  felt(g, 61, 40, 5, 3, '#3a2a20');
+  felt(g, 60, 43, 7, 6, '#f0c45a');
+  felt(g, 61, 49, 5, 2, '#d9b56f');
+  felt(g, 61, 44, 2, 2, '#ffe9a8');
+  // Gamle kasser med bøger til højre.
+  felt(g, 232, 122, 40, 28, '#6b4a2b');
+  felt(g, 232, 122, 40, 2, '#8a7656');
+  felt(g, 238, 130, 28, 1, '#4a3426');
+  felt(g, 240, 112, 30, 10, '#4a3426');
+  [['#7a2e1f', 4], ['#203a6b', 3], ['#2a5a40', 5], ['#603979', 4]].reduce((x, [f, w]) => {
+    felt(g, x, 104, w as number, 8, f as string);
+    return x + (w as number) + 1;
+  }, 243);
+  felt(g, 260, 110, 10, 2, '#8a7656');
   // Spindelvæv i hjørnet.
   for (let i = 0; i < 14; i++) felt(g, i, i, 1, 1, '#2a2f48');
   for (let i = 0; i < 10; i++) felt(g, i * 2, 4, 1, 1, '#2a2f48');
   // Støv på gulvet.
   for (let i = 0; i < 40; i++) felt(g, Math.floor(hash(i, 21) * INTRO_B), 152 + Math.floor(hash(i, 22) * 26), 1, 1, '#222222');
+  return c;
+}
+
+/** Forsiden af den skuffe, der hvisker, som eget lag, så den kan rasle i hele pixels. */
+export function tegnSkuffefront(): HTMLCanvasElement {
+  const c = lerred(20, 14);
+  const g = c.getContext('2d')!;
+  felt(g, 0, 0, 20, 14, '#6b3f27');
+  felt(g, 0, 0, 20, 1, '#6b4a2b');
+  felt(g, 8, 6, 4, 2, '#c4ab7c');
   return c;
 }
 
