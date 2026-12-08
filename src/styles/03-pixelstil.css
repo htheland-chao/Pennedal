@@ -40,12 +40,12 @@
 }
 
 body {
-  background-color: #1a2240;
+  background-color: #1a1e36;
   background-image:
     radial-gradient(circle, #ffe9a8 1px, transparent 1.6px),
     radial-gradient(circle, #c9dcf2 1px, transparent 1.6px),
     radial-gradient(circle, #f3ead2 0.8px, transparent 1.3px),
-    linear-gradient(#141a33, #1f2a4a 60%, #263257);
+    linear-gradient(#1a1e36, #2a2f48 60%, #2a2f48);
   background-size: 173px 151px, 229px 197px, 97px 113px, 100% 100%;
   background-position: 13px 29px, 71px 3px, 41px 61px, 0 0;
   background-attachment: fixed;
@@ -118,7 +118,7 @@ legend {
 }
 .knap-primaer {
   border-image-source: var(--knap-moerk);
-  color: #fbf7ec;
+  color: #f4efe0;
   background: none;
 }
 .knap:hover:not(:disabled) {
@@ -154,7 +154,7 @@ legend {
   border-radius: 0;
   border: 4px solid var(--blaek);
   box-shadow: inset 0 0 0 3px var(--guld-lys), 4px 4px 0 rgb(0 0 0 / 0.25);
-  background: #fbf7ec;
+  background: #f4efe0;
 }
 
 /* Spilfladen får samme træramme som vinduerne. */
@@ -269,7 +269,7 @@ input[type='range'] {
   font-size: 1.05rem;
   font-weight: 700;
   color: var(--blaek);
-  background: #fbf7ec;
+  background: #f4efe0;
   border: 3px solid var(--blaek);
   box-shadow: 0 3px 0 var(--blaek);
 }
@@ -367,7 +367,7 @@ input[type='range'] {
 
 /* Escape room: sedler, kodelås og taske. */
 .seddel {
-  background: #fbf6e8;
+  background: #f4efe0;
   border: 2px solid #d9d2bd;
   box-shadow: 3px 3px 0 rgb(0 0 0 / 0.15);
   padding: 0.8rem 1rem;
@@ -437,15 +437,15 @@ input[type='range'] {
 }
 /* Fru Fodnote taler som en fodnote: en tynd streg over teksten. Skriften er lige så stor som ellers (læsbarhed). */
 .dialogboks.taler-fodnote .taler-navn + p {
-  border-top: 2px solid #8a7a62;
+  border-top: 2px solid #8a7656;
   padding-top: 0.4em;
   max-width: 60ch;
 }
 .dialogboks.taler-ufaerdige {
   border-image: none;
   border: 3px solid #3a3d55;
-  background: #0b0c16;
-  color: #d9e3f0;
+  background: #070912;
+  color: #c9dcf2;
   box-shadow: 0 0 40px rgb(0 0 0 / 0.9);
 }
 .dialogboks.taler-ufaerdige .taler-navn {
@@ -453,13 +453,13 @@ input[type='range'] {
   letter-spacing: 0.15em;
 }
 .dialogboks.taler-ufaerdige .portraet {
-  background: #05060b;
+  background: #070912;
   border-color: #3a3d55;
   box-shadow: none;
 }
 .dialogboks.taler-ufaerdige .knap {
   border-image-source: var(--knap-moerk);
-  color: #d9e3f0;
+  color: #c9dcf2;
 }
 @media (prefers-reduced-motion: reduce) {
   .verden.moerke .spilflade-ramme::after {

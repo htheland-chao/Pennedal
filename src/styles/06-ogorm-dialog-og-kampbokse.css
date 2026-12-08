@@ -79,8 +79,8 @@
   background:
     radial-gradient(circle at 25% 75%, transparent 0 0.18rem, #1b1b24 0.19rem 0.3rem, transparent 0.31rem),
     radial-gradient(circle at 75% 75%, transparent 0 0.18rem, #1b1b24 0.19rem 0.3rem, transparent 0.31rem),
-    linear-gradient(60deg, transparent 45%, #8a8f9e 46% 54%, transparent 55%),
-    linear-gradient(-60deg, transparent 45%, #8a8f9e 46% 54%, transparent 55%);
+    linear-gradient(60deg, transparent 45%, #8a8a8a 46% 54%, transparent 55%),
+    linear-gradient(-60deg, transparent 45%, #8a8a8a 46% 54%, transparent 55%);
 }
 .orm-led:hover:not(:disabled) .orm-saks,
 .orm-led:focus-visible .orm-saks {
@@ -157,7 +157,7 @@
   margin: 0;
   padding: 0;
   overflow: hidden;
-  background: #0b0d18;
+  background: #070912;
 }
 .verden .spilflade-ramme {
   position: absolute;
@@ -169,7 +169,7 @@
   border: 0;
   border-radius: 0;
   box-shadow: none;
-  background: #0b0d18;
+  background: #070912;
 }
 .verden > .panel.hud {
   position: absolute;
@@ -191,7 +191,7 @@
 }
 .verden > .panel.hud .sted-navn,
 .verden > .panel.hud .lille-tekst {
-  color: #d9d2bf;
+  color: #d9d2bd;
 }
 .verden > .panel.hud .naeste-overskrift {
   font-size: 0.85rem;
@@ -257,7 +257,7 @@ dialog.modal.dialogboks {
   width: min(1050px, calc(100vw - 1.5rem));
   max-height: 46dvh;
   overflow-y: auto;
-  border: 3px solid #0b0d18;
+  border: 3px solid #070912;
   border-radius: 10px;
   background: rgb(14 16 30 / 0.9);
   color: #f4efe0;
@@ -271,7 +271,7 @@ dialog.modal.dialogboks .taler-navn {
   color: #f0c45a;
 }
 dialog.modal.dialogboks .fortaeller {
-  color: #e6dfcb;
+  color: #f6d7c3;
 }
 @keyframes dialog-ind {
   from { transform: translateY(120%); }
@@ -329,12 +329,12 @@ dialog.modal.kampscene {
   border: 0;
   border-radius: 0;
   box-shadow: none;
-  background: #05060c;
+  background: #070912;
   color: #f4efe0;
   overflow: hidden;
 }
 dialog.modal.kampscene::backdrop {
-  background: #05060c;
+  background: #070912;
 }
 .kamp-skaerm {
   position: relative;
@@ -420,7 +420,7 @@ dialog.modal.kampscene::backdrop {
 .kamp-etiket .kamp-maaler {
   width: clamp(4rem, 9cqw, 8rem);
   height: 0.55rem;
-  border: 2px solid #0b0d18;
+  border: 2px solid #070912;
   background: #3a2a20;
 }
 .kamp-svag {
@@ -431,7 +431,7 @@ dialog.modal.kampscene::backdrop {
   margin-top: 0.15rem;
   padding: 0.1rem 0.45rem;
   border-radius: 999px;
-  background: #b3342b;
+  background: #a83b33;
   color: #fff;
   font-weight: 700;
   text-shadow: none;

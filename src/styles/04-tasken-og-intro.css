@@ -42,13 +42,13 @@
 }
 .ny-ting p {
   display: flex;
-  background-color: #f4f1ea;
+  background-color: #f4efe0;
   color: #2b2433;
   align-items: center;
   gap: 0.5rem;
   margin: 0.5rem 0;
   padding: 0.4rem 0.6rem;
-  border: 2px solid #e5b84c;
+  border: 2px solid #e5c03a;
   border-radius: 6px;
   font-weight: 700;
   animation: ny-ting-ind 0.4s ease-out;
@@ -76,8 +76,8 @@
   justify-content: center;
   gap: 0.75rem;
   padding: 16px;
-  background: #07080f;
-  color: #f4f1ea;
+  background: #070912;
+  color: #f4efe0;
   overflow: hidden;
 }
 .intro-scene {
@@ -86,7 +86,7 @@
   aspect-ratio: 16 / 9;
   overflow: hidden;
   border-radius: 6px;
-  background: #07080f;
+  background: #070912;
 }
 .intro-scene img,
 .intro-maerke {
@@ -293,7 +293,7 @@
   background: radial-gradient(ellipse at 46% 70%, transparent 20%, rgb(0 0 0 / 0.75) 75%);
 }
 .intro-titelkort p {
-  text-shadow: 0 2px 0 #07080f, 0 0 8px #07080f;
+  text-shadow: 0 2px 0 #070912, 0 0 8px #070912;
 }
 .intro-af {
   margin: 1rem 0 0;

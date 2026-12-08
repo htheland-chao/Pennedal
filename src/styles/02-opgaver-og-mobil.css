@@ -45,11 +45,11 @@
   margin-top: 0.8rem;
 }
 .besked-god {
-  background: #e3f4e9;
+  background: #f4efe0;
   border-left: 6px solid var(--groen);
 }
 .besked-fejl {
-  background: #fbeaea;
+  background: #f4efe0;
   border-left: 6px solid var(--roed);
 }
 .besked-info {
@@ -154,7 +154,7 @@
   border: 2px solid #2f6b26;
 }
 .skilt {
-  background: #efe3c4;
+  background: #f3ead2;
   border: 4px solid #6b4a2b;
   border-radius: 12px;
   padding: 1rem;
@@ -286,7 +286,7 @@
 }
 .saetning-rigtig {
   border-color: var(--groen);
-  background: #e3f4e9;
+  background: #f4efe0;
 }
 .saetning-forkert {
   border-color: var(--roed);

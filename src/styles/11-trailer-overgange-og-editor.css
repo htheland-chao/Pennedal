@@ -130,13 +130,13 @@
   font-weight: 700;
   line-height: 1.4;
   text-shadow:
-    -2px -2px 0 #07080f, 0 -2px 0 #07080f, 2px -2px 0 #07080f,
-    -2px 0 0 #07080f, 2px 0 0 #07080f,
-    -2px 2px 0 #07080f, 0 2px 0 #07080f, 2px 2px 0 #07080f,
+    -2px -2px 0 #070912, 0 -2px 0 #070912, 2px -2px 0 #070912,
+    -2px 0 0 #070912, 2px 0 0 #070912,
+    -2px 2px 0 #070912, 0 2px 0 #070912, 2px 2px 0 #070912,
     0 4px 8px rgb(0 0 0 / 0.85);
 }
 .intro-tekst .intro-hvisken {
-  color: #c9d8f2;
+  color: #c9dcf2;
 }
 
 /* Overgange i introen (14. november 2026): et gardin dækker skærmen halvvejs og trækkes væk igen.
@@ -149,7 +149,7 @@
   animation: gardin-sort 900ms ease-in-out both;
 }
 .intro-gardin.sort {
-  background: #07080f;
+  background: #070912;
 }
 @keyframes gardin-sort {
   0% { opacity: 0; }
@@ -158,7 +158,7 @@
 }
 /* En blækklat breder sig fra hjørnet og trækker sig tilbage mod det modsatte hjørne. */
 .intro-gardin.blaek {
-  background: #0b0d18;
+  background: #070912;
   animation-name: gardin-blaek;
   animation-timing-function: cubic-bezier(0.6, 0, 0.4, 1);
 }
@@ -170,8 +170,8 @@
 /* Et hurtigt blækstrøg fra venstre mod højre med en takket pixelkant. */
 .intro-gardin.klip {
   background:
-    linear-gradient(90deg, transparent 0 2%, #0b0d18 2% 98%, transparent 98%),
-    repeating-linear-gradient(0deg, #0b0d18 0 16px, transparent 16px 32px);
+    linear-gradient(90deg, transparent 0 2%, #070912 2% 98%, transparent 98%),
+    repeating-linear-gradient(0deg, #070912 0 16px, transparent 16px 32px);
   animation-name: gardin-klip;
   animation-timing-function: ease-in-out;
 }
@@ -182,7 +182,7 @@
 }
 /* Et varmt lysglimt ind i titlen. */
 .intro-gardin.lys {
-  background: radial-gradient(ellipse at 50% 50%, #fff3c4, #f0c45a 60%, #e5b84c);
+  background: radial-gradient(ellipse at 50% 50%, #fff3c4, #f0c45a 60%, #e5c03a);
   animation-name: gardin-sort;
 }
 
@@ -225,7 +225,7 @@
   border-image: var(--pixelramme-papir) 4 / 12px stretch;
   background:
     radial-gradient(ellipse 30% 5% at 50% 90%, rgb(0 0 0 / 0.28), transparent 70%),
-    linear-gradient(#bcd3e6 0 62%, #5e9461 62% 65%, #6fa86d 65%);
+    linear-gradient(#bcd3e6 0 62%, #4f9467 62% 65%, #5aa572 65%);
   background-origin: border-box;
   background-clip: padding-box;
 }
@@ -279,7 +279,7 @@
 .avatar-gruppe {
   margin: 0;
   padding: 0.1rem 0.6rem 0.4rem;
-  border: 2px solid #c9a96e;
+  border: 2px solid #c4ab7c;
   border-radius: 0;
   display: grid;
   gap: 0.15rem;
