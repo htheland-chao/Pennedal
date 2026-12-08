@@ -247,7 +247,7 @@
 .intro-skuffefront.rasler {
   animation: intro-rasl 3.2s steps(1) 2.6s infinite;
 }
-/* 1 pixel = 5 % af skuffens bredde. */
+/* 1 pixel = 1/24 af skuffens bredde. */
 @keyframes intro-rasl {
   0%,
   12%,
@@ -256,14 +256,14 @@
   }
   2%,
   6% {
-    transform: translateX(5%);
+    transform: translateX(4.17%);
   }
   4%,
   8% {
-    transform: translateX(-5%);
+    transform: translateX(-4.17%);
   }
   10% {
-    transform: translateY(7%);
+    transform: translateY(6.67%);
   }
 }
 
