@@ -4,6 +4,7 @@
 // Kun PNG. Gem billederne fra Gemini som PNG.
 import fs from 'node:fs';
 import { PNG } from 'pngjs';
+import { PALET, afstand, lab, toNaermeste } from './palet-farver.mjs';
 
 const [ind, ud, ...valg] = process.argv.slice(2);
 if (!ind || !ud) {
@@ -14,36 +15,7 @@ const BREDDE = 320;
 const HOEJDE = 180;
 const DITHER = valg.includes('--dither');
 
-// Masterpaletten læses direkte fra palet.ts, så der kun er ét sted at rette den.
-const paletKilde = fs.readFileSync(new URL('../src/game/pixel/palet.ts', import.meta.url), 'utf8').split('export const ALLE')[0];
-const PALET = [...new Set([...paletKilde.matchAll(/#[0-9a-fA-F]{6}/g)].map((m) => m[0].toLowerCase()))];
-
-const lin = (v) => {
-  const c = v / 255;
-  return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
-};
-function lab(r, g, b) {
-  const [R, G, B] = [lin(r), lin(g), lin(b)];
-  const l = Math.cbrt(0.4122214708 * R + 0.5363325363 * G + 0.0514459929 * B);
-  const m = Math.cbrt(0.2119034982 * R + 0.6806995451 * G + 0.1073969566 * B);
-  const s = Math.cbrt(0.0883024619 * R + 0.2817188376 * G + 0.6299787005 * B);
-  return [0.2104542553 * l + 0.793617785 * m - 0.0040720468 * s, 1.9779984951 * l - 2.428592205 * m + 0.4505937099 * s, 0.0259040371 * l + 0.7827717662 * m - 0.808675766 * s];
-}
-const P = PALET.map((h) => {
-  const n = parseInt(h.slice(1), 16);
-  const rgb = [(n >> 16) & 255, (n >> 8) & 255, n & 255];
-  return { rgb, lab: lab(...rgb) };
-});
-const afstand = (a, b) => (a[0] - b[0]) ** 2 + (a[1] - b[1]) ** 2 + (a[2] - b[2]) ** 2;
-function to(lb) {
-  let a = P[0];
-  let b = P[1];
-  for (const p of P) {
-    if (afstand(p.lab, lb) < afstand(a.lab, lb)) [a, b] = [p, a];
-    else if (afstand(p.lab, lb) < afstand(b.lab, lb)) b = p;
-  }
-  return [a, b];
-}
+const to = toNaermeste;
 const BAYER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5].map((v) => (v + 0.5) / 16);
 
 const kilde = PNG.sync.read(fs.readFileSync(ind));

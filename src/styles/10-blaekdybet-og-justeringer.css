@@ -239,6 +239,18 @@ dialog.modal.dialogboks .portraet {
     height: 4.5rem;
   }
 }
+/* Gemini-portrætter (8. december 2026) er 64 x 64 og vises i hele trin: 2 gange, på små skærme 1 gang.
+   Rammen er 4 pixel kant og 4 pixel luft på hver side. */
+dialog.modal.dialogboks .portraet:has(.pixel-portraet.gemini) {
+  width: calc(128px + 16px);
+  height: calc(128px + 16px);
+}
+@media (max-width: 700px) {
+  dialog.modal.dialogboks .portraet:has(.pixel-portraet.gemini) {
+    width: calc(64px + 16px);
+    height: calc(64px + 16px);
+  }
+}
 @media (forced-colors: active) {
   .hud-knapper .knap,
   dialog.modal:not(.dialogboks):not(.menu-skuffe):not(.kampscene) {
