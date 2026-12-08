@@ -9,7 +9,7 @@ Regler og stak står i `CLAUDE.md`. Historien står i `docs/historie.md`, grafik
 Kort overblik. Hvornår og hvordan hver ting blev lavet, står i `docs/logbog.md` (nyeste øverst). Læs kun det afsnit i logbogen, opgaven handler om.
 
 - **Hele spillet, kapitel 1-8, kan spilles**, og **Blækdybet** (uendelig prøvetur) åbner, når det sidste kapitel er klaret.
-- **Fortælling:** intro som en film med trailer, overgange og små levende detaljer i hver scene, titelskærm som pixelscene, kapitelkort, tilbageblik (6 af 18 er billeder fra Gemini i `public/minder/`, resten tegnes i koden), betingelser på replikker, valg der følger med til slutningen. Historien står i `docs/historie.md`.
+- **Fortælling:** intro som en film med trailer, overgange og små levende detaljer i hver scene, titelskærm som pixelscene, kapitelkort, tilbageblik (alle 18 er billeder fra Gemini i `public/minder/`), betingelser på replikker, valg der følger med til slutningen. Historien står i `docs/historie.md`.
 - **Læring:** Hviskeformularer, Og-ormen, Historiebroen, bevisjagt, ordsten på banerne og rim. Sværhedsgraden tilpasser sig (niveau 1-5). Feedback med regel og eksempel, læst op med Æseløres stemme.
 - **Kampe:** turbaserede med hold, svagheder, Lyt, Forsvar, varslede storangreb, ting fra tasken, bestiarium og blødt nederlag. Levende figurer og egen kampmusik.
 - **Frivilligt indhold:** sidemissioner, udflugter og fyrtårnet efter kapitlets slutning.
@@ -49,7 +49,7 @@ Kort overblik. Hvornår og hvordan hver ting blev lavet, står i `docs/logbog.md
 
 - **Introens scener** (værelset, landet, kælderen) er billeder fra Gemini i `public/intro/`, med de levende lag fra koden ovenpå.
 - **Titelskærmen** bruger et billede fra Gemini (`public/titel.png`) med de levende lag fra koden ovenpå.
-- **Tilbageblik fra Gemini:** billederne laves gratis i Gemini-appen ud fra `docs/gemini-billeder.md` (stilark først), cirka 9 om dagen. 6 af 18 er lavet (blaek, streger, koekkenbord, skaar3a, godnat, skaar4a). skaar3b er afvist to gange af Henrik (armen var for stor, derefter svævede den frit) og laves om med en voksen set bagfra. De 12 andre bruger de tegnede fra koden. Et billede kommer i brug, når dets id står i `src/game/pixel/minder/gemini.ts`.
+- **Tilbageblik fra Gemini:** billederne laves i Gemini-appen (Henriks AI Plus) ud fra `docs/gemini-billeder.md` (stilark først), alle 18 er lavet (8. december 2026). De tegnede minder i koden bruges kun, hvis et id fjernes fra listen. Et billede kommer i brug, når dets id står i `src/game/pixel/minder/gemini.ts`.
 - **Lyd:** alle 2164 klip findes (26. november 2026). Nye eller ændrede tekster får klip, næste gang lydjobbet kører (`npm run lyd:status`).
 - **Grafik i Viskeskovens bane** er en første udgave: bleg skovbund, hvidt tomrum og tåge. Henrik bør se den.
 - **Kapitel 8, nyt og ikke set af Henrik:** Den sidste side (linjeret papir), Halvsætningen og den lille Skygge, sangen `siden` og de fire navneforslag (Skumring, Pip, Lille Mørk, Fnug).
