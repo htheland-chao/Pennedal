@@ -6,7 +6,7 @@
  */
 import type { CSSProperties } from 'react';
 import { hash } from '../../game/pixel/lerred';
-import { INTRO_B, INTRO_H } from '../../game/pixel/intro';
+import { INTRO_B, INTRO_H, STED } from '../../game/pixel/intro';
 
 /** Placering i procent af billedet, så alt skalerer med skærmen. */
 export const pos = (x: number, y: number, w?: number, h?: number): CSSProperties => ({
@@ -24,10 +24,10 @@ const forsink = (s: number): CSSProperties => ({ animationDelay: `${s.toFixed(2)
 export function VaerelsesLiv({ lukket }: { lukket: boolean }) {
   return (
     <>
-      <span className="intro-lag intro-lyn" style={pos(122, 22, 76, 66)} />
+      <span className="intro-lag intro-lyn" style={pos(...STED.vindue)} />
       <span className="intro-lag intro-lyn-rum" />
-      <span className="intro-lag intro-lampelys" style={pos(176, 80, 76, 56)} />
-      <span className={`intro-lag intro-skuffeskaer${lukket ? ' slukker' : ''}`} style={pos(150, 132, 66, 14)} />
+      <span className="intro-lag intro-lampelys" style={pos(STED.lampe[0] - 37, STED.lampe[1] - 17, 76, 56)} />
+      <span className={`intro-lag intro-skuffeskaer${lukket ? ' slukker' : ''}`} style={pos(...STED.skuffe)} />
     </>
   );
 }
@@ -40,7 +40,7 @@ export function LandLiv({ moerke }: { moerke: boolean }) {
         <span
           key={`s${i}`}
           className={`intro-lag intro-stjerne${hash(i, 33) > 0.7 ? ' gul' : ''}`}
-          style={{ ...pos(Math.floor(tal(i, 31, 4, 316)), Math.floor(tal(i, 32, 4, 86)), 1, 1), ...forsink(tal(i, 34, 0, 4)) }}
+          style={{ ...pos(Math.floor(tal(i, 31, 4, 316)), Math.floor(tal(i, 32, 4, 60)), 1, 1), ...forsink(tal(i, 34, 0, 4)) }}
         />
       ))}
       {!moerke && <span className="intro-lag intro-stjerneskud" style={pos(150, 14, 34, 1)} />}
@@ -48,7 +48,7 @@ export function LandLiv({ moerke }: { moerke: boolean }) {
         <span
           key={`f${i}`}
           className="intro-lag intro-flodglimt"
-          style={{ ...pos(Math.floor(tal(i, 41, 6, 300)), 138 + Math.floor(tal(i, 42, 0, 5)), 3, 1), ...forsink(tal(i, 43, 0, 3)) }}
+          style={{ ...pos(Math.floor(tal(i, 41, 30, 250)), 124 + Math.floor(tal(i, 42, 0, 16)), 3, 1), ...forsink(tal(i, 43, 0, 3)) }}
         />
       ))}
       {Array.from({ length: 14 }, (_, i) => (
@@ -61,7 +61,7 @@ export function LandLiv({ moerke }: { moerke: boolean }) {
           }}
         />
       ))}
-      <span className="intro-lag intro-fyrstraale" style={pos(266, 69, 110, 6)} />
+      <span className="intro-lag intro-fyrstraale" style={pos(STED.fyr[0], STED.fyr[1] - 3, 110, 6)} />
     </>
   );
 }
@@ -70,15 +70,15 @@ export function LandLiv({ moerke }: { moerke: boolean }) {
 export function KaelderLiv({ front, rasler }: { front: string; rasler: boolean }) {
   return (
     <>
-      <span className="intro-lag intro-paerelys" style={pos(23, 6, 80, 80)} />
+      <span className="intro-lag intro-paerelys" style={pos(STED.paere[0] - 40, STED.paere[1] - 40, 80, 80)} />
       {Array.from({ length: 16 }, (_, i) => (
         <span
           key={i}
           className="intro-lag intro-stoev"
-          style={{ ...pos(Math.floor(tal(i, 61, 112, 196)), Math.floor(tal(i, 62, 70, 150)), 1, 1), ...forsink(tal(i, 63, 0, 9)) }}
+          style={{ ...pos(Math.floor(tal(i, 61, 96, 224)), Math.floor(tal(i, 62, 50, 150)), 1, 1), ...forsink(tal(i, 63, 0, 9)) }}
         />
       ))}
-      <img className={`intro-lag intro-skuffefront${rasler ? ' rasler' : ''}`} src={front} alt="" style={pos(139, 132, 20, 14)} />
+      <img className={`intro-lag intro-skuffefront${rasler ? ' rasler' : ''}`} src={front} alt="" style={pos(...STED.kaelderskuffe)} />
     </>
   );
 }

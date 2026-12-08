@@ -1,15 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type MouseEvent } from 'react';
 import { t, type TekstId } from '../content';
 import { tegnkortTilLerred } from '../game/pixel/lerred';
-import {
-  STUDIE_MAERKE,
-  tegnKaelder,
-  tegnLand,
-  tegnMaane,
-  tegnRegn,
-  tegnSkuffefront,
-  tegnVaerelse,
-} from '../game/pixel/intro';
+import { introSti, STED, STUDIE_MAERKE, tegnMaane, tegnRegn } from '../game/pixel/intro';
 import { useApp } from '../components/Kontekst';
 import { LaesOpKnap, type Del } from '../components/Tekst';
 import { TrailerKlip, type KlipId } from './intro/IntroTrailer';
@@ -69,18 +61,18 @@ const STUDIE_MS = 4000;
 type Billeder = Record<'aaben' | 'lukket' | 'regn' | 'land' | 'kaelder' | 'front' | 'maerke' | 'm1' | 'm2' | 'm3', string>;
 
 let cache: Billeder | null | undefined;
-/** Tegner alle billeder én gang. I et miljø uden canvas (fx enhedstests) bliver det null, og introen viser kun tekst. */
+/** Henter scenerne og tegner de små lag én gang. I et miljø uden canvas (fx enhedstests) bliver det null, og introen viser kun tekst. */
 function hentBilleder(): Billeder | null {
   if (cache !== undefined) return cache;
   try {
     const url = (c: HTMLCanvasElement) => c.toDataURL('image/png');
     cache = {
-      aaben: url(tegnVaerelse(true)),
-      lukket: url(tegnVaerelse(false)),
-      regn: url(tegnRegn()),
-      land: url(tegnLand()),
-      kaelder: url(tegnKaelder()),
-      front: url(tegnSkuffefront()),
+      aaben: introSti('vaerelse-aaben'),
+      lukket: introSti('vaerelse-lukket'),
+      regn: url(tegnRegn(STED.vindue[2], STED.vindue[3])),
+      land: introSti('land'),
+      kaelder: introSti('kaelder'),
+      front: introSti('kaelder-skuffe'),
       maerke: url(tegnkortTilLerred(STUDIE_MAERKE)),
       m1: url(tegnMaane(9, '#f3ead2')),
       m2: url(tegnMaane(5, '#f0c45a')),
@@ -98,7 +90,7 @@ function Maaner({ b }: { b: Billeder }) {
       <img className="intro-lag intro-maane m1" src={b.m1} alt="" style={pos(40, 18, 19, 19)} />
       <img className="intro-lag intro-maane m2" src={b.m2} alt="" style={pos(70, 12, 11, 11)} />
       <img className="intro-lag intro-maane m3" src={b.m3} alt="" style={pos(88, 28, 13, 13)} />
-      <span className="intro-lag intro-fyrlys" style={pos(245, 55, 40, 32)} />
+      <span className="intro-lag intro-fyrlys" style={pos(STED.fyr[0] - 20, STED.fyr[1] - 16, 40, 32)} />
     </>
   );
 }
@@ -111,7 +103,7 @@ function Billede({ scene, b, mild }: { scene: SceneId; b: Billeder; mild: boolea
       <>
         <img className="intro-lag" src={b.aaben} alt="" />
         <img className={`intro-lag intro-lukket${scene === 'skuffe' ? ' vis' : ''}`} src={b.lukket} alt="" />
-        <span className="intro-lag intro-vindue" style={pos(122, 22, 76, 66)}>
+        <span className="intro-lag intro-vindue" style={pos(...STED.vindue)}>
           <img className="intro-regn" src={b.regn} alt="" />
         </span>
         <VaerelsesLiv lukket={scene === 'skuffe'} />
@@ -122,7 +114,7 @@ function Billede({ scene, b, mild }: { scene: SceneId; b: Billeder; mild: boolea
       <span className="intro-lag intro-zoom">
         <img className="intro-lag" src={b.kaelder} alt="" />
         <KaelderLiv front={b.front} rasler={scene === 'kaelder' && !mild} />
-        <span className="intro-lag intro-skuffelys" style={pos(137, 130, 24, 18)} />
+        <span className="intro-lag intro-skuffelys" style={pos(STED.kaelderskuffe[0] - 1, STED.kaelderskuffe[1] - 2, 26, 19)} />
         <span className="intro-lag intro-vignet" />
       </span>
     );

@@ -140,7 +140,7 @@
 }
 .intro-zoom {
   animation: intro-zoom 12s ease-out both;
-  transform-origin: 46% 78%;
+  transform-origin: 40% 75%;
 }
 @keyframes intro-zoom {
   from {

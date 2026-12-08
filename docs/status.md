@@ -47,6 +47,7 @@ Kort overblik. Hvornår og hvordan hver ting blev lavet, står i `docs/logbog.md
 
 ## Åbent og mangler
 
+- **Introens scener** (værelset, landet, kælderen) er billeder fra Gemini i `public/intro/`, med de levende lag fra koden ovenpå.
 - **Titelskærmen** bruger et billede fra Gemini (`public/titel.png`) med de levende lag fra koden ovenpå.
 - **Tilbageblik fra Gemini:** billederne laves gratis i Gemini-appen ud fra `docs/gemini-billeder.md` (stilark først), cirka 9 om dagen. 6 af 18 er lavet (blaek, streger, koekkenbord, skaar3a, godnat, skaar4a). skaar3b blev afvist af Henrik (armen var for stor i forhold til stolene) og laves om. De 12 andre bruger de tegnede fra koden. Et billede kommer i brug, når dets id står i `src/game/pixel/minder/gemini.ts`.
 - **Lyd:** alle 2164 klip findes (26. november 2026). Nye eller ændrede tekster får klip, næste gang lydjobbet kører (`npm run lyd:status`).
