@@ -114,8 +114,43 @@ const OPSKRIFTER: Partial<Record<keyof typeof PORTRAETTER, Partial<Record<Udtryk
     },
     vred: { pixel: [[10, 6, 'U'], [10, 7, 'O'], [14, 6, 'U'], [14, 7, 'O'], [8, 4, 'k'], [9, 4, 'k'], [10, 5, 'k'], [16, 4, 'k'], [15, 4, 'k'], [14, 5, 'k'], [10, 11, 'k'], [11, 11, 'k'], [12, 11, 'k'], [13, 11, 'k'], [14, 11, 'k']] },
   },
+  // Holm: øjne bag mørke briller (x 8-9 og 14-15, række 9), mund (m, række 13). Mørke bryn (K) over brillerne.
+  holm: {
+    glad: { pixel: [[8, 9, 'L'], [9, 9, 'L'], [14, 9, 'L'], [15, 9, 'L'], [9, 12, 'm'], [14, 12, 'm']] },
+    bange: {
+      ryd: { bogstav: 'm', erstat: 'S', y: [13, 13] },
+      pixel: [[10, 6, 'K'], [9, 7, 'K'], [13, 6, 'K'], [14, 7, 'K'], [11, 13, 'm'], [12, 13, 'm'], [11, 14, 'm'], [12, 14, 'm']],
+    },
+    vred: { ryd: { bogstav: 'm', erstat: 'S', y: [13, 13] }, pixel: [[9, 6, 'K'], [10, 7, 'K'], [14, 6, 'K'], [13, 7, 'K'], [11, 13, 'm'], [12, 13, 'm']] },
+  },
+  // Kommissær Lup: bryn (K, række 8), øjne (E, række 9) og overskæg (m, række 13).
+  lup: {
+    glad: { pixel: [[8, 8, 'S'], [9, 8, 'S'], [14, 8, 'S'], [15, 8, 'S'], [8, 7, 'K'], [9, 7, 'K'], [14, 7, 'K'], [15, 7, 'K'], [9, 12, 'm'], [14, 12, 'm']] },
+    bange: {
+      ryd: { bogstav: 'm', erstat: 'S', y: [13, 13] },
+      pixel: [[9, 8, 'S'], [9, 7, 'K'], [14, 8, 'S'], [14, 7, 'K'], [11, 13, 'm'], [12, 13, 'm'], [11, 14, 'm'], [12, 14, 'm']],
+    },
+    vred: { pixel: [[8, 8, 'S'], [8, 7, 'K'], [10, 8, 'K'], [15, 8, 'S'], [15, 7, 'K'], [13, 8, 'K']] },
+  },
+  // Den lille Skygge: store øjne (W med pupiller E, rækkerne 7-8) og en mund (m, rækkerne 12-13).
+  skyggen: {
+    glad: { pixel: [[8, 8, 'W'], [9, 8, 'W'], [14, 8, 'W'], [15, 8, 'W'], [8, 6, 'E'], [9, 6, 'E'], [14, 6, 'E'], [15, 6, 'E'], [7, 11, 'm'], [16, 11, 'm']] },
+    bange: {
+      ryd: { bogstav: 'm', erstat: 'S', y: [12, 13] },
+      pixel: [[8, 7, 'W'], [9, 7, 'W'], [8, 8, 'W'], [14, 7, 'W'], [15, 7, 'W'], [15, 8, 'W'], [10, 13, 'm'], [11, 12, 'm'], [12, 13, 'm'], [13, 12, 'm']],
+    },
+    vred: {
+      ryd: { bogstav: 'm', erstat: 'S', y: [12, 13] },
+      pixel: [[8, 5, 'K'], [9, 5, 'K'], [9, 6, 'K'], [10, 6, 'K'], [15, 5, 'K'], [14, 5, 'K'], [14, 6, 'K'], [13, 6, 'K'], ...[9, 10, 11, 12, 13, 14].map((x) => [x, 13, 'm'] as Pixel), [8, 14, 'm'], [15, 14, 'm']],
+    },
+  },
+  // Halvfuglen: ét øje (E, x 13-14, rækkerne 4-5) og bryn af omridsfarven (K).
+  halvfugl: {
+    glad: { pixel: [[13, 5, 'W'], [14, 5, 'W'], [12, 5, 'E'], [13, 4, 'E'], [14, 4, 'E'], [15, 5, 'E']] },
+    bange: { pixel: [[13, 4, 'W'], [14, 4, 'W'], [14, 5, 'W'], [13, 2, 'K'], [14, 2, 'K']] },
+    vred: { pixel: [[12, 2, 'K'], [13, 3, 'K'], [14, 3, 'K'], [15, 4, 'K']] },
+  },
 };
-
 /** Har figuren et særligt portræt til dette udtryk? */
 export function harUdtryk(figur: keyof typeof PORTRAETTER, udtryk: Udtryk): boolean {
   return Boolean(OPSKRIFTER[figur]?.[udtryk]);

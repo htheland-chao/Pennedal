@@ -197,7 +197,7 @@
       "objekt": "grumsen",
       "opgavetekst": "Kig ind i det mørke hus.",
       "replikker": [
-        { "taler": "lup", "tekst": "Opklaret! Det var gartneren. Det er altid ... nej, det var ikke gartneren. Men nu ved jeg, hvordan jeg finder ud af det." },
+        { "taler": "lup", "tekst": "Opklaret! Det var gartneren. Det er altid ... nej, det var ikke gartneren. Men nu ved jeg, hvordan jeg finder ud af det.", "udtryk": "glad" },
         { "taler": "fortaeller", "tekst": "I det mørke hus sidder et stort monster med pels og hjemmesko. Det har tændt alle lamperne." },
         { "taler": "grumsen", "tekst": "Hej. Jeg er Grumsen. Jeg skulle være monsteret i en gyser. Men jeg blev bange og gik hjem." },
         { "taler": "grumsen", "tekst": "Nu er gyseren slet ikke uhyggelig. Den er bare en historie om et hus. Hvad gør en gyser uhyggelig?" }
@@ -430,7 +430,7 @@
         { "taler": "fortaeller", "tekst": "Nederst i kassen ligger en lille, lysende papirstump. Det er et hukommelsesskår." }
       ],
       "efter": [
-        { "taler": "lup", "tekst": "Hm. Godt arbejde. Jeg har lavet en mappe til dig. Den er tom endnu." }
+        { "taler": "lup", "tekst": "Hm. Godt arbejde. Jeg har lavet en mappe til dig. Den er tom endnu.", "udtryk": "glad" }
       ]
     }
   }

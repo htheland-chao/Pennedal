@@ -382,7 +382,7 @@
       "objekt": "skyggen",
       "opgavetekst": "Sig farvel til Skyggen.",
       "replikker": [
-        { "taler": "skyggen", "tekst": "Tak. Nu har jeg en slutning. Og et sted at være." },
+        { "taler": "skyggen", "tekst": "Tak. Nu har jeg en slutning. Og et sted at være.", "udtryk": "glad" },
         {
           "taler": "skyggen",
           "tekst": "Men jeg har aldrig haft et navn. Vil du give mig et?",
@@ -413,7 +413,7 @@
             "tekst": "Skumring",
             "saet": "skygge.navn.skumring",
             "replikker": [
-              { "taler": "skyggen", "tekst": "Skumring. Det er et godt navn. Det er mit navn." },
+              { "taler": "skyggen", "tekst": "Skumring. Det er et godt navn. Det er mit navn.", "udtryk": "glad" },
               { "taler": "fortaeller", "tekst": "Bag i det grønne hæfte ligger en lille seddel, som du aldrig har set før. Der står: Den var faktisk god. Undskyld." }
             ]
           },
@@ -421,7 +421,7 @@
             "tekst": "Pip",
             "saet": "skygge.navn.pip",
             "replikker": [
-              { "taler": "skyggen", "tekst": "Pip. Det er et godt navn. Det er mit navn." },
+              { "taler": "skyggen", "tekst": "Pip. Det er et godt navn. Det er mit navn.", "udtryk": "glad" },
               { "taler": "fortaeller", "tekst": "Bag i det grønne hæfte ligger en lille seddel, som du aldrig har set før. Der står: Den var faktisk god. Undskyld." }
             ]
           },
@@ -429,7 +429,7 @@
             "tekst": "Lille Mørk",
             "saet": "skygge.navn.lillemoerk",
             "replikker": [
-              { "taler": "skyggen", "tekst": "Lille Mørk. Det er et godt navn. Det er mit navn." },
+              { "taler": "skyggen", "tekst": "Lille Mørk. Det er et godt navn. Det er mit navn.", "udtryk": "glad" },
               { "taler": "fortaeller", "tekst": "Bag i det grønne hæfte ligger en lille seddel, som du aldrig har set før. Der står: Den var faktisk god. Undskyld." }
             ]
           },
@@ -437,7 +437,7 @@
             "tekst": "Fnug",
             "saet": "skygge.navn.fnug",
             "replikker": [
-              { "taler": "skyggen", "tekst": "Fnug. Det er et godt navn. Det er mit navn." },
+              { "taler": "skyggen", "tekst": "Fnug. Det er et godt navn. Det er mit navn.", "udtryk": "glad" },
               { "taler": "fortaeller", "tekst": "Bag i det grønne hæfte ligger en lille seddel, som du aldrig har set før. Der står: Den var faktisk god. Undskyld." }
             ]
           }
@@ -463,11 +463,11 @@
       "slutKapitel": true,
       "replikker": [
         { "taler": "fortaeller", "tekst": "Du vågner i skolebiblioteket. Lyset falder ind ad vinduerne, og hr. Holm sidder ved disken." },
-        { "taler": "holm", "tekst": "Godt, at du kom tilbage." },
+        { "taler": "holm", "tekst": "Godt, at du kom tilbage.", "udtryk": "glad" },
         { "taler": "holm", "tekst": "Jeg har noget at sige dig. Det var mig, der fandt dit hæfte. Det lå i en kasse med bøger, der skulle smides ud." },
         { "taler": "holm", "tekst": "Jeg gemte det, fordi det var for godt til at smide ud. Selv med alle fejlene. Næsten alle gode historier har mange fejl i første udkast." },
         { "taler": "fortaeller", "tekst": "Han rækker dig et nyt, tomt kladdehæfte. Det er grønt." },
-        { "taler": "holm", "tekst": "Til den næste historie." },
+        { "taler": "holm", "tekst": "Til den næste historie.", "udtryk": "glad" },
         { "taler": "fodnote", "tekst": "¹ Slut. ² Eller rettere: begyndelsen.", "udtryk": "glad" }
       ]
     }

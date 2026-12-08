@@ -425,12 +425,12 @@
         { "taler": "halvfugl", "tekst": "I fandt dem alle tre! Men ordene er blevet blege. Hjælp mig med at finde ord, der betyder det samme, så jeg kan synge dem." }
       ],
       "faerdig": [
-        { "taler": "halvfugl", "tekst": "Nu kan jeg synge hele sangen igen. Tak!" },
+        { "taler": "halvfugl", "tekst": "Nu kan jeg synge hele sangen igen. Tak!", "udtryk": "glad" },
         { "taler": "fortaeller", "tekst": "Fuglen synger, og en lille, lysende papirstump daler ned fra grenen. Det er et hukommelsesskår." },
         { "taler": "aeseloere", "tekst": "Den skal vi passe godt på. Den husker noget, du har glemt." }
       ],
       "efter": [
-        { "taler": "halvfugl", "tekst": "Tralala, hele sangen! Kommer I forbi igen, synger jeg den en gang til." }
+        { "taler": "halvfugl", "tekst": "Tralala, hele sangen! Kommer I forbi igen, synger jeg den en gang til.", "udtryk": "glad" }
       ]
     }
   }
