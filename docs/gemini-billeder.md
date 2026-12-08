@@ -193,3 +193,29 @@ New image, not an edit of earlier images. 16-bit pixel art character portrait fo
 - `glad`: Edit the image you just made: keep exactly the same character, pose, colours, size, framing and the flat magenta background. Only change the facial expression to happy: smiling, eyes friendly or closed in joy.
 - `bange`: Edit the first portrait of this character (the neutral one): keep exactly the same character, pose, colours, size, framing and the flat magenta background. Only change the facial expression to scared: wide eyes, raised worried brows, small open mouth.
 - `vred`: Edit the first portrait of this character (the neutral one): keep exactly the same character, pose, colours, size, framing and the flat magenta background. Only change the facial expression to angry: frowning slanted brows, narrowed eyes, mouth turned down.
+
+## Malede steder (8. december 2026, Henrik: "ombyg")
+
+Kortet med felter på 16 x 16 bestemmer stadig, hvor man kan gå, og hvor tingene står. Kun udseendet males.
+Koden står i `src/game/kort/maleri.ts`, og et sted bruger sit maleri, når dets id står i `MALEDE_STEDER`.
+
+1. `node scripts/sted-referencer.mjs [sted ...]` gemmer alt det faste på stedet (jord, vand, træer, stolper, møbler)
+   i kortets størrelse i `test-results/steder/<sted>.png`. Figurer, planker og lys er ikke med.
+2. Referencen sættes på som fil i Gemini-appen (et `File` i billedfeltets `input[type=file]`) med STED-teksten herunder.
+   Gemini kan ikke hente billeder fra GitHub (sidens CSP), så billedet skal lægges ind i siden som data, gerne i halv
+   størrelse og med højst 64 farver, så det fylder lidt.
+3. `node scripts/maleri-til-palet.mjs maleri.png test-results/steder/<sted>.png public/steder/<sted>.png` skalerer
+   til kortets størrelse og farver om til masterpaletten. Skriv id'et i `MALEDE_STEDER`. `maleri.test.ts` tjekker
+   størrelse og farver.
+4. I spillet ligger maleriet nederst. Hver ting, man kan gå bag om (træer, stolper, fyrtårnet, springvandet,
+   møblerne), klippes ud af maleriet med tingens egen form (en pixel bredere) og står med samme dybde som før.
+   Afvis et maleri, hvor træer, vand eller huse er flyttet, for så passer det ikke med felterne.
+
+**STED**
+```
+Repaint this attached top-down game map as a 16-bit SNES-era JRPG pixel art map, in the same style as the
+portraits in this chat. Keep the layout exactly: every tree, path, water edge, house, wall, rock and object
+must stay in exactly the same place and size, seen from the same top-down angle, with the same aspect ratio.
+Only improve the drawing: richer textures, soft light from the left, soft shadows, small details on the ground.
+No characters, people or animals. Absolutely no text, letters, numbers or symbols anywhere.
+```

@@ -14,6 +14,8 @@ export type VerdenKroge = {
 
 export type VerdenData = {
   sted: Sted;
+  /** Stedets id i kapitlet (bruges til malede steder, se kort/maleri.ts). */
+  stedId?: string;
   aktiv: string | null;
   /** Escape room: alt det, man kan undersøge på én gang. Der vises ingen pil, kun E-hintet. */
   aktive?: string[];

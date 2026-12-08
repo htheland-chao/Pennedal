@@ -17,6 +17,7 @@ import { flytKamera, gennemsigtigeTraeer, opdaterTalerZoom, vendModTaler } from 
 import { lavStemning, opdaterLuft } from './kort/luft';
 import { filmKamera, type FilmTilstand } from './kort/film';
 import { byggGloed, lavFaesteLys, tegnLyslag } from './kort/lys';
+import { harMaleri, maleriNoegle, maleriSti, referenceBillede } from './kort/maleri';
 
 // Opløsningen bruges også af BaneScene og PhaserVerden, så den kan stadig hentes herfra.
 export { brugSkala, SKALA, skalaFraAdresse, skarpZoom, VIS_B, VIS_H } from './kort/skala';
@@ -90,6 +91,8 @@ export class KortScene extends Phaser.Scene {
   levende: { billede: Phaser.GameObjects.Image; noegle: string; fase: number }[] = [];
   /** Træerne, så de kan blive gennemsigtige, når de står foran en figur. */
   traeBilleder: Phaser.GameObjects.Image[] = [];
+  /** Det faste på stedet: grund og vand nederst, og de ting, man kan gå bag om (se kort/maleri.ts). */
+  staaende: { grund: Phaser.GameObjects.Image[]; ting: Phaser.GameObjects.Image[] } = { grund: [], ting: [] };
   /** Filmsekvens i gang (kort/film.ts): kameraet, lagene og figurerne, filmen styrer. */
   film: FilmTilstand | null = null;
   /** Hovedpersonen går i en filmsekvens, mens spillet er låst. */
@@ -123,6 +126,7 @@ export class KortScene extends Phaser.Scene {
     this.taage = [];
     this.levende = [];
     this.traeBilleder = [];
+    this.staaende = { grund: [], ting: [] };
     this.film = null;
     this.filmGaar = false;
   }
@@ -174,6 +178,12 @@ export class KortScene extends Phaser.Scene {
 
   erFast(x: number, y: number): boolean {
     return erFastTegn(this.kort.tegn(x, y)) || this.faste.has(`${x},${y}`);
+  }
+
+  /** Et malet sted hentes, før scenen bygges. */
+  preload() {
+    const id = this.data_.stedId;
+    if (id && harMaleri(id) && !this.textures.exists(maleriNoegle(id))) this.load.image(maleriNoegle(id), maleriSti(id));
   }
 
   create() {
@@ -228,6 +238,10 @@ export class KortScene extends Phaser.Scene {
     flytKamera(this, Infinity);
     lavStemning(this, tema, inde);
     byggGloed(this);
+    // Til malede steder (kun med ?hop): referencebilledet til Gemini (se kort/maleri.ts og scripts/sted-referencer.mjs).
+    if (typeof location !== 'undefined' && new URLSearchParams(location.search).has('hop'))
+      (window as unknown as { __pennedalReference?: () => string }).__pennedalReference = () =>
+        referenceBillede(this, [...this.staaende.grund, ...this.staaende.ting]).toDataURL('image/png');
 
     const kb = this.input.keyboard;
     if (kb) {
