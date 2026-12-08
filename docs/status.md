@@ -9,7 +9,7 @@ Regler og stak står i `CLAUDE.md`. Historien står i `docs/historie.md`, grafik
 Kort overblik. Hvornår og hvordan hver ting blev lavet, står i `docs/logbog.md` (nyeste øverst). Læs kun det afsnit i logbogen, opgaven handler om.
 
 - **Hele spillet, kapitel 1-8, kan spilles**, og **Blækdybet** (uendelig prøvetur) åbner, når det sidste kapitel er klaret.
-- **Fortælling:** intro som en film med trailer og overgange, titelskærm som pixelscene, kapitelkort, tilbageblik (7 af 18 er billeder fra Gemini i `public/minder/`, resten tegnes i koden), betingelser på replikker, valg der følger med til slutningen. Historien står i `docs/historie.md`.
+- **Fortælling:** intro som en film med trailer, overgange og små levende detaljer i hver scene, titelskærm som pixelscene, kapitelkort, tilbageblik (7 af 18 er billeder fra Gemini i `public/minder/`, resten tegnes i koden), betingelser på replikker, valg der følger med til slutningen. Historien står i `docs/historie.md`.
 - **Læring:** Hviskeformularer, Og-ormen, Historiebroen, bevisjagt, ordsten på banerne og rim. Sværhedsgraden tilpasser sig (niveau 1-5). Feedback med regel og eksempel, læst op med Æseløres stemme.
 - **Kampe:** turbaserede med hold, svagheder, Lyt, Forsvar, varslede storangreb, ting fra tasken, bestiarium og blødt nederlag. Levende figurer og egen kampmusik.
 - **Frivilligt indhold:** sidemissioner, udflugter og fyrtårnet efter kapitlets slutning.
