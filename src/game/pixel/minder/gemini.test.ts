@@ -3,6 +3,7 @@ import { PNG } from 'pngjs';
 import { describe, expect, it } from 'vitest';
 import { iPaletten } from '../palet';
 import { INTRO_SCENER } from '../intro';
+import { KAMP_GEMINI } from '../kampscene';
 import { TITEL_GEMINI } from '../titel';
 import { GEMINI_MINDER } from './gemini';
 
@@ -36,6 +37,17 @@ describe('Gemini-billeder til minderne', () => {
   for (const id of INTRO_SCENER)
     it(`introen ${id}: findes og bruger kun masterpaletten`, () => {
       const png = PNG.sync.read(readFileSync(`public/intro/${id}.png`));
+      let fremmede = 0;
+      for (let i = 0; i < png.data.length; i += 4) {
+        const hex = '#' + [0, 1, 2].map((k) => png.data[i + k].toString(16).padStart(2, '0')).join('');
+        if (!iPaletten(hex)) fremmede++;
+      }
+      expect(fremmede).toBe(0);
+    });
+  for (const id of KAMP_GEMINI)
+    it(`kampen ${id}: 320 x 180 og kun masterpaletten`, () => {
+      const png = PNG.sync.read(readFileSync(`public/kamp/${id}.png`));
+      expect([png.width, png.height]).toEqual([320, 180]);
       let fremmede = 0;
       for (let i = 0; i < png.data.length; i += 4) {
         const hex = '#' + [0, 1, 2].map((k) => png.data[i + k].toString(16).padStart(2, '0')).join('');
