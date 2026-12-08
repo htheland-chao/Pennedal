@@ -75,6 +75,21 @@ describe('filmsekvensen i React', () => {
     expect(document.querySelector('.film-bjaelker.vis')).toBeNull();
   });
 
+  it('to blokke replikker lige efter hinanden: hver blok starter fra sin første replik', async () => {
+    const { onFaerdig } = lav([
+      { type: 'replikker', replikker: [{ taler: 'aeseloere', tekst: 'A1.' }, { taler: 'aeseloere', tekst: 'A2.' }] },
+      { type: 'replikker', replikker: [{ taler: 'vims', tekst: 'B1.' }, { taler: 'vims', tekst: 'B2.' }] },
+      { type: 'replikker', replikker: [{ taler: 'aeseloere', tekst: 'C1.' }] },
+    ]);
+    await tid(10);
+    for (const tekst of ['A1.', 'A2.', 'B1.', 'B2.', 'C1.']) {
+      expect(screen.getByText(tekst)).toBeTruthy();
+      fireEvent.click(screen.getByRole('button', { name: 'Videre' }));
+      await tid(10);
+    }
+    expect(onFaerdig).toHaveBeenCalledTimes(1);
+  });
+
   it('"Spring over" giver samme sluttilstand: valget er sat, og kameraet står ved målet', async () => {
     const { log, onSaet, onFaerdig } = lav();
     await tid(100);
