@@ -69,7 +69,7 @@ Close-up of the open green notebook on a checked oilcloth. One spot on the right
 
 **skaar3b** - Hæftet på gulvet
 ```
-An empty classroom after school, afternoon light through a big window. Chairs are turned upside down on the desks. On the wooden floor under a desk lies the green notebook. An adult's hand with a grey-lilac sleeve reaches down from the right to pick it up. Quiet and dusty.
+An empty classroom after school, afternoon light through a big window. Chairs are turned upside down on the desks. On the wooden floor under a desk lies the green notebook. An adult's hand with a grey-lilac sleeve reaches down from the right to pick it up. The hand and arm are small and in correct proportion to the chairs and desks, seen from far away. Quiet and dusty.
 ```
 
 **godnat** - Godnathistorien
