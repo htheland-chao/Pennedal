@@ -1,6 +1,6 @@
 # Status for Pennedal
 
-Overdragelsesfil til hver ny session (Claude eller Henrik). Læs den først, og opdatér den i hver pull request, der ændrer noget af det, der står her. Sidst opdateret 26. november 2026.
+Overdragelsesfil til hver ny session (Claude eller Henrik). Læs den først, og opdatér den i hver pull request, der ændrer noget af det, der står her. Sidst opdateret 8. december 2026.
 
 Regler og stak står i `CLAUDE.md`. Historien står i `docs/historie.md`, grafikken i `docs/grafik.md`, og hvad der er lavet hvornår i `docs/logbog.md`.
 
@@ -49,6 +49,7 @@ Kort overblik. Hvornår og hvordan hver ting blev lavet, står i `docs/logbog.md
 
 - **Introens scener** (værelset, landet, kælderen) er billeder fra Gemini i `public/intro/`, med de levende lag fra koden ovenpå.
 - **Kampene** har baggrunde fra Gemini (`public/kamp/`, 8 temaer).
+- **Dialogportrætter fra Gemini** (8. december 2026, venter på Henriks ja): alle 24 figurer på 64 x 64 i `public/portraetter/`, ti med glad, bange og vred. De blinker og bevæger ikke munden (mangler billeder), men vipper, mens de taler. Fremgangsmåden står i `docs/gemini-billeder.md`.
 - **Titelskærmen** bruger et billede fra Gemini (`public/titel.png`) med de levende lag fra koden ovenpå.
 - **Tilbageblik fra Gemini:** billederne laves i Gemini-appen (Henriks AI Plus) ud fra `docs/gemini-billeder.md` (stilark først), alle 18 er lavet (8. december 2026). De tegnede minder i koden bruges kun, hvis et id fjernes fra listen. Et billede kommer i brug, når dets id står i `src/game/pixel/minder/gemini.ts`.
 - **Lyd:** alle 2164 klip findes (26. november 2026). Nye eller ændrede tekster får klip, næste gang lydjobbet kører (`npm run lyd:status`).
@@ -59,7 +60,7 @@ Kort overblik. Hvornår og hvordan hver ting blev lavet, står i `docs/logbog.md
 - **Kapitel 5, nyt og ikke set af Henrik:** grafikken til arkivet (reoler, Fru Fodnote, Den Tvivlende Sætning, Den Ufærdiges blege øjne i mørket), banen De høje reoler, kampens baggrund og sangen `arkiv`. Fru Fodnote (stemmen Pulcherrima) og Den Tvivlende Sætning (Puck) er nye stemmer.
 
 ## Ikke testet
-- **Portrætter:** alle figurer, der taler, har en 24 x 24-buste, der fylder rammen.
+- **Portrætter:** alle figurer, der taler, har et Gemini-portræt på 64 x 64 (de tegnede 24 x 24-buster bruges kun, hvis en figur fjernes fra `portraetter-gemini.ts`). Rammen på mobil (64 pixel) er ikke set.
 - **Filmsekvenser:** trintypen `film` findes. Sekvenser: ankomsten til Pennedal (`k1-ankomst`, Henrik synes tempoet er fint), mørket over tagene (`k2-moerke`, også på platformbaner), mørket i Viskeskoven (`k3-moerke`) og på Rimbjerget (`k4-moerke`), twistet i arkivet (`k5-twist`), Krusedullerne (`k6-krusedul`, ikke set af Henrik), fristelsen (`k7-fristelse`, starter ved Den Ufærdige) og slutningen (`k8-oplaesning`). Kerne i `src/engine/film/`, Phaser i `src/game/kort/film.ts` og `src/game/bane/film.ts`, React i `src/components/film/`. En figur, der toner væk, bliver væk (test). Ton til sort bruges i twistet (`k5-twist`) og slutningen (`k8-oplaesning`). En figur, der går, er skrevet, men ikke brugt i en sekvens. "Mindre uhygge" er testet (lagene i `filmlag.test.ts` og fristelsen i `e2e/film.spec.ts`). Udviklersiden `?film=1` viser alle sekvenser trin for trin og kan afspille dem, også med Mindre uhygge (fase 6).
 - **Slag i kampen:** kort stop, hvidt glimt på det ramte væsen og farvede tal (guld, rød, grøn, grå).
 - **Udtryk** (glad, bange, vred) findes for Æseløre, Klatten, Vims, Fru Fodnote, Rimfod, Den Ufærdige, Holm, Kommissær Lup, Halvfuglen og den lille Skygge. Andre figurer viser altid det faste portræt.

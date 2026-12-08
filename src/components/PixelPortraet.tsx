@@ -3,6 +3,7 @@ import type { TingId } from '../engine/taske';
 import { tegnkortTilLerred } from '../game/pixel/lerred';
 import { portraetBilleder, type Billeder, type PortraetFigur } from '../game/pixel/levende';
 import { PORTRAETTER } from '../game/pixel/portraetter';
+import { geminiPortraetSti, harGeminiPortraet, PORTRAET_STR } from '../game/pixel/portraetter-gemini';
 import type { Tegnkort } from '../game/pixel/sprites';
 import { TING_IKONER } from '../game/pixel/ting';
 import { medUdtryk, type Udtryk } from '../game/pixel/udtryk';
@@ -46,11 +47,39 @@ function brugerMindreBevaegelse(): boolean {
   }
 }
 
+type PortraetProps = { figur: PortraetFigur; taler: boolean; udtryk?: Udtryk };
+
 /**
- * Et levende portræt i dialogen (13. november 2026): figuren blinker en gang imellem og bevæger munden,
+ * Portrættet i dialogen. Figurer med et billede fra Gemini (8. december 2026) vises med det, ellers det tegnede.
+ * To komponenter, så skiftet mellem talere ikke blander deres hooks sammen. Rent pynt.
+ */
+export function LevendePortraet(props: PortraetProps) {
+  return harGeminiPortraet(props.figur) ? <GeminiPortraet {...props} /> : <TegnetPortraet {...props} />;
+}
+
+/**
+ * Gemini-portrættet: 64 x 64 med udtryk. Det vipper let, mens figuren taler (CSS-klassen taler),
+ * men blinker ikke endnu, fordi der ikke er lavet billeder med lukkede øjne.
+ */
+function GeminiPortraet({ figur, taler, udtryk }: PortraetProps) {
+  const stille = brugerMindreBevaegelse();
+  return (
+    <img
+      className={`pixel-portraet levende gemini${taler && !stille ? ' taler' : ''}`}
+      src={geminiPortraetSti(figur, udtryk)}
+      alt=""
+      width={PORTRAET_STR}
+      height={PORTRAET_STR}
+      data-billede="hvile"
+    />
+  );
+}
+
+/**
+ * Et levende, tegnet portræt (13. november 2026): figuren blinker en gang imellem og bevæger munden,
  * mens den taler. Under "reduceret bevægelse" i styresystemet står portrættet stille. Rent pynt.
  */
-export function LevendePortraet({ figur, taler, udtryk }: { figur: PortraetFigur; taler: boolean; udtryk?: Udtryk }) {
+function TegnetPortraet({ figur, taler, udtryk }: PortraetProps) {
   const b = billederFor(figur, udtryk);
   const [blinker, setBlinker] = useState(false);
   const [aaben, setAaben] = useState(false);

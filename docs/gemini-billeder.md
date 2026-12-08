@@ -2,7 +2,7 @@
 
 Henrik, 26. november 2026: Pennedal må bruge billeder, som Gemini har lavet, men det må ikke koste ekstra.
 Derfor laves billederne i den gratis Gemini-app (gemini.google.com), ikke med API'et, der betales pr. billede.
-Der er et dagligt loft for gratis billeder, så det kan tage et par dage at nå dem alle.
+Der er et dagligt loft, også på Henriks AI Plus, så det kan tage et par dage at nå dem alle.
 
 Kun vores egne beskrivelser af scenerne sendes til Google. Aldrig noget om eleverne (krav 4).
 
@@ -136,3 +136,60 @@ Many years later. View through a rainy bus window on a grey day. Outside a wet r
 ```
 Afternoon. A wooden desk seen from the front. A child's hand with a blue sleeve shoves the green notebook into the desk drawer so hard that the drawer slams; small motion lines show the bang.
 ```
+
+## Dialogportrætterne (8. december 2026)
+
+Alle 24 figurer, der taler, har et portræt på 64 x 64 i `public/portraetter/`. Ti af dem har også glad, bange og vred
+(`<figur>-glad.png` osv.). Listen står i `src/game/pixel/portraetter-gemini.ts`, og `portraetter-gemini.test.ts` tjekker filerne.
+
+1. Portrættet bestilles på en **flad magenta baggrund** (#FF00FF), så baggrunden kan fjernes. Send PORTRÆT-STIL plus figurens tekst.
+2. Udtrykkene laves som rettelser i samme chat lige efter portrættet med teksterne under UDTRYK. Figurer uden mund (Den Ufærdige)
+   får tilføjet: "It has no mouth, so show it only with the eyes."
+3. `node scripts/portraet-til-palet.mjs ind.png public/portraetter/<figur>.png` skærer til et kvadrat, fjerner magenta, skalerer ned
+   til 64 x 64 (den farve, der fylder mest i hver blok, vinder, og mørke pixel tæller mere, så omrids og pupiller ikke forsvinder),
+   farver om til masterpaletten (farvetonen vægtes højere, så lys grøn bliver grøn og ikke brun) og lægger et mørkt omrids om lyse kanter.
+4. Afvis billeder med bogstaver, en anden stil eller en figur, der ikke ligner kortet (første udgave af Den Ufærdige var en mand).
+
+Blink og tale: en rettelse, hvor Gemini selv skal finde det gamle billede, tegner en anden figur. Det virker kun, når portrættet
+sættes på som fil (i den indbyggede browser: et `File` i billedfeltets `input[type=file]`). Gemini tegner stadig alle pixel på ny,
+så små ting flytter sig, og billedet hopper, når der skiftes. Derfor er blink og mund ikke lavet endnu.
+
+Gemini-appen på AI Plus har også et loft: 8. december 2026 sagde den stop efter cirka 60 billeder på en dag.
+
+**PORTRÆT-STIL**
+```
+New image, not an edit of earlier images. 16-bit pixel art character portrait for the dialogue box of a SNES-era JRPG, square 1:1 image. Head-and-shoulders bust seen from the front, centred, filling most of the frame. Drawn as if at 64x64 pixels and scaled up: large clearly visible square pixels, clean dark navy outline, soft light from the left, simple cel shading, no gradients except a little dithering. Cute, friendly children's game style. Bold simple shapes, thick dark outlines and clear big eyes so it still reads when shrunk to 64x64; few tiny details, no wrinkle lines. The background is one flat solid pure magenta colour (#FF00FF) and nothing else: no floor, no shadow, no frame, no border. Absolutely no text, letters, numbers or symbols anywhere.
+```
+
+**Figurerne**
+
+- `holm`: An old kind librarian man: short grey-white hair, thick black rectangular glasses, warm tan skin, a calm knowing small smile, a brown tweed jacket over a white shirt and a dark red tie.
+- `lanterne`: Mother Lantern, an old warm lighthouse keeper woman: white hair under a soft white headscarf, round rosy face with a big warm smile, a red-brown knitted sweater, holding a small glowing brass lantern with warm yellow light in her hand at the bottom right.
+- `klatten`: Klatten, a small ink blot creature: a dark navy-black ink drop shape with a rounded body and a pointy top, two big round white eyes with black pupils, a small wobbly mouth, a few tiny ink splashes. Trying to look tough but actually cute.
+- `aeseloere`: Aeseloere, a folded-down corner of a cream book page that has become a small paper bird, like origami: cream-white paper body and wings with a few faint grey ruled lines on the paper, one small black eye, a small yellow beak, a confident cheeky look, seen from the side facing right.
+- `fortaeller`: The storyteller shown as an old open book seen from the front: two cream pages with only short unreadable grey strokes as writing, a brown leather cover, a red ribbon bookmark hanging from the top. No face.
+- `portvagt`: A friendly town gate guard man: navy blue uniform cap with a brown visor, a big bushy brown moustache, tan skin, a blue uniform jacket with a yellow stripe down the front.
+- `raaber`: A town crier man shouting with his mouth wide open: a wide brown hat with a green feather, tan skin, stubble, a red coat with gold buttons.
+- `borgmester`: A pompous old mayor: tall black top hat with a purple band, grey beard and grey moustache, pale skin, a purple coat with a gold chain of office.
+- `ufaerdige`: The Unfinished: a big version of the shadow creature from the reference sheet. A large soft black ghost-like blob, not human: no hair, no shoulders, no nose, no mouth. Its outer edges dissolve into loose unfinished dark purple pencil scribbles, as if nobody finished drawing it. Two small faint glowing pale blue eyes. Sad and mysterious, not scary.
+- `vims`: Vims, a small worn rubber eraser creature standing upright: the top half pink with a little face (two black dot eyes with tiny white highlights, rosy cheeks, a small worried mouth), the bottom half blue with a few darker blue stripes, worn rounded corners, and a pale blue mushroom cap with white spots above him like a hat. Nervous and sweet.
+- `fodnote`: Mrs Footnote, a tiny old lady with very big opinions: grey hair in a tall bun, very big round black glasses, pale skin, a navy blue dress with a white lace collar, a confident little smile.
+- `prinsesse`: Princess Hilde from a fairy tale: long light brown hair, a small gold crown, pale skin with rosy cheeks, a purple dress with a gold brooch, a determined look.
+- `lup`: Commissioner Lup, a detective: brown fedora hat, tan skin, a short dark beard, a brown trench coat with the collar up, holding a magnifying glass with a pale blue lens at the bottom right.
+- `tvivl`: The Doubting Sentence, a standing sheet of paper with rounded corners, split vertically down the middle: the left half cream, the right half pale blue. Each half has one small black eye and a short grey line as a mouth, looking unsure in two directions. A dark navy outline.
+- `snegl`: The Post Snail: a friendly grey snail with a big cream spiral shell, two little eye stalks, a small brown postbag with an orange wax seal on its side.
+- `grumsen`: Grumsen, a fairy tale monster who has become scared: a round green monster with two small horns, big worried eyes, a wide mouth with small white teeth. Cute, not scary.
+- `bip`: Bip, a little science fiction robot: a boxy silver-grey head with a dark screen face showing two light blue eyes and a light blue smile, a small red antenna light on top, grey robot shoulders.
+- `skyggen`: The small shadow creature from the reference sheet, but dark indigo-purple: a small round soft blob like a little ghost with a wavy bottom edge, two big round white eyes with black pupils, a tiny shy smile. Friendly.
+- `halvsaetning`: The Half Sentence, a small creature made of a sheet of cream paper whose right side is torn off with a ragged edge. Short unreadable grey strokes as writing on it, two small black eyes, tiny thin legs.
+- `rimfod`: Rimfod, a big tired stone troll: grey stone skin with cracks and small patches of green moss, a heavy brow, tired half-closed eyes, a flat sad mouth, broad stone shoulders. Melancholic and a little silly.
+- `ekko`: Ekko, an echo spirit: a round pale blue glowing bubble with a darker blue rim, two round black eyes and a round open black mouth like it is saying ooh.
+- `halvfugl`: The Half Bird, a small white songbird with a yellow beak perched on a wooden branch, seen from the side facing right. Its tail and the back half of its body are faded and pale, as if partly rubbed out with an eraser.
+- `tomordet`: The Empty Word, a big cream-white soft block-shaped ghost creature with no eyes, only a very wide grin full of small square teeth. Funny and odd, not scary.
+- `stumming`: A Stumming, a silent creature: a round soft grey blob with two small black eyes and no mouth, only a small pale blue patch where the mouth should be.
+
+**UDTRYK**
+
+- `glad`: Edit the image you just made: keep exactly the same character, pose, colours, size, framing and the flat magenta background. Only change the facial expression to happy: smiling, eyes friendly or closed in joy.
+- `bange`: Edit the first portrait of this character (the neutral one): keep exactly the same character, pose, colours, size, framing and the flat magenta background. Only change the facial expression to scared: wide eyes, raised worried brows, small open mouth.
+- `vred`: Edit the first portrait of this character (the neutral one): keep exactly the same character, pose, colours, size, framing and the flat magenta background. Only change the facial expression to angry: frowning slanted brows, narrowed eyes, mouth turned down.
