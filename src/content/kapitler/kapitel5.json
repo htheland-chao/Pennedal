@@ -323,7 +323,8 @@
           "type": "samtidig",
           "handlinger": [
             {"type": "bjaelker", "til": true},
-            {"type": "musik", "tema": "stille", "overtoning": 800}
+            {"type": "musik", "tema": "stille", "overtoning": 800},
+            {"type": "stemning", "partikler": false}
           ]
         },
         {
@@ -370,7 +371,9 @@
             {"type": "musik", "tema": "stille", "overtoning": 0}
           ]
         },
-        {"type": "vent", "ms": 900},
+        {"type": "ton", "til": "sort", "ms": 400},
+        {"type": "vent", "ms": 700},
+        {"type": "ton", "til": "billede", "ms": 1200},
         {
           "type": "replikker",
           "replikker": [
