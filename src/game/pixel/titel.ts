@@ -10,8 +10,13 @@ import { fyrtaarn, papirtrae, type Tegnkort } from './sprites';
 
 export const TITEL_B = 320;
 export const TITEL_H = 180;
-/** Hvor fyrtårnets lampe sidder i billedet (til lyskeglen i CSS), i pixel. */
-export const FYR_LAMPE: [number, number] = [277, 71];
+/**
+ * Titelbilledet fra den gratis Gemini-app (8. december 2026), farvet om til paletten med `scripts/billede-til-palet.mjs`.
+ * Sæt til null for at bruge den tegnede scene herunder igen.
+ */
+export const TITEL_GEMINI: string | null = 'titel.png';
+/** Hvor fyrtårnets lampe sidder i billedet (til lyskeglen i CSS), i pixel. Samme sted i begge billeder. */
+export const FYR_LAMPE: [number, number] = TITEL_GEMINI ? [278, 70] : [277, 71];
 
 const BAYER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
 const bay = (x: number, y: number) => BAYER[(y & 3) * 4 + (x & 3)] / 16;

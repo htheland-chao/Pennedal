@@ -1,7 +1,7 @@
 import { useMemo, type CSSProperties, type ReactNode } from 'react';
 import { t } from '../content';
 import { FUGL } from '../game/pixel/sprites';
-import { FYR_LAMPE, tegnTitelScene, TITEL_B, TITEL_H } from '../game/pixel/titel';
+import { FYR_LAMPE, tegnTitelScene, TITEL_B, TITEL_GEMINI, TITEL_H } from '../game/pixel/titel';
 import { tegnkortTilLerred } from '../game/pixel/lerred';
 
 /** Ildfluer over bakken: faste pladser, så de ikke springer rundt ved hver tegning. */
@@ -17,7 +17,7 @@ const ILDFLUER = Array.from({ length: 14 }, (_, i) => ({
  * Al tekst er rigtig HTML (krav 1). Bevægelse (fyrets lys, ildfluer, Æseløre) slås fra med "reduceret bevægelse".
  */
 export function Titelskaerm({ children, fod }: { children: ReactNode; fod?: ReactNode }) {
-  const scene = useMemo(() => tegnTitelScene().toDataURL(), []);
+  const scene = useMemo(() => (TITEL_GEMINI ? `${import.meta.env.BASE_URL}${TITEL_GEMINI}` : tegnTitelScene().toDataURL()), []);
   const fugl = useMemo(() => {
     const k = tegnkortTilLerred({ ...FUGL, raekker: FUGL.raekker.map((r) => [...r].reverse().join('')) });
     return k.toDataURL();
