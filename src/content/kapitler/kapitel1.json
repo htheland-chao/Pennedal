@@ -144,7 +144,7 @@
       "opgavetekst": "Tal med hr. Holm.",
       "replikker": [
         { "taler": "holm", "tekst": "Godt, at du kom. Der sker noget mærkeligt med bøgerne." },
-        { "taler": "holm", "tekst": "Hver morgen mangler der flere ord. Nogle bøger stopper midt i en sætning." },
+        { "taler": "holm", "tekst": "Hver morgen mangler der flere ord. Nogle bøger stopper midt i en sætning.", "udtryk": "bange" },
         { "taler": "holm", "tekst": "Jeg har skrevet det hele ned i min {{logbog}}. Den ligger på disken. Vil du læse den?" }
       ]
     },
@@ -198,7 +198,7 @@
       "giver": ["logbog"],
       "replikker": [
         { "taler": "holm", "tekst": "Hviskede? Fra kælderen? Det har jeg ikke lagt mærke til." },
-        { "taler": "holm", "tekst": "Jeg tør ærlig talt ikke gå derned alene. Vil du se, hvad der er i kælderen?" },
+        { "taler": "holm", "tekst": "Jeg tør ærlig talt ikke gå derned alene. Vil du se, hvad der er i kælderen?", "udtryk": "bange" },
         { "taler": "holm", "tekst": "Tag min logbog med. Måske får du brug for den." }
       ]
     },
