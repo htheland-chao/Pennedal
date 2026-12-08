@@ -3,7 +3,7 @@ import { STANDARD_AVATAR } from '../../data/gem';
 import { BFELT, laesBane } from '../../game/bane';
 import { tegnBane, tegnBjergBaggrund, tegnByBaggrund, tegnSkovBaggrund, tegnSoeBaggrund } from '../../game/pixel/banetegn';
 import { figurRammer, type FigurId } from '../../game/pixel/kampliv';
-import { FJENDE_PLADS, HOLD_PLADS, tegnKampBaggrund } from '../../game/pixel/kampscene';
+import { FJENDE_PLADS, HOLD_PLADS, kampBillede } from '../../game/pixel/kampscene';
 import { lerred, tegnkortTilLerred } from '../../game/pixel/lerred';
 import { avatarPixel, FUGL, type Tegnkort } from '../../game/pixel/sprites';
 import { STUMMING, TOMORD, VIMS } from '../../game/pixel/viskeskov';
@@ -87,8 +87,8 @@ function hentGrafik(): Grafik | null {
       ],
       by: url(tegnByBaggrund(Math.ceil((TRAILER_BANE.bredde * BFELT) / 2) + B, H)),
       bane: url(tegnBane(TRAILER_BANE, 'tage')),
-      eng: url(tegnKampBaggrund('skov', false)),
-      kamp: url(tegnKampBaggrund('viskeskov', false)),
+      eng: kampBillede('pennedal')!,
+      kamp: kampBillede('viskeskov')!,
       gaa: strimmel([avatarPixel(a, 'hoejre', 1), avatarPixel(a, 'hoejre', 0), avatarPixel(a, 'hoejre', 2), avatarPixel(a, 'hoejre', 0)], 120),
       avatarLiv: levende('avatar', avatarPixel(a, 'hoejre', 0), 1),
       vims: levende('vims', spejl(VIMS), 1),

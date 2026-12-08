@@ -48,6 +48,7 @@ Kort overblik. Hvornår og hvordan hver ting blev lavet, står i `docs/logbog.md
 ## Åbent og mangler
 
 - **Introens scener** (værelset, landet, kælderen) er billeder fra Gemini i `public/intro/`, med de levende lag fra koden ovenpå.
+- **Kampene** har baggrunde fra Gemini (`public/kamp/`, 8 temaer).
 - **Titelskærmen** bruger et billede fra Gemini (`public/titel.png`) med de levende lag fra koden ovenpå.
 - **Tilbageblik fra Gemini:** billederne laves i Gemini-appen (Henriks AI Plus) ud fra `docs/gemini-billeder.md` (stilark først), alle 18 er lavet (8. december 2026). De tegnede minder i koden bruges kun, hvis et id fjernes fra listen. Et billede kommer i brug, når dets id står i `src/game/pixel/minder/gemini.ts`.
 - **Lyd:** alle 2164 klip findes (26. november 2026). Nye eller ændrede tekster får klip, næste gang lydjobbet kører (`npm run lyd:status`).

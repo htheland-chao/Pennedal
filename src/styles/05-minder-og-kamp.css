@@ -465,3 +465,8 @@
   align-items: center;
   margin: 1rem 0;
 }
+
+/* Med "Mindre uhygge" er kampbaggrundene fra Gemini lidt lysere (8. december 2026). */
+.kampscene.mild .kamp-baggrund {
+  filter: brightness(1.2);
+}

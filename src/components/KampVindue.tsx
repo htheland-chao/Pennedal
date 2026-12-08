@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { kapitler, t, type KampTrin, type TekstId } from '../content';
 import type { Avatar } from '../data/gem';
 import type { Haendelse as Tilpasning } from '../engine/tilpasning';
-import { FJENDE_PLADS, HOLD_PLADS, MARKOER, tegnKampBaggrund } from '../game/pixel/kampscene';
+import { FJENDE_PLADS, HOLD_PLADS, kampBillede, MARKOER, tegnKampBaggrund } from '../game/pixel/kampscene';
 import type { FigurId } from '../game/pixel/kampliv';
 import { hentKendte, huskKendte } from '../data/bestiarium';
 import { avatarPixel, FUGL, KLATTEN, type Tegnkort } from '../game/pixel/sprites';
@@ -132,7 +132,7 @@ export function KampVindue({ trin, niveauFor, fremskridt, avatar, avatarNavn, ta
   // Baggrunden følger stedets tema (Viskeskoven eller Rimbjerget).
   // Blækdybet har sin egen baggrund (14. november 2026). Dens kampe hører ikke til et kapitel.
   const tema = trin.sted === 'dybet' ? 'dybet' : (kapitler.find((k) => k.trin.some((x) => x.id === trin.id))?.steder[trin.sted]?.tema ?? 'viskeskov');
-  const baggrund = uri(`kamp.${trin.sted}.${daempet}`, () => tegnKampBaggrund(tema, !daempet));
+  const baggrund = kampBillede(tema) ?? uri(`kamp.${trin.sted}.${daempet}`, () => tegnKampBaggrund(tema, !daempet));
   // Holdet står til venstre og kigger mod højre, mod væsnerne. Hjælperne er tegnet, så de kigger mod venstre, og spejles.
   const avatarKort = useMemo(() => avatarPixel(avatar, 'hoejre', 0), [avatar]);
   const holdKort: Record<MedlemId, Tegnkort> = { avatar: avatarKort, aeseloere: SPEJLET.fugl, vims: SPEJLET.vims, klatten: SPEJLET.klatten };
@@ -307,7 +307,7 @@ export function KampVindue({ trin, niveauFor, fremskridt, avatar, avatarNavn, ta
           </div>
         )}
         <div className="kamp-felt" ref={felt}>
-          {baggrund && <img className="kamp-lag" src={baggrund} alt="" aria-hidden="true" />}
+          {baggrund && <img className="kamp-lag kamp-baggrund" src={baggrund} alt="" aria-hidden="true" />}
 
           {kamp.fjender.map((f) => {
             const sted = fjendeSted(f.nr);

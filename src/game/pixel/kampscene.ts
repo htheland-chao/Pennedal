@@ -22,6 +22,14 @@ const SKYGGE = hx('#24503a');
 const HORISONT = 74;
 
 /** Baggrunden. moerk giver en truende himmel (uhygge), mild en lysere udgave. */
+/**
+ * Kampbaggrunde fra Gemini-appen (8. december 2026) i `public/kamp/`, farvet om til paletten.
+ * Temaer, der ikke står her, tegnes stadig af tegnKampBaggrund.
+ */
+export const KAMP_GEMINI = ['pennedal', 'viskeskov', 'rimbjerg', 'arkiv', 'blaeksoe', 'halve', 'siden', 'dybet'] as const;
+export const kampBillede = (tema: string): string | null =>
+  (KAMP_GEMINI as readonly string[]).includes(tema) ? `${import.meta.env.BASE_URL}kamp/${tema}.png` : null;
+
 export function tegnKampBaggrund(tema: string, moerk: boolean): HTMLCanvasElement {
   const c = lerred(KAMP_B, KAMP_H);
   const g = c.getContext('2d')!;
