@@ -2,6 +2,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { PNG } from 'pngjs';
 import { describe, expect, it } from 'vitest';
 import { iPaletten } from '../palet';
+import { TITEL_GEMINI } from '../titel';
 import { GEMINI_MINDER } from './gemini';
 
 // Billeder fra Gemini skal være gjort klar med scripts/billede-til-palet.mjs (26. november 2026).
@@ -20,4 +21,15 @@ describe('Gemini-billeder til minderne', () => {
       expect([...fremmede]).toEqual([]);
     });
   it('listen har ingen dubletter', () => expect(new Set(GEMINI_MINDER).size).toBe(GEMINI_MINDER.length));
+  if (TITEL_GEMINI)
+    it('titelbilledet: findes, er 320 x 180 og bruger kun masterpaletten', () => {
+      const png = PNG.sync.read(readFileSync(`public/${TITEL_GEMINI}`));
+      expect([png.width, png.height]).toEqual([320, 180]);
+      let fremmede = 0;
+      for (let i = 0; i < png.data.length; i += 4) {
+        const hex = '#' + [0, 1, 2].map((k) => png.data[i + k].toString(16).padStart(2, '0')).join('');
+        if (!iPaletten(hex)) fremmede++;
+      }
+      expect(fremmede).toBe(0);
+    });
 });
