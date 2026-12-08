@@ -6,6 +6,6 @@
  */
 import type { MindeId } from '../../../content/minder';
 
-export const GEMINI_MINDER: readonly MindeId[] = ['blaek', 'streger', 'koekkenbord', 'skaar3a', 'godnat', 'skaar4a'];
+export const GEMINI_MINDER: readonly MindeId[] = ['blaek', 'streger', 'koekkenbord', 'skaar3a', 'skaar3b', 'godnat', 'skaar4a'];
 
 export const geminiSti = (id: MindeId) => `${import.meta.env.BASE_URL}minder/${id}.png`;
