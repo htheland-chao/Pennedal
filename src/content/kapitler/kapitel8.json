@@ -328,7 +328,9 @@
             {"taler": "fortaeller", "tekst": "Du sætter et punktum. Så bliver der helt stille på siden."}
           ]
         },
+        {"type": "ton", "til": "sort", "ms": 1500},
         {"type": "vent", "ms": 1000},
+        {"type": "ton", "til": "billede", "ms": 1500},
         {
           "type": "samtidig",
           "handlinger": [
@@ -348,6 +350,7 @@
             {"type": "blink"},
             {"type": "figur", "id": "ufaerdige", "toner": "vaek"},
             {"type": "figur", "id": "skyggen", "toner": "frem"},
+            {"type": "stemning", "partikler": true},
             {"type": "musik", "tema": null, "overtoning": 3000}
           ]
         },
