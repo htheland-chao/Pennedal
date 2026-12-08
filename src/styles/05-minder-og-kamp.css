@@ -2,15 +2,15 @@
 .tilbageblik {
   width: min(96vw, 900px);
   max-height: 96vh;
-  background: #f3e7cc;
-  color: #3b2f24;
+  background: #f3ead2;
+  color: #3a2a20;
   border: 0;
   border-radius: 8px;
   padding: 16px;
   overflow: auto;
 }
 .tilbageblik::backdrop {
-  background: #fff6e2;
+  background: #f4efe0;
   animation: minde-lys 1.2s ease-out;
 }
 .tilbageblik.mild::backdrop {
@@ -67,7 +67,7 @@
   from { opacity: 0; transform: translateY(4px); }
 }
 .tilbageblik .knap:focus-visible {
-  outline: 3px solid #6e5440;
+  outline: 3px solid #7a4e33;
   outline-offset: 2px;
 }
 .minder-liste {
@@ -99,7 +99,7 @@
   width: 22px;
   height: 12px;
   border-radius: 6px;
-  background: #1a1e3c;
+  background: #1a1e36;
   border: 2px solid var(--blaek);
   transition: background 0.6s ease;
 }
@@ -210,7 +210,7 @@
 }
 .laes-op-ikon[aria-pressed='true'] {
   border-color: var(--blaek);
-  background: #fbf7ec;
+  background: #f4efe0;
 }
 .laes-op-ikon:focus-visible {
   outline: 3px solid var(--fokus);

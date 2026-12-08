@@ -66,11 +66,11 @@
   letter-spacing: 0.04em;
   color: #f0c45a;
   text-shadow:
-    0 4px 0 #8a5a1e,
-    4px 4px 0 #1d1a2a,
-    -3px 0 0 #1d1a2a,
-    3px 0 0 #1d1a2a,
-    0 -3px 0 #1d1a2a,
+    0 4px 0 #8a5a3a,
+    4px 4px 0 #1b1b24,
+    -3px 0 0 #1b1b24,
+    3px 0 0 #1b1b24,
+    0 -3px 0 #1b1b24,
     0 8px 22px rgb(0 0 0 / 0.55);
   animation: titel-svaev 4s ease-in-out infinite;
 }
@@ -81,7 +81,7 @@
   margin: 0.5rem 0 0;
   font-size: clamp(1.05rem, 2.2vw, 1.3rem);
   color: #f4efe0;
-  text-shadow: 2px 2px 0 #1d1a2a;
+  text-shadow: 2px 2px 0 #1b1b24;
 }
 /* Menuen er en side af blæk med en gylden pixelkant. */
 .titel-menu {
@@ -90,7 +90,7 @@
   background: rgb(14 16 34 / 0.82);
   border: 4px solid #f0c45a;
   box-shadow:
-    0 0 0 4px #1d1a2a,
+    0 0 0 4px #1b1b24,
     6px 6px 0 4px rgb(0 0 0 / 0.45);
   image-rendering: pixelated;
 }
@@ -107,11 +107,11 @@
 .titel-menu .knap-primaer {
   border-image-source: var(--knap-guld);
   color: #2a170f;
-  box-shadow: 0 4px 0 #8a5a1e;
+  box-shadow: 0 4px 0 #8a5a3a;
   font-weight: 700;
 }
 .titel-menu :focus-visible {
-  outline: 3px solid #fbf7ec;
+  outline: 3px solid #f4efe0;
   outline-offset: 4px;
 }
 .titel-menu .knap-diskret {
@@ -124,8 +124,8 @@
   bottom: 0.6rem;
   margin: 0;
   font-size: 0.85rem;
-  color: #c9c2d6;
-  text-shadow: 1px 1px 0 #1d1a2a;
+  color: #b9bfcf;
+  text-shadow: 1px 1px 0 #1b1b24;
   text-align: center;
 }
 @media (max-width: 760px) {
@@ -261,7 +261,7 @@
   margin: 0.4rem 0 0;
   font-family: var(--pixelskrift);
   font-size: 1rem;
-  color: #8a5a1e;
+  color: #8a5a3a;
 }
 .kapitelkort-titel {
   margin: 0.1rem 0 1rem;
@@ -339,7 +339,7 @@
   background:
     radial-gradient(ellipse at 50% -10%, rgb(240 196 90 / 0.18), transparent 55%),
     radial-gradient(circle at 20% 80%, rgb(80 60 140 / 0.35), transparent 40%),
-    linear-gradient(180deg, #1a1838 0%, #0b0a1c 60%, #05040e 100%);
+    linear-gradient(180deg, #1a1e36 0%, #070912 60%, #070912 100%);
   position: relative;
   overflow-x: hidden;
 }
@@ -374,13 +374,13 @@
   padding: 1.4rem 1.4rem 1.2rem;
   background: rgb(14 16 34 / 0.88);
   border: 4px solid #f0c45a;
-  box-shadow: 0 0 0 4px #1d1a2a, 6px 6px 0 4px rgb(0 0 0 / 0.45);
+  box-shadow: 0 0 0 4px #1b1b24, 6px 6px 0 4px rgb(0 0 0 / 0.45);
 }
 .dybet-kort .knap {
   color: #1b1b24;
 }
 .dybet-kort .knap-diskret {
-  color: #fbf7ec;
+  color: #f4efe0;
 }
 .dybet-hud .lille-tekst {
   color: #c9c3e0;
@@ -391,7 +391,7 @@
   font-weight: 700;
 }
 .dybet-kort :focus-visible {
-  outline: 3px solid #fbf7ec;
+  outline: 3px solid #f4efe0;
   outline-offset: 3px;
 }
 .dybet-titel {
@@ -399,7 +399,7 @@
   font-family: var(--pixelskrift);
   font-size: clamp(2.2rem, 7vw, 3.6rem);
   color: #f0c45a;
-  text-shadow: 0 3px 0 #8a5a1e, 3px 3px 0 #1d1a2a;
+  text-shadow: 0 3px 0 #8a5a3a, 3px 3px 0 #1b1b24;
   text-align: center;
 }
 .dybet-kort h2 {
@@ -436,9 +436,9 @@
   padding: 0.5rem 0.7rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  background: #fbf7ec;
+  background: #f4efe0;
   color: #1b1b24;
-  border: 3px solid #1d1a2a;
+  border: 3px solid #1b1b24;
 }
 .dybet-hud {
   position: relative;

@@ -35,7 +35,7 @@
   width: 100cqw;
   height: 100cqh;
   transform: none;
-  background: radial-gradient(circle, transparent 0, transparent 20%, #05060c 70%);
+  background: radial-gradient(circle, transparent 0, transparent 20%, #070912 70%);
   background-size: 300% 300%;
   background-position: center;
   animation: fx-lukker 1.6s ease-in forwards;
@@ -105,14 +105,14 @@
 .overgang-portal {
   /* Portalen dækker skærmen helt fra første billede, så man ikke ser Pennedal, før man er faldet igennem.
      Mørket forsvinder, når Pennedal åbner sig som en lysende cirkel (Henrik, 16. november 2026). */
-  background: #0b0d18;
+  background: #070912;
   animation: portal-bag 0.01s 1.9s forwards;
 }
 @keyframes portal-bag {
   to { background: transparent; }
 }
 .overgang-skift {
-  background: linear-gradient(100deg, transparent 0 30%, #0b0d18 40% 60%, transparent 70%);
+  background: linear-gradient(100deg, transparent 0 30%, #070912 40% 60%, transparent 70%);
   background-size: 300% 100%;
   animation: overgang-stroeg 0.8s steps(8) forwards;
 }
@@ -131,7 +131,7 @@
   border-radius: 50%;
   background:
     radial-gradient(circle, transparent 0 8%, rgb(11 13 24 / 0.0) 9%, transparent 10%),
-    repeating-conic-gradient(from 0deg, #0b0d18 0 14deg, #1f2a44 14deg 22deg, #f0c45a 22deg 23deg, #0b0d18 23deg 36deg);
+    repeating-conic-gradient(from 0deg, #070912 0 14deg, #2a2f48 14deg 22deg, #f0c45a 22deg 23deg, #070912 23deg 36deg);
   -webkit-mask: radial-gradient(circle, transparent var(--hul, 0%), #000 calc(var(--hul, 0%) + 1%));
   mask: radial-gradient(circle, #000 0 100%);
   animation: portal-hvirvel 1.2s cubic-bezier(0.6, 0, 0.9, 0.4) forwards, portal-drej 1.2s linear forwards, portal-skjul 0.01s 1.9s forwards;
@@ -148,7 +148,7 @@
 .portal-fald {
   position: absolute;
   inset: 0;
-  background: #0b0d18;
+  background: #070912;
   opacity: 0;
   animation: portal-vis 0.1s 1s forwards, portal-skjul 0.3s 1.9s forwards;
 }
@@ -176,7 +176,7 @@
 .portal-aabning {
   position: absolute;
   inset: 0;
-  background: #0b0d18;
+  background: #070912;
   -webkit-mask: radial-gradient(circle at 50% 55%, transparent var(--r, 0%), #000 calc(var(--r, 0%) + 0.5%));
   mask: radial-gradient(circle at 50% 55%, transparent var(--r, 0%), #000 calc(var(--r, 0%) + 0.5%));
   opacity: 0;
@@ -221,7 +221,7 @@
   }
   .overgang-portal,
   .overgang {
-    background: #0b0d18;
+    background: #070912;
     animation: overgang-fade 0.6s ease-out forwards;
   }
 }

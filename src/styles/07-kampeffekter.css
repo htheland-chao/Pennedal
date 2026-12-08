@@ -29,7 +29,7 @@
 .kampscene .kamp-hold .kamp-maaler {
   grid-column: 1 / -1;
   height: 0.6rem;
-  border: 2px solid #0b0d18;
+  border: 2px solid #070912;
 }
 .kampscene .kamp-maaler.liv.lav > span {
   background: #e0a030;
@@ -48,7 +48,7 @@
 .kamp-kombi {
   margin: 0.3rem 0 0;
   font-size: 0.85rem;
-  color: #d9d2bf;
+  color: #d9d2bd;
 }
 .kamp-kombi.klar {
   color: #f0c45a;
@@ -287,8 +287,8 @@
   font-size: clamp(1.4rem, 3.6cqw, 3rem);
   font-weight: 800;
   color: #fff;
-  -webkit-text-stroke: 0.2cqw #0b0d18;
-  text-shadow: 0 0.3cqw 0 #0b0d18;
+  -webkit-text-stroke: 0.2cqw #070912;
+  text-shadow: 0 0.3cqw 0 #070912;
   white-space: nowrap;
   animation: fx-tal 1s 0.4s ease-out both;
 }
@@ -410,7 +410,7 @@
   width: 5cqw;
   height: 5cqw;
   border-radius: 50%;
-  background: #0b0d18;
+  background: #070912;
   box-shadow: 0 0 0 0.4cqw #f4efe0;
   animation: fx-punktum 0.8s cubic-bezier(0.5, 0, 1, 0.5) both;
 }

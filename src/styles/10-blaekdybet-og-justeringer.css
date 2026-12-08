@@ -26,14 +26,14 @@
 .dybet-rum-nr {
   margin: 0;
   font-family: var(--pixelskrift);
-  color: #c9c2d6;
+  color: #b9bfcf;
 }
 .dybet-rum-kamp {
   border-color: #c85a5a;
 }
 .dybet-rum-hvile {
   border-color: #ffe9a8;
-  box-shadow: 0 0 0 4px #1d1a2a, 0 0 40px 6px rgb(255 214 120 / 0.35);
+  box-shadow: 0 0 0 4px #1b1b24, 0 0 40px 6px rgb(255 214 120 / 0.35);
 }
 .dybet-gaver {
   display: grid;
@@ -50,8 +50,8 @@
   text-align: center;
   color: #1b1b24;
   background: #f4efe0;
-  border: 3px solid #1d1a2a;
-  box-shadow: 0 4px 0 #8a5a1e;
+  border: 3px solid #1b1b24;
+  box-shadow: 0 4px 0 #8a5a3a;
   cursor: pointer;
   transition: transform 0.12s ease-out;
 }
@@ -81,7 +81,7 @@
   border-radius: 40% 40% 20% 20%;
 }
 .dybet-gave-klatten {
-  background: #1d1a2a;
+  background: #1b1b24;
   border-radius: 50% 50% 45% 45% / 30% 30% 70% 70%;
   box-shadow: inset 6px -4px 0 -3px #fff, inset -6px -4px 0 -3px #fff;
 }
@@ -101,7 +101,7 @@
   font-size: 1.5rem;
   letter-spacing: 0.06em;
   padding: 0.5rem 0.8rem;
-  background: #fbf7ec;
+  background: #f4efe0;
   color: #1b1b24;
   text-align: center;
   user-select: all;
@@ -132,8 +132,8 @@
   justify-content: center;
   gap: 0.6rem;
   padding: 0.75rem;
-  background: #07060f;
-  color: #fbf7ec;
+  background: #070912;
+  color: #f4efe0;
 }
 .dybet-bane .spilflade-ramme {
   width: min(100%, calc((100vh - 6rem) * 16 / 9));
@@ -149,7 +149,7 @@
   margin: 0;
 }
 .dybet-bane-bar .knap-diskret {
-  color: #fbf7ec;
+  color: #f4efe0;
 }
 
 /* Et nyt ord, når svaret er fundet ved at prøve sig frem (13. november 2026). */
@@ -343,7 +343,7 @@ dialog.modal.taske-vindue .ting-tekst {
 }
 .knap-primaer {
   border-image-source: var(--knap-moerk);
-  color: #fbf3dc;
+  color: #f4efe0;
   font-weight: 700;
   text-shadow: 0 2px 0 #0e1322;
 }
@@ -375,7 +375,7 @@ dialog.modal.taske-vindue .ting-tekst {
 }
 .titel-menu .knap-primaer {
   border-image-source: var(--knap-moerk);
-  color: #fbf3dc;
+  color: #f4efe0;
   box-shadow: 0 4px 0 rgb(20 12 8 / 0.5);
 }
 .titel-menu .knap-diskret {
@@ -393,7 +393,7 @@ dialog.modal.dialogboks,
   color: #2a170f;
 }
 dialog.modal.dialogboks .taler-navn {
-  color: #2f4580;
+  color: #28467c;
 }
 dialog.modal.dialogboks .fortaeller {
   color: #3a2a20;
@@ -403,7 +403,7 @@ dialog.modal.dialogboks .fortaeller {
   color: #5a4632;
 }
 .verden > .panel.hud .naeste-overskrift {
-  color: #7a4e1f;
+  color: #7a4e33;
 }
 .hud-knapper .knap {
   border: 12px solid transparent;
@@ -422,7 +422,7 @@ dialog.modal.dialogboks .fortaeller {
 /* Den Ufærdige taler stadig fra mørket: mørk ramme og lys tekst. */
 dialog.modal.dialogboks.taler-ufaerdige {
   border-image-source: var(--pixelramme-moerk);
-  color: #d9e3f0;
+  color: #c9dcf2;
 }
 dialog.modal.dialogboks.taler-ufaerdige .taler-navn {
   color: #8f98c0;

@@ -1,14 +1,14 @@
 :root {
-  --blaek: #1f2a44;
+  --blaek: #2a2f48;
   --blaek-lys: #33416a;
-  --papir: #f7f1e3;
-  --papir-moerk: #ebe2cc;
-  --guld: #e5b84c;
+  --papir: #f4efe0;
+  --papir-moerk: #f3ead2;
+  --guld: #e5c03a;
   --guld-lys: #ffe9a8;
-  --roed: #b0413e;
-  --groen: #2e7d4f;
+  --roed: #a83b33;
+  --groen: #3d7a57;
   --tekst: #1b1b24;
-  --tekst-svag: #4d4d5c;
+  --tekst-svag: #4f4a57;
   --fokus: #ffbf00;
   --skrift: 'Atkinson Hyperlegible', system-ui, sans-serif;
   --basis: 18px;
@@ -233,7 +233,7 @@ legend {
   position: sticky;
   top: 1rem;
   text-align: center;
-  background: linear-gradient(#dfe9f7, #f7f1e3);
+  background: linear-gradient(#dfe9f7, #f4efe0);
   border-radius: 18px;
   padding: 1rem;
 }
