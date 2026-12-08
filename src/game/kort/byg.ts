@@ -13,6 +13,7 @@ import { FODNOTETAL, FRU_FODNOTE, HAEFTE_KORT, TVIVL, UFAERDIGE_KORT } from '../
 import { BREV, KRUSEDULLE, POSTSNEGL, hytte } from '../pixel/blaeksoe';
 import { BIP, GRUMSEN, LUP, PRINSESSE, SPOR } from '../pixel/halvelande';
 import { HALVSAETNING, LILLE_SKYGGE } from '../pixel/sidstesiden';
+import { brugMaleri } from './maleri';
 
 /**
  * Bygger stedet, når scenen starter: jorden, vandet, træerne, møblerne og alle figurer og ting.
@@ -22,10 +23,12 @@ import { HALVSAETNING, LILLE_SKYGGE } from '../pixel/sidstesiden';
 export function moebel(s: KortScene, c: string, tx: number, ty: number, kaelder: boolean) {
   const k = s.kort;
   const saet = (noegle: string, x: number, bund: number) =>
-    s.add
-      .image(x, bund, noegle)
-      .setOrigin(0, 1)
-      .setDepth(bund - 1);
+    s.staaende.ting.push(
+      s.add
+        .image(x, bund, noegle)
+        .setOrigin(0, 1)
+        .setDepth(bund - 1),
+    );
   if (c === 'R') saet(s.tekstur(`px-reol-v-${kaelder}`, reol(26, kaelder)), tx * FELT, ty * FELT + 16);
   else if (c === 'r' && k.tegn(tx, ty - 1) !== 'r') saet(s.tekstur(`px-reol-f-${kaelder}`, reol(30, kaelder)), tx * FELT, (ty + 2) * FELT);
   else if (c === 'P') saet(s.tekstur('px-plante', PLANTE), tx * FELT + 3, ty * FELT + 15);
@@ -84,12 +87,15 @@ export function byggGrund(s: KortScene, tema: string, inde: boolean) {
           : tema === 'siden'
             ? linjeretPapir(grund0)
             : grund0;
-  s.add
-    .image(0, 0, s.tekstur(`px-grund-${tema}`, grund, true))
-    .setOrigin(0)
-    .setDepth(-100000);
+  s.staaende.grund.push(
+    s.add
+      .image(0, 0, s.tekstur(`px-grund-${tema}`, grund, true))
+      .setOrigin(0)
+      .setDepth(-100000),
+  );
   for (let i = 0; i < 3; i++) s.tekstur(`px-vand-${tema}-${i}`, tegnVand(s.kort, i, tema), true);
   s.vand = s.add.image(0, 0, `px-vand-${tema}-0`).setOrigin(0).setDepth(-99999);
+  s.staaende.grund.push(s.vand);
 
   // Træer, stolper, planker, blade og fyrtårne fra kortet.
   for (let ty = 0; ty < s.kort.hoejde; ty++)
@@ -101,10 +107,12 @@ export function byggGrund(s: KortScene, tema: string, inde: boolean) {
         // Træerne sættes nedenfor ud fra traePladser, så de passer med skyggerne.
       } else if (c === 'p') {
         const y = ty * FELT + 13;
-        s.add
-          .image(tx * FELT + 8, y, 'px-stolpe')
-          .setOrigin(0.5, 1)
-          .setDepth(y);
+        s.staaende.ting.push(
+          s.add
+            .image(tx * FELT + 8, y, 'px-stolpe')
+            .setOrigin(0.5, 1)
+            .setDepth(y),
+        );
       } else if (c === 'q') {
         const y0 = Math.round(ty * FELT + 6 + b * 4);
         s.planker.push(
@@ -115,27 +123,36 @@ export function byggGrund(s: KortScene, tema: string, inde: boolean) {
             .setData('y0', y0),
         );
       } else if (c === 'L') {
-        s.add
-          .image(tx * FELT + 1, ty * FELT + 6, 'px-blade')
-          .setOrigin(0)
-          .setDepth(-99980);
+        s.staaende.grund.push(
+          s.add
+            .image(tx * FELT + 1, ty * FELT + 6, 'px-blade')
+            .setOrigin(0)
+            .setDepth(-99980),
+        );
       } else if (c === 'F') {
         const y = (ty + 1) * FELT - 1;
-        s.add
-          .image(tx * FELT + 8, y, 'px-fyr')
-          .setOrigin(0.5, 1)
-          .setDepth(y);
+        s.staaende.ting.push(
+          s.add
+            .image(tx * FELT + 8, y, 'px-fyr')
+            .setOrigin(0.5, 1)
+            .setDepth(y),
+        );
         s.fyrLamper.push({ x: tx * FELT + 8, y: y - 44 });
       } else if (c === 'f' && s.kort.tegn(tx - 1, ty) !== 'f' && s.kort.tegn(tx, ty - 1) !== 'f') {
         const y = (ty + 2) * FELT;
-        s.add
-          .image(tx * FELT, y, s.tekstur('px-springvand', SPRINGVAND))
-          .setOrigin(0, 1)
-          .setDepth(y - 1);
+        s.staaende.ting.push(
+          s.add
+            .image(tx * FELT, y, s.tekstur('px-springvand', SPRINGVAND))
+            .setOrigin(0, 1)
+            .setDepth(y - 1),
+        );
       } else if (inde) moebel(s, c, tx, ty, tema === 'kaelder' || tema === 'arkiv');
     }
 
   for (const t of traePladser(s.kort)) s.traeBilleder.push(s.add.image(t.x, t.y, vaelgForm(traeer[t.nr], t.x, t.y)).setOrigin(0.5, 1).setDepth(t.y));
+  s.staaende.ting.push(...s.traeBilleder);
+  // Et malet sted: maleriet erstatter det tegnede (se kort/maleri.ts).
+  brugMaleri(s, s.staaende.grund, s.staaende.ting);
 }
 
 /** Stedets figurer og ting: Klatten, skilte, personer, væsner, broen og alt det andet fra kapitlets objekter. */

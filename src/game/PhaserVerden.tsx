@@ -58,7 +58,7 @@ export function PhaserVerden(props: Props) {
   const aktivNoegle = useRef(sceneNoegle(props.sted));
   const scene = () => spil.current?.scene.getScene(aktivNoegle.current) as KortScene | BaneScene | undefined;
   const stoerrelse = (): [number, number] => [VIS_B * SKALA, VIS_H * SKALA];
-  const sceneData = () => ({ sted: props.sted, aktiv: props.aktiv, aktive: props.aktive, mindreUhygge: props.mindreUhygge, skjulte: props.skjulte, baneKlaret: props.baneKlaret, svaer: props.svaer });
+  const sceneData = () => ({ sted: props.sted, stedId: props.stedId, aktiv: props.aktiv, aktive: props.aktive, mindreUhygge: props.mindreUhygge, skjulte: props.skjulte, baneKlaret: props.baneKlaret, svaer: props.svaer });
 
   // Opret spillet én gang.
   useEffect(() => {
