@@ -25,7 +25,8 @@ if (kh > kilde.height) {
   kb = Math.round((kh * B) / H);
 }
 const udsnit = { x: Math.floor((kilde.width - kb) / 2), y: Math.floor((kilde.height - kh) / 2), b: kb, h: kh };
-const resultat = nedskaler(kilde, udsnit, B, H);
+// Mørke pixel tæller ikke ekstra her: på et helt landskab giver det prikker over det hele.
+const resultat = nedskaler(kilde, udsnit, B, H, null, 1);
 fs.writeFileSync(ud, PNG.sync.write(resultat));
 const afvigelse = Math.abs(kilde.width / kilde.height - B / H) / (B / H);
 console.log(`${ud}: ${B} x ${H}${afvigelse > 0.05 ? `, OBS: Geminis billede havde et andet forhold (${Math.round(afvigelse * 100)} procent skåret væk)` : ''}`);

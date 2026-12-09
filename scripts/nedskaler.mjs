@@ -11,9 +11,10 @@ const VAEGT_FARVE = 3;
 
 /**
  * kilde: PNG fra pngjs. udsnit: {x, y, b, h} i kilden. B x H: størrelsen ud.
+ * vaegtMoerk: hvor meget mørke pixel tæller (1 = som alle andre; malede steder bruger 1, så de ikke bliver prikkede).
  * erBaggrund(r, g, b): valgfri. Er mere end halvdelen af en blok baggrund, bliver pixlen gennemsigtig.
  */
-export function nedskaler(kilde, udsnit, B, H, erBaggrund = null) {
+export function nedskaler(kilde, udsnit, B, H, erBaggrund = null, vaegtMoerk = VAEGT_MOERK) {
   const cache = new Map();
   const ud = new PNG({ width: B, height: H });
   for (let y = 0; y < H; y++)
@@ -39,7 +40,7 @@ export function nedskaler(kilde, udsnit, B, H, erBaggrund = null) {
             farve = toNaermeste(lab(pr, pg, pb), VAEGT_FARVE)[0];
             cache.set(noegle, farve);
           }
-          stemmer.set(farve, (stemmer.get(farve) ?? 0) + (farve.lab[0] < 0.36 ? VAEGT_MOERK : 1));
+          stemmer.set(farve, (stemmer.get(farve) ?? 0) + (farve.lab[0] < 0.36 ? vaegtMoerk : 1));
           n++;
         }
       const o = (y * B + x) * 4;

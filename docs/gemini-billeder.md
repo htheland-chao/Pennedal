@@ -218,5 +218,9 @@ Repaint this attached top-down game map as a 16-bit SNES-era JRPG pixel art map,
 portraits in this chat. Keep the layout exactly: every tree, path, water edge, house, wall, rock and object
 must stay in exactly the same place and size, seen from the same top-down angle, with the same aspect ratio.
 Only improve the drawing: richer textures, soft light from the left, soft shadows, small details on the ground.
-No characters, people or animals. Absolutely no text, letters, numbers or symbols anywhere.
+White trees are paper fir trees: folded cream-white paper with crisp fold lines, not snow. Do not add any
+buildings, huts, rocks or objects that are not in the map, and do not remove any. No characters, people or animals. Absolutely no text, letters, numbers or symbols anywhere.
 ```
+
+Hent maleriet som JPEG i 2 gange kortets størrelse (passer under grænsen for svar fra den indbyggede browser).
+Uden "paper fir trees" maler Gemini snedækkede graner, og uden forbuddet mod nye ting tilføjer den hytter på steder, man kan gå.

@@ -11,7 +11,7 @@ import Phaser from 'phaser';
 import type { KortScene } from '../KortScene';
 
 /** Steder med et malet billede i public/steder/<sted>.png. */
-export const MALEDE_STEDER: readonly string[] = [];
+export const MALEDE_STEDER: readonly string[] = ['pennedal', 'torvet', 'fyrtaarn'];
 
 export const harMaleri = (sted: string) => MALEDE_STEDER.includes(sted);
 export const maleriNoegle = (sted: string) => `maleri-${sted}`;
