@@ -209,6 +209,7 @@ Koden står i `src/game/kort/maleri.ts`, og et sted bruger sit maleri, når dets
    størrelse og farver.
 4. I spillet ligger maleriet nederst. Hver ting, man kan gå bag om (træer, stolper, fyrtårnet, springvandet,
    møblerne), klippes ud af maleriet med tingens egen form (en pixel bredere) og står med samme dybde som før.
+   Udsnittene ligger på ét atlas (ét billede), så der ikke bliver hundredvis af små billeder.
    Afvis et maleri, hvor træer, vand eller huse er flyttet, for så passer det ikke med felterne.
 
 **STED**
