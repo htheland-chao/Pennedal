@@ -3,7 +3,7 @@ import type { TingId } from '../engine/taske';
 import { tegnkortTilLerred } from '../game/pixel/lerred';
 import { portraetBilleder, type Billeder, type PortraetFigur } from '../game/pixel/levende';
 import { PORTRAETTER } from '../game/pixel/portraetter';
-import { geminiPortraetSti, harGeminiPortraet, PORTRAET_STR } from '../game/pixel/portraetter-gemini';
+import { geminiPortraetSti, harGeminiBillede, harGeminiPortraet, PORTRAET_STR, type GeminiBillede } from '../game/pixel/portraetter-gemini';
 import type { Tegnkort } from '../game/pixel/sprites';
 import { TING_IKONER } from '../game/pixel/ting';
 import { medUdtryk, type Udtryk } from '../game/pixel/udtryk';
@@ -57,36 +57,14 @@ export function LevendePortraet(props: PortraetProps) {
   return harGeminiPortraet(props.figur) ? <GeminiPortraet {...props} /> : <TegnetPortraet {...props} />;
 }
 
-/**
- * Gemini-portrættet: 64 x 64 med udtryk. Det vipper let, mens figuren taler (CSS-klassen taler),
- * men blinker ikke endnu, fordi der ikke er lavet billeder med lukkede øjne.
- */
-function GeminiPortraet({ figur, taler, udtryk }: PortraetProps) {
-  const stille = brugerMindreBevaegelse();
-  return (
-    <img
-      className={`pixel-portraet levende gemini${taler && !stille ? ' taler' : ''}`}
-      src={geminiPortraetSti(figur, udtryk)}
-      alt=""
-      width={PORTRAET_STR}
-      height={PORTRAET_STR}
-      data-billede="hvile"
-    />
-  );
-}
-
-/**
- * Et levende, tegnet portræt (13. november 2026): figuren blinker en gang imellem og bevæger munden,
- * mens den taler. Under "reduceret bevægelse" i styresystemet står portrættet stille. Rent pynt.
- */
-function TegnetPortraet({ figur, taler, udtryk }: PortraetProps) {
-  const b = billederFor(figur, udtryk);
+/** Blinker en gang imellem (ca. hvert 2-5 sekund, 140 ms). Står stille, når `aktiv` er falsk. */
+function useBlink(aktiv: boolean, figur: PortraetFigur): boolean {
   const [blinker, setBlinker] = useState(false);
-  const [aaben, setAaben] = useState(false);
-  const stille = brugerMindreBevaegelse();
-
   useEffect(() => {
-    if (stille) return;
+    if (!aktiv) {
+      setBlinker(false);
+      return;
+    }
     let tid: ReturnType<typeof setTimeout>;
     const naeste = () => {
       tid = setTimeout(() => {
@@ -99,10 +77,15 @@ function TegnetPortraet({ figur, taler, udtryk }: PortraetProps) {
     };
     naeste();
     return () => clearTimeout(tid);
-  }, [stille, figur]);
+  }, [aktiv, figur]);
+  return blinker;
+}
 
+/** Åbner og lukker munden skiftevis, mens figuren taler. */
+function useMund(aktiv: boolean): boolean {
+  const [aaben, setAaben] = useState(false);
   useEffect(() => {
-    if (!taler || stille) {
+    if (!aktiv) {
       setAaben(false);
       return;
     }
@@ -113,7 +96,48 @@ function TegnetPortraet({ figur, taler, udtryk }: PortraetProps) {
     };
     skift();
     return () => clearTimeout(tid);
-  }, [taler, stille]);
+  }, [aktiv]);
+  return aaben;
+}
+
+/**
+ * Gemini-portrættet: 64 x 64 med udtryk. Det vipper let, mens figuren taler (CSS-klassen taler).
+ * Det faste portræt blinker en gang imellem og åbner munden under tale (10. december 2026), hvis billederne findes.
+ * Udtrykkene (glad, bange, vred) står stille. Under "reduceret bevægelse" står portrættet helt stille.
+ */
+function GeminiPortraet({ figur, taler, udtryk }: PortraetProps) {
+  const stille = brugerMindreBevaegelse();
+  const kanBlinke = !stille && harGeminiBillede(figur, 'blink', udtryk);
+  const kanTale = !stille && taler && harGeminiBillede(figur, 'tale', udtryk);
+  const blinker = useBlink(kanBlinke, figur);
+  const aaben = useMund(kanTale);
+  // Hent blink- og talebilledet på forhånd, så det første skift ikke blinker hvidt.
+  useEffect(() => {
+    for (const b of ['blink', 'tale'] as const)
+      if (!stille && harGeminiBillede(figur, b, udtryk)) new Image().src = geminiPortraetSti(figur, udtryk, b);
+  }, [figur, udtryk, stille]);
+  const navn: GeminiBillede = blinker ? 'blink' : aaben ? 'tale' : 'hvile';
+  return (
+    <img
+      className={`pixel-portraet levende gemini${taler && !stille ? ' taler' : ''}`}
+      src={geminiPortraetSti(figur, udtryk, navn)}
+      alt=""
+      width={PORTRAET_STR}
+      height={PORTRAET_STR}
+      data-billede={navn}
+    />
+  );
+}
+
+/**
+ * Et levende, tegnet portræt (13. november 2026): figuren blinker en gang imellem og bevæger munden,
+ * mens den taler. Under "reduceret bevægelse" i styresystemet står portrættet stille. Rent pynt.
+ */
+function TegnetPortraet({ figur, taler, udtryk }: PortraetProps) {
+  const b = billederFor(figur, udtryk);
+  const stille = brugerMindreBevaegelse();
+  const blinker = useBlink(!stille, figur);
+  const aaben = useMund(taler && !stille);
 
   const navn = blinker ? (aaben ? 'blinkTale' : 'blink') : aaben ? 'tale' : 'hvile';
   const u = udtryk ? `.${udtryk}` : '';
