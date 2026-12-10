@@ -91,7 +91,8 @@ describe('Gemini-portrætter', () => {
     expect(geminiPortraetFil('lup', 'glad', 'blink')).toBe('lup-glad-blink.png');
     expect(geminiPortraetFil('holm', 'vred', 'tale')).toBe('holm-vred-tale.png');
     expect(geminiPortraetFil('rimfod', 'vred', 'tale')).toBe('rimfod-vred.png');
-    for (const f of GEMINI_UDTRYK_BLINK) expect(GEMINI_UDTRYK).toContain(f);
+    expect([...GEMINI_UDTRYK_BLINK].sort()).toEqual([...GEMINI_UDTRYK].sort());
+    expect(geminiPortraetFil('holm', 'bange', 'blink')).toBe('holm-bange-blink.png');
     expect(harGeminiBillede('aeseloere', 'tale', 'glad')).toBe(false);
     // Portvagten har ingen udtryk, så han blinker også, når replikken har et udtryk.
     expect(geminiPortraetFil('portvagt', 'glad', 'tale')).toBe('portvagt-tale.png');

@@ -87,11 +87,8 @@ export const visesNeutral = (figur: PortraetFigur, udtryk?: Udtryk) => !udtryk |
  */
 export const GEMINI_UDTRYK_TALE: readonly PortraetFigur[] = GEMINI_UDTRYK.filter((f) => GEMINI_TALE.includes(f));
 
-/**
- * Figurer, hvor udtrykkene også blinker, <figur>-<udtryk>-blink.png (10. december 2026).
- * Resten af GEMINI_UDTRYK mangler billeder (Geminis dagsloft), så de står stille indtil videre.
- */
-export const GEMINI_UDTRYK_BLINK: readonly PortraetFigur[] = ['vims', 'fodnote', 'lup'];
+/** Figurer, hvor udtrykkene også blinker, <figur>-<udtryk>-blink.png (10. december 2026). Det er alle ti. */
+export const GEMINI_UDTRYK_BLINK: readonly PortraetFigur[] = GEMINI_UDTRYK;
 
 /** Findes billedet? Udtrykkene blinker for GEMINI_UDTRYK_BLINK og taler for GEMINI_UDTRYK_TALE. */
 export function harGeminiBillede(figur: PortraetFigur, billede: GeminiBillede, udtryk?: Udtryk): boolean {
