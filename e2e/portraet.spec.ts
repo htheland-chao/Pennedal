@@ -64,7 +64,8 @@ async function billederSet(page: import('@playwright/test').Page, ms: number): P
 
 async function holmTaler(page: import('@playwright/test').Page) {
   await page.goto('/?hop=k1-holm');
-  await page.evaluate(() => (window as unknown as { __pennedal: { gaaTil: (id: string) => void } }).__pennedal.gaaTil('holm'));
+  // Panelets knap (som i kapitel1.spec.ts). Den virker også, før hovedpersonen er gået hen til Holm.
+  await page.locator('.panel').getByRole('button', { name: 'Undersøg hr. Holm' }).click({ timeout: 20_000 });
   await expect(page.locator('dialog.dialogboks')).toContainText('Godt, at du kom', { timeout: 20_000 });
 }
 

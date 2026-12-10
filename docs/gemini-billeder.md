@@ -150,9 +150,18 @@ Alle 24 figurer, der taler, har et portræt på 64 x 64 i `public/portraetter/`.
    farver om til masterpaletten (farvetonen vægtes højere, så lys grøn bliver grøn og ikke brun) og lægger et mørkt omrids om lyse kanter.
 4. Afvis billeder med bogstaver, en anden stil eller en figur, der ikke ligner kortet (første udgave af Den Ufærdige var en mand).
 
-Blink og tale: en rettelse, hvor Gemini selv skal finde det gamle billede, tegner en anden figur. Det virker kun, når portrættet
-sættes på som fil (i den indbyggede browser: et `File` i billedfeltets `input[type=file]`). Gemini tegner stadig alle pixel på ny,
-så små ting flytter sig, og billedet hopper, når der skiftes. Derfor er blink og mund ikke lavet endnu.
+Blink og tale (9.-10. december 2026): en rettelse, hvor Gemini selv skal finde det gamle billede, tegner en anden figur.
+Det virker, når portrættet sættes på som fil (i den indbyggede browser: et `File` i billedfeltets `input[type=file]`), x8 (512 pixel) på magenta.
+Prompt til blink: `Edit this exact pixel art image: close the eyes (blinking), change nothing else, keep the magenta background and the same pixel grid.`
+Til tale det samme, men `open the mouth as if talking`. Gemini tegner stadig alle pixel på ny, så `scripts/portraet-flet.mjs` tager kun
+de ændrede pixel, der ligger tæt sammen. Resultatet hedder `<figur>-blink.png` og `<figur>-tale.png` og gælder kun det faste portræt.
+
+Værktøjet i `scripts/portraet-browser/` sparer meget tekst: `kode.mjs kod` laver portrættet om til en kort tekst (cirka 2.000 tegn),
+`kerne.js` indsættes i Gemini-fanen og sætter portrættet på som fil (`P.vedhaeft`), gør Geminis svar til 64 x 64 i paletten (`P.konv`,
+samme resultat som `portraet-til-palet.mjs`, tjekket) og sender kun de ændrede pixel tilbage (`P.diff`, formatet er indeks plus ét tegn).
+`anvend.mjs <figur> <blink|tale> "<diff>" [ymin ymax]` fletter dem ind og laver et billede til at se før og efter. Brug ymin og ymax,
+hvis Gemini har rørt andre steder end øjne eller mund. Gemini-fanens billeder i chatten kan læses igen efter en genindlæsning
+(svarene er `blob:`), men ikke de vedhæftede (anden adresse).
 
 Gemini-appen på AI Plus har også et loft: 8. december 2026 sagde den stop efter cirka 60 billeder på en dag.
 
