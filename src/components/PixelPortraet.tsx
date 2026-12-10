@@ -103,7 +103,7 @@ function useMund(aktiv: boolean): boolean {
 /**
  * Gemini-portrættet: 64 x 64 med udtryk. Det vipper let, mens figuren taler (CSS-klassen taler).
  * Det faste portræt blinker en gang imellem og åbner munden under tale (10. december 2026), hvis billederne findes.
- * Udtrykkene (glad, bange, vred) blinker ikke, men nogle åbner munden. Under "reduceret bevægelse" står portrættet helt stille.
+ * Udtrykkene (glad, bange, vred) blinker og åbner munden, hvor billederne findes. Under "reduceret bevægelse" står portrættet helt stille.
  */
 function GeminiPortraet({ figur, taler, udtryk }: PortraetProps) {
   const stille = brugerMindreBevaegelse();

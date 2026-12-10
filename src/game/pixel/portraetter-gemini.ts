@@ -5,8 +5,8 @@
  * Filerne ligger i public/portraetter/<figur>.png, og udtrykkene i <figur>-<udtryk>.png.
  * En figur, der ikke står her, viser stadig det tegnede portræt fra portraetter.ts (med blink og mund).
  * Blink og åben mund (9.-10. december 2026) er rettelser af det faste portræt i <figur>-blink.png og <figur>-tale.png,
- * flettet ind med scripts/portraet-flet.mjs, så kun øjne eller mund skifter. Blink gælder kun det faste udtryk,
- * tale også udtrykkene for figurerne i GEMINI_UDTRYK_TALE (<figur>-<udtryk>-tale.png).
+ * flettet ind med scripts/portraet-flet.mjs, så kun øjne eller mund skifter. Udtrykkene blinker for figurerne i
+ * GEMINI_UDTRYK_BLINK (<figur>-<udtryk>-blink.png) og taler for dem i GEMINI_UDTRYK_TALE (<figur>-<udtryk>-tale.png).
  */
 import type { PortraetFigur } from './levende';
 import type { Udtryk } from './udtryk';
@@ -83,14 +83,20 @@ export const visesNeutral = (figur: PortraetFigur, udtryk?: Udtryk) => !udtryk |
 
 /**
  * Figurer, hvor udtrykkene (glad, bange, vred) også har åben mund, <figur>-<udtryk>-tale.png (10. december 2026).
- * Det er dem med både udtryk og mund. Udtrykkene blinker ikke (der er ingen blinkbilleder til dem).
+ * Det er dem med både udtryk og mund.
  */
 export const GEMINI_UDTRYK_TALE: readonly PortraetFigur[] = GEMINI_UDTRYK.filter((f) => GEMINI_TALE.includes(f));
 
-/** Findes billedet? Blink findes kun til det faste portræt, tale også til udtrykkene for figurerne i GEMINI_UDTRYK_TALE. */
+/**
+ * Figurer, hvor udtrykkene også blinker, <figur>-<udtryk>-blink.png (10. december 2026).
+ * Resten af GEMINI_UDTRYK mangler billeder (Geminis dagsloft), så de står stille indtil videre.
+ */
+export const GEMINI_UDTRYK_BLINK: readonly PortraetFigur[] = ['vims', 'fodnote', 'lup'];
+
+/** Findes billedet? Udtrykkene blinker for GEMINI_UDTRYK_BLINK og taler for GEMINI_UDTRYK_TALE. */
 export function harGeminiBillede(figur: PortraetFigur, billede: GeminiBillede, udtryk?: Udtryk): boolean {
   if (billede === 'hvile') return true;
-  if (!visesNeutral(figur, udtryk)) return billede === 'tale' && GEMINI_UDTRYK_TALE.includes(figur);
+  if (!visesNeutral(figur, udtryk)) return (billede === 'blink' ? GEMINI_UDTRYK_BLINK : GEMINI_UDTRYK_TALE).includes(figur);
   return (billede === 'blink' ? GEMINI_BLINK : GEMINI_TALE).includes(figur);
 }
 

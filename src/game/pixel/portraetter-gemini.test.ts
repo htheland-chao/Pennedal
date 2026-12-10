@@ -9,6 +9,7 @@ import {
   GEMINI_PORTRAETTER,
   GEMINI_TALE,
   GEMINI_UDTRYK,
+  GEMINI_UDTRYK_BLINK,
   GEMINI_UDTRYK_TALE,
   PORTRAET_STR,
   geminiPortraetFil,
@@ -70,23 +71,27 @@ describe('Gemini-portrætter', () => {
     for (const u of UDTRYK) it(`${figur} ${u} tale: findes og bruger kun masterpaletten`, () => tjek(geminiPortraetFil(figur, u, 'tale')));
   it('udtrykkene taler for de seks figurer med både udtryk og mund', () =>
     expect([...GEMINI_UDTRYK_TALE].sort()).toEqual(['fodnote', 'holm', 'klatten', 'lup', 'skyggen', 'vims']));
-  it('udtrykkenes talebilleder ændrer kun lidt af udtrykket', () => {
+  for (const figur of GEMINI_UDTRYK_BLINK)
+    for (const u of UDTRYK) it(`${figur} ${u} blink: findes og bruger kun masterpaletten`, () => tjek(geminiPortraetFil(figur, u, 'blink')));
+  it('udtrykkenes blink- og talebilleder ændrer kun lidt af udtrykket', () => {
     const laes = (f: string) => PNG.sync.read(readFileSync(`public/portraetter/${f}`)).data;
-    for (const figur of GEMINI_UDTRYK_TALE)
-      for (const u of UDTRYK) {
-        const fast = laes(geminiPortraetFil(figur, u));
-        const ny = laes(geminiPortraetFil(figur, u, 'tale'));
-        let forskel = 0;
-        for (let i = 0; i < fast.length; i += 4) if (fast.readUInt32BE(i) !== ny.readUInt32BE(i)) forskel++;
-        expect(forskel, `${figur}-${u}-tale`).toBeGreaterThan(0);
-        expect(forskel, `${figur}-${u}-tale`).toBeLessThan(PORTRAET_STR * PORTRAET_STR * 0.12);
-      }
+    for (const [liste, b] of [[GEMINI_UDTRYK_BLINK, 'blink'], [GEMINI_UDTRYK_TALE, 'tale']] as const)
+      for (const figur of liste)
+        for (const u of UDTRYK) {
+          const fast = laes(geminiPortraetFil(figur, u));
+          const ny = laes(geminiPortraetFil(figur, u, b));
+          let forskel = 0;
+          for (let i = 0; i < fast.length; i += 4) if (fast.readUInt32BE(i) !== ny.readUInt32BE(i)) forskel++;
+          expect(forskel, `${figur}-${u}-${b}`).toBeGreaterThan(0);
+          expect(forskel, `${figur}-${u}-${b}`).toBeLessThan(PORTRAET_STR * PORTRAET_STR * 0.12);
+        }
   });
-  it('blink gælder kun det faste udtryk, tale også udtrykkene', () => {
+  it('udtrykkene blinker, og nogle taler', () => {
     expect(geminiPortraetFil('holm', undefined, 'blink')).toBe('holm-blink.png');
-    expect(geminiPortraetFil('holm', 'glad', 'blink')).toBe('holm-glad.png');
+    expect(geminiPortraetFil('lup', 'glad', 'blink')).toBe('lup-glad-blink.png');
     expect(geminiPortraetFil('holm', 'vred', 'tale')).toBe('holm-vred-tale.png');
     expect(geminiPortraetFil('rimfod', 'vred', 'tale')).toBe('rimfod-vred.png');
+    for (const f of GEMINI_UDTRYK_BLINK) expect(GEMINI_UDTRYK).toContain(f);
     expect(harGeminiBillede('aeseloere', 'tale', 'glad')).toBe(false);
     // Portvagten har ingen udtryk, så han blinker også, når replikken har et udtryk.
     expect(geminiPortraetFil('portvagt', 'glad', 'tale')).toBe('portvagt-tale.png');
