@@ -39,3 +39,51 @@ test('portrættet i dialogen er fra Gemini og taler', async ({ page }) => {
   expect(talte).toBe(true);
   expect(fejl).toEqual([]);
 });
+
+// Blink og åben mund på Gemini-portrætterne (10. december 2026). Hr. Holm har begge billeder.
+async function billederSet(page: import('@playwright/test').Page, ms: number): Promise<string[]> {
+  return page.evaluate(
+    (ms) =>
+      new Promise<string[]>((svar) => {
+        const set = new Set<string>();
+        const tjek = () => {
+          const img = document.querySelector('dialog.dialogboks img.pixel-portraet.levende');
+          if (img) set.add(`${img.getAttribute('data-billede')} ${img.getAttribute('src')}`);
+        };
+        const obs = new MutationObserver(tjek);
+        obs.observe(document.body, { attributes: true, subtree: true, attributeFilter: ['src', 'data-billede'] });
+        tjek();
+        setTimeout(() => {
+          obs.disconnect();
+          svar([...set]);
+        }, ms);
+      }),
+    ms,
+  );
+}
+
+async function holmTaler(page: import('@playwright/test').Page) {
+  await page.goto('/?hop=k1-holm');
+  await page.evaluate(() => (window as unknown as { __pennedal: { gaaTil: (id: string) => void } }).__pennedal.gaaTil('holm'));
+  await expect(page.locator('dialog.dialogboks')).toContainText('Godt, at du kom', { timeout: 20_000 });
+}
+
+test('Gemini-portrættet blinker og åbner munden, mens figuren taler', async ({ page }) => {
+  test.setTimeout(60_000);
+  const fejl: string[] = [];
+  page.on('pageerror', (e) => fejl.push(e.message));
+  await holmTaler(page);
+  const set = await billederSet(page, 8000);
+  expect(set.some((s) => s.startsWith('blink ') && s.endsWith('portraetter/holm-blink.png')), set.join('\n')).toBe(true);
+  expect(set.some((s) => s.startsWith('tale ') && s.endsWith('portraetter/holm-tale.png')), set.join('\n')).toBe(true);
+  expect(set.some((s) => s.startsWith('hvile ') && s.endsWith('portraetter/holm.png')), set.join('\n')).toBe(true);
+  expect(fejl).toEqual([]);
+});
+
+test('med reduceret bevægelse står Gemini-portrættet stille', async ({ page }) => {
+  test.setTimeout(60_000);
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await holmTaler(page);
+  const set = await billederSet(page, 6500);
+  expect(set.every((s) => s.startsWith('hvile ')), set.join('\n')).toBe(true);
+});
