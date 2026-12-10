@@ -81,6 +81,18 @@ test('Gemini-portrættet blinker og åbner munden, mens figuren taler', async ({
   expect(fejl).toEqual([]);
 });
 
+test('et udtryk åbner også munden, men blinker ikke', async ({ page }) => {
+  test.setTimeout(60_000);
+  await holmTaler(page);
+  // Næste replik er hr. Holm, der er bange.
+  const dialog = page.locator('dialog.dialogboks');
+  await dialog.getByRole('button', { name: 'Videre' }).click();
+  await expect(dialog).toContainText('Hver morgen mangler der flere ord');
+  const set = await billederSet(page, 7000);
+  expect(set.some((s) => s.startsWith('tale ') && s.endsWith('portraetter/holm-bange-tale.png')), set.join('\n')).toBe(true);
+  expect(set.some((s) => s.includes('blink')), set.join('\n')).toBe(false);
+});
+
 test('med reduceret bevægelse står Gemini-portrættet stille', async ({ page }) => {
   test.setTimeout(60_000);
   await page.emulateMedia({ reducedMotion: 'reduce' });
