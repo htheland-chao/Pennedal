@@ -23,6 +23,11 @@ export const SPRITE_SPEJLET = Object.fromEntries(Object.entries(SPRITE).map(([k,
 /** Figurernes størrelse på scenen (gange baggrundens pixel). Kun hele trin, så alle pixel er lige store (Henrik, 19. november 2026). */
 export const FJENDE_SKALA = 2;
 export const HOLD_SKALA = 2;
+/**
+ * Spillerens kampfigur er tegnet i Gemini i dobbelt så fin pixel (64 x 64, 12. december 2026), så den vises i
+ * skala 1 og bliver lige så stor som før, men med flere detaljer. De andre på holdet får samme behandling senere.
+ */
+export const holdSkala = (id: string) => (id === 'avatar' ? 1 : HOLD_SKALA);
 
 export const billeder = new Map<string, string>();
 export function uri(noegle: string, kort: Tegnkort | (() => HTMLCanvasElement)): string {

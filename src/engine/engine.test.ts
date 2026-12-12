@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { FAERDIGHEDER } from './faerdigheder';
 import { registrerSvar, START_STATUS, type FaerdighedsStatus } from './tilpasning';
-import { KODE_LAENGDE, KODE_LAENGDE_V1, KODE_LAENGDE_V2, KODE_LAENGDE_V3, KODE_LAENGDE_V4, laesGemmekode, lavGemmekode, normaliserKode } from '../data/gemmekode';
+import { KODE_LAENGDE, KODE_LAENGDE_V1, KODE_LAENGDE_V2, KODE_LAENGDE_V3, KODE_LAENGDE_V4, KODE_LAENGDE_V5, laesGemmekode, lavGemmekode, normaliserKode } from '../data/gemmekode';
 import { gemIndstillinger, gemSpil, hentGemtSpil, hentIndstillinger, nytSpil, STANDARD_AVATAR, STANDARD_INDSTILLINGER, validerGemtSpil } from '../data/gem';
 import { lavCsv } from './csv';
 
@@ -120,6 +120,26 @@ describe('gemmekode', () => {
     for (const d of ['bukser', 'sko', 'ansigt', 'oejenfarve', 'taske']) delete gammel.avatar[d];
     const spil = validerGemtSpil(gammel);
     expect(spil?.avatar).toEqual(STANDARD_AVATAR);
+  });
+
+  it('gemmer den valgte spillerfigur (version 6)', () => {
+    for (let figur = 0; figur < 6; figur++) {
+      const ny = nytSpil({ ...STANDARD_AVATAR, figur }, { adjektiv: 1, dyr: 2 });
+      const r = laesGemmekode(lavGemmekode(ny), maks);
+      expect(r.ok).toBe(true);
+      if (r.ok) expect(r.spil.avatar.figur).toBe(figur);
+    }
+  });
+
+  it('kan stadig læse en kode fra version 5, og figuren får standardvalget', () => {
+    // Lavet med gemmekoden fra før version 6 (12. december 2026): kapitel 4, trin 3.
+    const r = laesGemmekode('N0C8-D414-GG00-0000-0000-0000-0000-0000-020C-4QM', maks);
+    expect(KODE_LAENGDE_V5).toBe(39);
+    expect(r.ok).toBe(true);
+    if (!r.ok) return;
+    expect(r.spil.kapitel).toBe(4);
+    expect(r.spil.trin).toBe(3);
+    expect(r.spil.avatar).toEqual({ ...STANDARD_AVATAR, haar: 9, sko: 3, taske: 2, figur: 0 });
   });
 
   it('kan stadig læse en kode fra version 4, og de nye dele får standardvalget', () => {
