@@ -135,6 +135,7 @@ describe('gemmekode', () => {
     // Lavet med gemmekoden fra før version 6 (12. december 2026): kapitel 4, trin 3.
     const r = laesGemmekode('N0C8-D414-GG00-0000-0000-0000-0000-0000-020C-4QM', maks);
     expect(KODE_LAENGDE_V5).toBe(39);
+    expect(KODE_LAENGDE).toBe(40);
     expect(r.ok).toBe(true);
     if (!r.ok) return;
     expect(r.spil.kapitel).toBe(4);
