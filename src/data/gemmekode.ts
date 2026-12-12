@@ -14,10 +14,11 @@ import type { Niveau } from '../engine/tilpasning';
  * Version 4 (10. november 2026) har også slutningens valg fra kapitel 8, så de følger med til en anden computer.
  * Version 5 (14. november 2026) har flere avatarvalg og nye avatardele. De gamle avatarfelter har samme bredde
  * som før. Et valg ud over den gamle bredde gemmes i et ekstra felt til sidst (de høje bit).
+ * Version 6 (12. december 2026) har også den færdige figur fra Gemini (avatar.figur).
  * Koder fra ældre versioner kan stadig læses. Versionen står i de første 3 bit.
  */
 const ALFABET = '0123456789ABCDEFGHJKMNPQRSTVWXYZ';
-const VERSION = 5;
+const VERSION = 6;
 /** Færdighederne, der fandtes i version 1 og 2. Nye færdigheder kommer med i version 3 og frem, til sidst i koden. */
 const FAERDIGHEDER_V1 = FAERDIGHEDER.slice(0, 19);
 const KONTROL_TEGN = 2;
@@ -73,6 +74,15 @@ const FELTER_V3: Felt[] = [...FELTER_V2, ...FAERDIGHEDER.slice(FAERDIGHEDER_V1.l
 /** Version 4 (10. november 2026, kapitel 8): alt fra version 3 og derefter slutningens valg, ét felt pr. gruppe. */
 const FELTER_V4: Felt[] = [...FELTER_V3, ...SLUT_VALG.map((g) => ({ navn: g.gruppe, bits: g.bits }))];
 
+/** De nye avatardele i version 5. Må aldrig ændres, ellers kan gamle koder ikke læses. */
+const AVATAR_V5_NYE: [keyof Avatar, number][] = [
+  ['bukser', 8],
+  ['sko', 8],
+  ['ansigt', 4],
+  ['oejenfarve', 4],
+  ['taske', 3],
+];
+
 /**
  * Version 5 (14. november 2026): alt fra version 4 og derefter de høje bit for avatardele med flere valg end før,
  * og til sidst de nye avatardele.
@@ -83,11 +93,14 @@ const FELTER_V5: Felt[] = [
     navn: `avatar.${d}.hoej`,
     bits: bitsTil(Math.ceil(AVATAR_GRAENSER[d] / 2 ** LAV_BITS[d]!)),
   })),
-  ...AVATAR_DELE.filter((d) => LAV_BITS[d] === undefined).map((d) => ({ navn: `avatar.${d}`, bits: bitsTil(AVATAR_GRAENSER[d]) })),
+  ...AVATAR_V5_NYE.map(([d, n]) => ({ navn: `avatar.${d}`, bits: bitsTil(n) })),
 ];
 
+/** Version 6 (12. december 2026): alt fra version 5 og derefter den færdige figur. */
+const FELTER_V6: Felt[] = [...FELTER_V5, { navn: 'avatar.figur', bits: bitsTil(AVATAR_GRAENSER.figur) }];
+
 /** Felterne i hver version. Versionen står i de første 3 bit, så den kan læses, før resten er kendt. */
-const FELTER: Record<number, Felt[]> = { 1: FELTER_V1, 2: FELTER_V2, 3: FELTER_V3, 4: FELTER_V4, 5: FELTER_V5 };
+const FELTER: Record<number, Felt[]> = { 1: FELTER_V1, 2: FELTER_V2, 3: FELTER_V3, 4: FELTER_V4, 5: FELTER_V5, 6: FELTER_V6 };
 const NYESTE = FELTER[VERSION];
 const tegnFor = (felter: Felt[]) => Math.ceil(felter.reduce((s, f) => s + f.bits, 0) / 5);
 const DATA_TEGN = tegnFor(NYESTE);
@@ -97,6 +110,7 @@ export const KODE_LAENGDE_V1 = tegnFor(FELTER_V1) + KONTROL_TEGN;
 export const KODE_LAENGDE_V2 = tegnFor(FELTER_V2) + KONTROL_TEGN;
 export const KODE_LAENGDE_V3 = tegnFor(FELTER_V3) + KONTROL_TEGN;
 export const KODE_LAENGDE_V4 = tegnFor(FELTER_V4) + KONTROL_TEGN;
+export const KODE_LAENGDE_V5 = tegnFor(FELTER_V5) + KONTROL_TEGN;
 
 function kontrol(tegn: string): string {
   // FNV-1a, 32 bit. Vi bruger 10 bit = 2 tegn.

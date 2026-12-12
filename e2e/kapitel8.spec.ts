@@ -180,7 +180,8 @@ test('kapitel 8: slutningens valg følger med i gemmekoden til en anden computer
   const kode = (await page.locator('.gemmekode').getAttribute('data-gemmekode'))!;
   // Version 4 er 36 tegn (9 grupper á 4).
   // 39 tegn fra version 5 (14. november 2026, flere avatarvalg).
-  expect(kode.replace(/-/g, '')).toHaveLength(39);
+  // 40 tegn fra version 6 (12. december 2026, spillerfiguren).
+  expect(kode.replace(/-/g, '')).toHaveLength(40);
 
   // En anden computer: en tom browser uden noget gemt.
   const anden = await browser.newContext();

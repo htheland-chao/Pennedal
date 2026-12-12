@@ -66,6 +66,13 @@
   "avatar.gem": "Gem ændringerne",
   "avatar.annuller": "Fortryd",
   "avatar.billede": "Sådan ser din hovedperson ud",
+  "avatar.figurer": "Vælg din figur",
+  "avatar.figur.pige-flet": "Med fletning",
+  "avatar.figur.dreng-kroller": "Med krøller",
+  "avatar.figur.pige-toerklaede": "Med tørklæde",
+  "avatar.figur.dreng-briller": "Med briller",
+  "avatar.figur.pige-regnfrakke": "Med regnfrakke",
+  "avatar.figur.barn-hue": "Med hue",
 
   "verden.naeste": "Det næste, du skal gøre:",
   "verden.undersoeg": "Undersøg {navn}",

@@ -26,7 +26,6 @@ export class KortScene extends Phaser.Scene {
   kort!: Kort;
   spiller!: Phaser.GameObjects.Image;
   spillerSkygge!: Phaser.GameObjects.Image;
-  lanterne!: Phaser.GameObjects.Image;
   fugl!: Phaser.GameObjects.Image;
   /** Hvilken side af hovedpersonen Æseløre står på, mens han taler (-1 venstre, 1 højre). */
   fuglSide: number | null = null;
@@ -155,10 +154,9 @@ export class KortScene extends Phaser.Scene {
         this.tekstur(`px-spiller-${r}-${f}`, t, true);
         if (f !== 0) continue;
         // Stå stille: blinke (ikke bagfra) og trække vejret. Hoften er række 16 i hovedpersonens 24 rækker.
-        this.tekstur(`px-spiller-${r}-0-blink`, (r !== 'op' && lukOejne(t, ['E', 'W'])) || t, true);
+        this.tekstur(`px-spiller-${r}-0-blink`, (r !== 'op' && lukOejne(t, ['E'])) || t, true);
         this.tekstur(`px-spiller-${r}-0-aande`, aande(t, 16), true);
       }
-    this.lanterne?.setVisible(a.tilbehoer === 3);
   }
 
   /** Viser og skjuler objekter (se kort/effekter.ts). */
@@ -211,8 +209,6 @@ export class KortScene extends Phaser.Scene {
     this.spiller = this.add
       .image(start.x, start.y, 'px-spiller-op-0')
       .setOrigin(0.5, 1);
-    this.lanterne = this.add.image(start.x, start.y, 'px-lanterne').setOrigin(0.5, 1);
-    this.lanterne.setVisible((this.registry.get('avatar') as Avatar | undefined)?.tilbehoer === 3);
     this.fugl = this.add
       .image(start.x - 14, start.y + 4, 'px-fugl')
       .setOrigin(0.5, 1)
@@ -331,8 +327,6 @@ export class KortScene extends Phaser.Scene {
     this.spiller.setTexture(hvile === 'staa' ? `px-spiller-${r}-${ramme}` : `px-spiller-${r}-0-${hvile}`).setFlipX(this.retning === 'venstre');
     this.spiller.setDepth(this.spiller.y);
     this.spillerSkygge.setPosition(this.spiller.x, this.spiller.y).setDepth(this.spiller.y - 1);
-    const lx = this.retning === 'venstre' ? -6 : this.retning === 'hoejre' ? 6 : 8;
-    this.lanterne.setPosition(this.spiller.x + lx, this.spiller.y - 4).setDepth(this.spiller.y + (this.retning === 'op' ? -1 : 1));
 
     fuglFoelger(this, dt);
 
