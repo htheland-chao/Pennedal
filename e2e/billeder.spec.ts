@@ -28,35 +28,28 @@ async function gørEns(page: Page) {
       return s / 4294967296;
     };
   });
-  // install alene lader uret gå videre i rigtig tid. pauseAt stopper det, så kun gåFrem flytter tiden.
+  // install alene lader uret gå videre i rigtig tid. pauseAt stopper det, så kun tilTreSekunder flytter tiden.
   await page.clock.install({ time: new Date('2026-11-19T10:00:00+01:00') });
   await page.clock.pauseAt(new Date('2026-11-19T10:00:01+01:00'));
 }
 
-async function gåFrem(page: Page, ms: number) {
-  for (let t = 0; t < ms; t += 50) await page.clock.runFor(50);
-}
-
 /**
- * Stedets maleri (public/steder/) hentes i rigtig tid, mens spillets ur står stille. Uden at vente på det starter
- * scenen et tilfældigt sted i de 3 sekunder, og så er taleboblerne på torvet forskellige fra gang til gang.
- * Derfor går uret her kun videre, når alt det, spillet har bedt om, er hentet.
+ * Kører spillet, til scenen har været i gang i 3 sekunder. Spillet starter delvist i rigtig tid (billeder hentes og
+ * pakkes ud), mens testens ur står stille, så testen kan ikke selv tælle tiden: den blev et billede forskudt en gang
+ * imellem, og så var vandet og taleboblerne anderledes. Derfor læses scenens eget ur (__pennedalUr), og uret går ét
+ * billede frem ad gangen. Grænsen ligger midt mellem to billeder.
  */
-function ventPaaHentning(page: Page) {
-  const igang = new Set<unknown>();
-  page.on('request', (r) => igang.add(r));
-  page.on('requestfinished', (r) => igang.delete(r));
-  page.on('requestfailed', (r) => igang.delete(r));
-  return async () => {
-    for (let t = 0; t < 1000; t += 50) {
-      await page.clock.runFor(50);
-      await page.waitForTimeout(20);
-      if (igang.size === 0) continue;
-      await expect.poll(() => igang.size, { timeout: 15_000 }).toBe(0);
-      // Billedet skal også nå at blive pakket ud.
-      await page.waitForTimeout(150);
-    }
-  };
+const ET_BILLEDE = 16;
+async function tilTreSekunder(page: Page) {
+  const ur = () => page.evaluate(() => (window as unknown as { __pennedalUr?: () => number }).__pennedalUr?.() ?? -1);
+  for (let i = 0; i < 2000; i++) {
+    const t = await ur();
+    if (t >= 2.984) return;
+    await page.clock.runFor(ET_BILLEDE);
+    // Før scenen er bygget, skal hentning og udpakning også have rigtig tid.
+    if (t < 0) await page.waitForTimeout(5);
+  }
+  throw new Error('Scenen kom aldrig til 3 sekunder');
 }
 
 // Kun canvas: alt HTML ovenpå (dialog, menuer, stednavn) skjules, før billedet tages.
@@ -71,14 +64,11 @@ for (const skala of SKALAER) {
       const findes = existsSync(info.snapshotPath(navn, { kind: 'screenshot' }));
       test.skip(!findes && !process.env.BILLEDER_OPDATER, 'Billederne laves af GitHub-jobbet Billeder');
       await gørEns(page);
-      const hentet = ventPaaHentning(page);
       // Pennedal: efter ankomsten (en filmsekvens fra 20. november 2026), så billedet viser kortet, ikke filmen.
       await page.goto(`/?hop=${sted === 'pennedal' ? 'k1-klatten' : sted}&skala=${skala}`);
       const verden = page.locator('main.verden');
-      for (let i = 0; i < 200 && !(await verden.isVisible()); i++) await page.clock.runFor(100);
+      await tilTreSekunder(page);
       await expect(verden).toBeVisible();
-      await hentet();
-      await gåFrem(page, 3000);
       await page.addStyleTag({ content: KUN_CANVAS });
       await expect(page.locator('.spilflade canvas')).toHaveScreenshot(navn, { maxDiffPixelRatio: 0.002 });
     });
