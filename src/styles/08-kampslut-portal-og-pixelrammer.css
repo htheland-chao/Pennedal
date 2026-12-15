@@ -79,19 +79,6 @@
     display: none;
   }
 }
-@media (max-width: 760px) {
-  .kampscene .kamp-styring {
-    width: calc(100vw - 2rem);
-    right: 1rem;
-    bottom: auto;
-    top: 3.5rem;
-  }
-  .kampscene .kamp-hold {
-    width: calc(100vw - 2rem);
-    left: 1rem;
-  }
-}
-
 /* ============================================================
    Overgange mellem steder (8. november 2026). Portalen fra kælderen til Pennedal og et blækstrøg ved andre skift.
    ============================================================ */

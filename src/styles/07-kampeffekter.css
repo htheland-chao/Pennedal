@@ -74,10 +74,10 @@
   color: #f4efe0;
 }
 .kampscene .kamp-opgave-kort {
-  left: 50%;
+  /* Til venstre over holdet, så man kan se væsnerne, mens man svarer (15. december 2026). De står fra 47 % af scenen. */
+  left: 1rem;
   right: auto;
-  transform: translateX(-50%);
-  width: min(42rem, calc(100vw - 2rem));
+  width: min(42rem, 46vw);
   background: var(--papir);
   color: var(--tekst);
   border-color: var(--blaek);
