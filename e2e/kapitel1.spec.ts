@@ -184,11 +184,10 @@ test('kapitel 1 kan spilles fra start til slut, og gemmekoden virker', async ({ 
   await billede(page, '01c-intro-titel');
   await page.getByRole('button', { name: 'Begynd eventyret' }).click();
   await expect(page.getByRole('heading', { name: 'Skab din hovedperson' })).toBeVisible();
-  await page.getByRole('button', { name: 'Næste På hovedet' }).click();
-  await expect(page.getByText('Tørklæde', { exact: true })).toBeVisible();
-  await page.getByRole('button', { name: 'Næste Hudfarve' }).click();
-  await page.getByRole('button', { name: 'Næste Frisure' }).click();
-  await expect(page.getByText(/Kappe.*er låst/)).toBeVisible();
+  // Seks færdige figurer fra Gemini (12. december 2026).
+  await expect(page.getByRole('radio')).toHaveCount(6);
+  await page.getByRole('radio', { name: 'Med krøller' }).click();
+  await expect(page.getByRole('radio', { name: 'Med krøller' })).toHaveAttribute('aria-checked', 'true');
   await billede(page, '02-avatar');
   await page.getByRole('button', { name: 'Klar til eventyret' }).click();
 

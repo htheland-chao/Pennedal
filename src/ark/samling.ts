@@ -2,7 +2,7 @@
  * Alle pixelfigurer samlet i grupper, til grafikarket og til testen (src/ark/tjek.test.ts).
  * Ny pixelgrafik tilføjes her, så den kommer med på arket og bliver tjekket.
  */
-import { AVATAR_DELE, AVATAR_GRAENSER, STANDARD_AVATAR } from '../data/gem';
+import { AVATAR_GRAENSER, STANDARD_AVATAR } from '../data/gem';
 import { PORTRAETTER } from '../game/pixel/portraetter';
 import { figurRammer } from '../game/pixel/kampliv';
 import { EKKO } from '../game/pixel/rimbjerg';
@@ -50,9 +50,10 @@ const RETNINGER: Retning[] = ['ned', 'op', 'hoejre', 'venstre'];
 
 export function grupper(): Gruppe[] {
   const avatarValg: Element[] = [];
-  for (const del of AVATAR_DELE)
-    for (let v = 0; v < AVATAR_GRAENSER[del]; v++)
-      avatarValg.push({ navn: `${del} ${v}`, kort: avatarPixel({ ...STANDARD_AVATAR, [del]: v }, 'ned', 0) });
+  for (let figur = 0; figur < AVATAR_GRAENSER.figur; figur++)
+    for (const r of ['ned', 'hoejre', 'op'] as Retning[])
+      for (const ramme of [0, 1, 2] as const)
+        avatarValg.push({ navn: `figur ${figur} ${r} ${ramme}`, kort: avatarPixel({ ...STANDARD_AVATAR, figur }, r, ramme) });
   const retninger: Element[] = [];
   for (const r of RETNINGER) for (const ramme of [0, 1, 2] as const) retninger.push({ navn: `${r} ${ramme}`, kort: avatarPixel(STANDARD_AVATAR, r, ramme) });
 
@@ -79,7 +80,7 @@ export function grupper(): Gruppe[] {
     },
     {
       id: 'avatar-valg',
-      titel: 'Avatardesigneren: hvert valg for sig, resten som standard',
+      titel: 'Spillerfigurerne fra Gemini (12. december 2026) i alle retninger og gangbilleder',
       skala: 4,
       ensStoerrelse: true,
       elementer: avatarValg,
@@ -102,28 +103,6 @@ export function grupper(): Gruppe[] {
           ['halvsaetning', HALVSAETNING],
         ] as const
       ).flatMap(([navn, kort]) => figurRammer(navn, kort).rammer.map((k, i) => ({ navn: `${navn} ${i}`, kort: k }))),
-    },
-    {
-      id: 'avatar-nye',
-      titel: 'Nye avatarvalg (14. november 2026) forfra, fra siden og bagfra',
-      skala: 3,
-      elementer: (
-        [
-          ['haar', [8, 9, 10, 11]],
-          ['haarfarve', [8, 9, 10, 11]],
-          ['hoved', [4, 5, 6]],
-          ['toej', [4, 5, 6, 7]],
-          ['bukser', [3, 5]],
-          ['sko', [2, 3]],
-          ['ansigt', [1, 2, 3]],
-          ['oejenfarve', [2, 3]],
-          ['taske', [1, 2]],
-        ] as [keyof typeof STANDARD_AVATAR, number[]][]
-      ).flatMap(([del, vaerdier]) =>
-        vaerdier.flatMap((v) =>
-          (['ned', 'hoejre', 'op'] as Retning[]).map((r) => ({ navn: `${del} ${v} ${r}`, kort: avatarPixel({ ...STANDARD_AVATAR, [del]: v }, r, 0) })),
-        ),
-      ),
     },
     {
       id: 'avatar-retninger',

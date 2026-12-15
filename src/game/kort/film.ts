@@ -48,7 +48,7 @@ function maalPunkt(s: KortScene, m: KameraMaal): { x: number; y: number } | null
 
 /** Billederne bag en figur: hovedpersonen med skygge og lanterne, Æseløre eller et objekts billeder. */
 function billeder(s: KortScene, id: string): Phaser.GameObjects.Image[] {
-  if (id === 'spiller') return [s.spiller, s.spillerSkygge, ...(s.lanterne.visible ? [s.lanterne] : [])];
+  if (id === 'spiller') return [s.spiller, s.spillerSkygge];
   if (id === 'aeseloere') return [s.fugl];
   return s.objektBilleder.get(id) ?? [];
 }

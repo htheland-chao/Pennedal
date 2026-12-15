@@ -19,6 +19,8 @@ export type Avatar = {
   ansigt: number;
   oejenfarve: number;
   taske: number;
+  /** Den færdige figur fra Gemini (12. december 2026). De andre dele bruges ikke længere, men gemmes stadig. */
+  figur: number;
 };
 
 /**
@@ -44,6 +46,7 @@ export const AVATAR_GRAENSER: Record<keyof Avatar, number> = {
   ansigt: 4,
   oejenfarve: 4,
   taske: 3,
+  figur: 6,
 };
 
 export const AVATAR_DELE = Object.keys(AVATAR_GRAENSER) as (keyof Avatar)[];
@@ -65,6 +68,7 @@ export const STANDARD_AVATAR: Avatar = {
   ansigt: 0,
   oejenfarve: 0,
   taske: 0,
+  figur: 0,
 };
 
 export type GemtSpil = {
