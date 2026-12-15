@@ -1,6 +1,6 @@
 import { useMemo, type CSSProperties, type ReactNode } from 'react';
 import { t } from '../content';
-import { FUGL } from '../game/pixel/sprites';
+import { KORT_FUGL } from '../game/pixel/kortfigurer';
 import { FYR_LAMPE, tegnTitelScene, TITEL_B, TITEL_GEMINI, TITEL_H } from '../game/pixel/titel';
 import { tegnkortTilLerred } from '../game/pixel/lerred';
 
@@ -19,7 +19,7 @@ const ILDFLUER = Array.from({ length: 14 }, (_, i) => ({
 export function Titelskaerm({ children, fod }: { children: ReactNode; fod?: ReactNode }) {
   const scene = useMemo(() => (TITEL_GEMINI ? `${import.meta.env.BASE_URL}${TITEL_GEMINI}` : tegnTitelScene().toDataURL()), []);
   const fugl = useMemo(() => {
-    const k = tegnkortTilLerred({ ...FUGL, raekker: FUGL.raekker.map((r) => [...r].reverse().join('')) });
+    const k = tegnkortTilLerred({ ...KORT_FUGL, raekker: KORT_FUGL.raekker.map((r) => [...r].reverse().join('')) });
     return k.toDataURL();
   }, []);
   const lampe = { '--lx': `${(FYR_LAMPE[0] / TITEL_B) * 100}%`, '--ly': `${(FYR_LAMPE[1] / TITEL_H) * 100}%` } as CSSProperties;

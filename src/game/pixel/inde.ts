@@ -205,31 +205,6 @@ export const LOGBOG: Tegnkort = {
   palet: { K: '#6b3f27', P: '#f4efe0', l: '#8a8a8a' },
 };
 
-/** Hr. Holm: gråt hår, briller og brun cardigan over en lys skjorte. */
-export const HOLM: Tegnkort = {
-  raekker: [
-    '................', '.....KKKKK......', '....KHHHHHK.....', '...KHHhhhHHK....', '..KHhSSSSShHK...', '..KHSSSSSSSHK...',
-    '..KHGEGSGEGHK...', '..KhSSSSSSShK...', '..KhSSssSSShK...', '...KSSSSSSSK....', '..KTTTWWWTTTK...', '.KTTTTWWWTTTTK..',
-    '.KTtTTWWWTTtTK..', '.KStTTWWWTTtSK..', '.KTtTTTTTTTtTK..', '.KTTTTTTTTTTTK..', '..KPPPPPPPPPK...', '..KPPPPKPPPPK...',
-    '..KPPPK.KPPPK...', '..KPPPK.KPPPK...', '..KPPPK.KPPPK...', '..KBBBK.KBBBK...', '..KKKKK.KKKKK...', '................',
-  ],
-  palet: { K: '#1b1b24', H: '#d9d2bd', h: '#a7aab8', S: '#e0a982', s: '#c98d63', E: '#1b1b24', G: '#2a2f48', T: '#8a5a3a', t: '#6b3f27', W: '#f6d7c3', P: '#3a3560', B: '#3a2a20' },
-};
-
-/**
- * Borgmesteren i kapitel 2 (16. november 2026): tegnet efter hans portræt. Høj sort hat med lilla bånd,
- * stort gråt skæg og overskæg, lilla frakke og borgmesterkæden i guld.
- */
-export const BORGMESTER: Tegnkort = {
-  raekker: [
-    '....KKKKKKK.....', '....KCCCCCK.....', '....KCCCCCK.....', '....KcccccK.....', '..KKKCCCCCKKK...', '...KSSSSSSSK....',
-    '...KShSSShSK....', '...KSESSSESK....', '...KSHHHHHSK....', '...KHHmmmHHK....', '...KHHHHHHHK....', '..KTTHHHHHTTK...',
-    '.KTTTTHHHTTTTK..', '.KTTTYTTTYTTTK..', '.KSTTTYYYTTTSK..', '.KTTTTTYTTTTTK..', '..KPPPPPPPPPK...', '..KPPPPKPPPPK...',
-    '..KPPPK.KPPPK...', '..KPPPK.KPPPK...', '..KPPPK.KPPPK...', '..KBBBK.KBBBK...', '..KKKKK.KKKKK...', '................',
-  ],
-  palet: { K: '#1b1b24', C: '#2a2f48', c: '#7b4bb3', S: '#e0a982', h: '#a7aab8', H: '#d9d2bd', E: '#1b1b24', m: '#8e3428', T: '#603979', Y: '#f0c45a', P: '#2a2f48', B: '#1b1b24' },
-};
-
 /** Kartoteksskabet med mange små skuffer. Ingen bogstaver, kun små messinggreb. */
 export const KARTOTEK: Tegnkort = {
   raekker: [

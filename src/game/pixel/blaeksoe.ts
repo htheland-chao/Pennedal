@@ -5,29 +5,6 @@
 import { hash } from './lerred';
 import type { Tegnkort } from './sprites';
 
-/** En Krusedulle: chefens kludder. En sort, krøllet streg, der har fået øjne og ikke kan finde ud af, hvad den skal være. */
-export const KRUSEDULLE: Tegnkort = {
-  raekker: [
-    '.....KKKK.......',
-    '...KK....KK.....',
-    '..K..KKK...K....',
-    '.K..K...K...K...',
-    '.K.K.WW.WWK.K...',
-    'K..K.WE.WEK..K..',
-    'K..K......K..K..',
-    'K...K.KKK.K..K..',
-    '.K...K...K..K...',
-    '.K....KKK..K..K.',
-    '..K.......K..K.K',
-    '...KK...KK..K...',
-    '.....KKK...K....',
-    '....K..K..K.....',
-    '...K....KK......',
-    '..K.............',
-  ],
-  palet: { K: '#1b1b24', W: '#f4efe0', E: '#1b1b24' },
-};
-
 /** Postsneglen: en langsom snegl med et hus af sammenrullet papir og en lille postsæk. */
 export const POSTSNEGL: Tegnkort = {
   raekker: [

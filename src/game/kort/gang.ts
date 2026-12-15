@@ -1,7 +1,7 @@
 import Phaser from 'phaser';
 import type { KortScene } from '../KortScene';
 import { VIS_B, VIS_H, SKALA } from './skala';
-import { FART, NAER, PIL_HOEJDE } from './figurer';
+import { FART, NAER, pilHoejde } from './figurer';
 import { type StedObjekt } from '../../content';
 import { type Felt, feltMidte, feltVed, felterVed, findVej } from '../kort';
 import { spilEffekt } from '../../lyd/effekter';
@@ -110,7 +110,7 @@ export function sendHint(s: KortScene) {
   const o = s.naer && !s.laast && !s.taler ? s.data_.sted.objekter.find((x) => x.id === s.naer) : undefined;
   if (o?.felt) {
     const m = feltMidte(o.felt);
-    const h = PIL_HOEJDE[o.form] ?? 6;
+    const h = pilHoejde(o);
     const cam = s.cameras.main;
     const sx = (m.x - cam.worldView.x) * cam.zoom;
     const sy = (m.y - h - 4 - cam.worldView.y) * cam.zoom;

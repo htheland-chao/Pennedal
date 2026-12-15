@@ -28,16 +28,6 @@ export function avatarPixel(a: Avatar, retning: Retning, ramme: 0 | 1 | 2): Tegn
 }
 
 // ---------- Andre figurer og ting ----------
-export const FUGL: Tegnkort = {
-  raekker: ['......K.........', '.....KWK........', '....KWWK........', '...KWWwK.....KK.', '..KWWWwK....KWEK', '.KWWWWWKKKKKWWK.', 'KWwWWWWWWWWWWK..', '.KKwwWWWWWWwK...', '...KKwwwwwwK....', '.....KKKKKK.....'],
-  palet: { K: '#2a2f48', W: '#f4efe0', w: '#d9d2bd', E: '#1b1b24' },
-};
-
-export const KLATTEN: Tegnkort = {
-  raekker: ['......K.......', '......IK......', '.....IIIK.....', '.....IiII.....', '....IIiIIK....', '...KIIIIIIK...', '..KIIIIIIIIK..', '.KIIIOOIOOIIK.', '.KIIIOoIOoIIK.', '.KIIIIIIIIIIK.', '.KIiIIIIIIIIK.', '.KIiIIKKKIIIK.', '.KIIIIIIIIIIK.', 'KIIIIIIIIIIIIK', 'KIIIIIIIIIIIIK', '.KIIKIIIIKIIK.', '..KK.KKKK.KK..'],
-  palet: { K: '#070912', I: '#1a1e36', i: '#28467c', O: '#f4efe0', o: '#1b1b24' },
-};
-
 /** En voksen set forfra, fx Mor Lanterne. Farven er tøjets farve. */
 export function voksen(toejFarve: string, haarFarve = '#8a8a8a', hudFarve = '#e0a982'): Tegnkort {
   return {

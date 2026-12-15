@@ -5,7 +5,8 @@ import { SKALA, VIS_B, VIS_H } from '../KortScene';
 import { checkpoint, MAAL, NY_PLANKE, tegnArkivBaggrund, tegnBane, tegnBjergBaggrund, tegnByBaggrund, tegnHalvBaggrund, tegnSkovBaggrund, tegnSoeBaggrund, tegnTaage, VARDE } from '../pixel/banetegn';
 import { ekkosten } from '../pixel/rimbjerg';
 import { GRENPORT, ordsten } from '../pixel/viskeskov';
-import { FUGL, KLATTEN, SKYGGE } from '../pixel/sprites';
+import { KORT_FUGL, KORT_KLATTEN } from '../pixel/kortfigurer';
+import { SKYGGE } from '../pixel/sprites';
 
 /**
  * Bygger platformbanen, når scenen starter: teksturer, baggrund, planker, ordsten, lanterner, mål, figurer, tåge, kamera og taster.
@@ -17,8 +18,8 @@ export function byggBane(s: BaneScene) {
   const H = s.bane.hoejde * BFELT;
   const tema = s.data_.sted.tema;
   s.byggAvatar();
-  s.tekstur('px-klatten', KLATTEN);
-  s.tekstur('px-fugl', FUGL);
+  s.tekstur('px-klatten', KORT_KLATTEN);
+  s.tekstur('px-fugl', KORT_FUGL);
   s.tekstur('px-cp-0', checkpoint(false));
   s.tekstur('px-cp-1', checkpoint(true));
   s.tekstur('px-maal', MAAL);

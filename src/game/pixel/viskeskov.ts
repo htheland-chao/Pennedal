@@ -5,31 +5,6 @@
  */
 import type { Tegnkort } from './sprites';
 
-/** Vims: et lille, slidt viskelæder i to farver under en bleg svamp. */
-export const VIMS: Tegnkort = {
-  raekker: [
-    '....KKKKKKKK....',
-    '..KKMMMMMMMMKK..',
-    '.KMMmMMMMMmMMMK.',
-    'KMMMMMMmMMMMMMMK',
-    'KKKKKKKKKKKKKKKK',
-    '......KSSK......',
-    '......KSSK......',
-    '...KKKKKKKKKK...',
-    '...KPPPPPPPPK...',
-    '...KPEPPPPEPK...',
-    '...KPEPPPPEPK...',
-    '...KPPPPPPPPK...',
-    '...KPPPooPPPK...',
-    '...KBBBBBBBBK...',
-    '...KBBBBBBBBK...',
-    '...KBbBBBBbBK...',
-    '...KKKKKKKKKK...',
-    '....KK....KK....',
-  ],
-  palet: { K: '#3a3560', M: '#c9dcf2', m: '#f4efe0', S: '#f3ead2', P: '#e595a9', E: '#1b1b24', o: '#8a5a3a', B: '#698fc1', b: '#4f6fa8' },
-};
-
 /** Tomordet: et ord uden noget indeni. Kun omrids, øjne og en stor, sulten mund. */
 export const TOMORD: Tegnkort = {
   raekker: [

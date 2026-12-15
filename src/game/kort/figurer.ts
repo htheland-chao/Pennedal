@@ -1,12 +1,6 @@
 import { type StedObjekt } from '../../content';
-import { BORGMESTER, HOLM } from '../pixel/inde';
-import { KLATTEN, type Tegnkort, voksen } from '../pixel/sprites';
-import { HALVFUGL, STUMMING, TOMORD, VIMS } from '../pixel/viskeskov';
-import { EKKO, RIMFOD } from '../pixel/rimbjerg';
-import { FRU_FODNOTE, TVIVL } from '../pixel/arkiv';
-import { KRUSEDULLE, POSTSNEGL } from '../pixel/blaeksoe';
-import { BIP, GRUMSEN, LUP, PRINSESSE } from '../pixel/halvelande';
-import { HALVSAETNING, LILLE_SKYGGE } from '../pixel/sidstesiden';
+import { BORGER_FIGUR, FORM_FIGUR, PERSON_FIGUR } from '../pixel/kortfigurer';
+import { type Tegnkort, voksen } from '../pixel/sprites';
 
 /**
  * Faste tal og tabeller for stedets figurer: hvilke former man ikke kan gå igennem, hvor pilen svæver, hvilke figurer der lever, og tegnkortet bag hver figur.
@@ -47,12 +41,8 @@ export const FASTE_FORMER = new Set([
   'halvsaetning',
   'skygge',
 ]);
-/** Figurer med deres eget pixelbillede i stedet for en almindelig voksen. */
-export const PERSONER: Record<string, Tegnkort> = { holm: HOLM, borgmester: BORGMESTER };
-/** Hvor højt over feltets midte pilen svæver for hver form. */
-export const PIL_HOEJDE: Record<string, number> = {
-  gnom: 20,
-  person: 27,
+/** Hvor højt over feltets midte pilen svæver for hver ting. Over figurer følger den figurens højde. */
+const PIL_HOEJDE: Record<string, number> = {
   skilt: 16,
   bog: 12,
   doer: 22,
@@ -61,78 +51,34 @@ export const PIL_HOEJDE: Record<string, number> = {
   kasse: 14,
   presse: 16,
   stige: 24,
-  vims: 20,
-  tomord: 18,
-  stumming: 18,
-  halvfugl: 16,
   ordblad: 10,
   grenport: 16,
-  rimfod: 26,
-  ekko: 20,
   digtsten: 20,
-  fodnote: 16,
-  tvivl: 17,
   fodnotetal: 9,
   haefte: 10,
-  ufaerdige: 23,
   hytte: 38,
-  snegl: 16,
   brev: 9,
-  krusedulle: 18,
-  fugl: 12,
-  prinsesse: 18,
-  lup: 17,
-  grumsen: 17,
-  bip: 17,
   spor: 10,
-  halvsaetning: 15,
-  skygge: 16,
 };
 
 export type Lyskilde = { x: number; y: number; billede: HTMLCanvasElement };
-/** Former, der lever: de blinker og trækker vejret, når de står stille. Hvilke tegn i tegnkortet der er øjne. */
-export const LEVENDE: Record<string, string[]> = {
-  gnom: ['O', 'o'],
-  person: ['E'],
-  borger: ['E'],
-  vims: ['E'],
-  tomord: ['E'],
-  stumming: ['E'],
-  halvfugl: ['E'],
-  rimfod: ['E'],
-  ekko: ['E'],
-  fodnote: ['E'],
-  tvivl: ['E'],
-  snegl: ['E'],
-  krusedulle: ['E'],
-  prinsesse: ['E'],
-  lup: ['E'],
-  grumsen: ['E'],
-  bip: ['B'],
-  halvsaetning: ['E'],
-  skygge: ['E'],
-};
+/** Tegnene for øjne i figurernes tegnkort. */
+export const OEJNE = ['E', 'W'];
+/** Former, der lever: de blinker (hvis de har øjne) og trækker vejret, når de står stille. */
+export const LEVENDE = new Set([
+  'gnom', 'person', 'borger', 'vims', 'tomord', 'stumming', 'halvfugl', 'rimfod', 'ekko', 'fodnote', 'tvivl', 'snegl',
+  'krusedulle', 'prinsesse', 'lup', 'grumsen', 'bip', 'halvsaetning', 'skygge',
+]);
 
-/** Tegnkortet bag en levende figur, så den kan få billeder til at blinke og trække vejret. */
+/** Tegnkortet for en figur på stedet. null, hvis formen er en ting (et skilt, en dør) og ikke en figur. */
 export function figurTegnkort(o: StedObjekt): Tegnkort | null {
-  if (o.form === 'gnom') return KLATTEN;
-  if (o.form === 'person') return PERSONER[o.id] ?? voksen(o.farve);
-  if (o.form === 'borger') return voksen(o.farve, o.lys ? '#3a2a20' : '#6b4a2b');
-  if (o.form === 'vims') return VIMS;
-  if (o.form === 'tomord') return TOMORD;
-  if (o.form === 'stumming') return STUMMING;
-  if (o.form === 'halvfugl') return HALVFUGL;
-  if (o.form === 'rimfod') return RIMFOD;
-  if (o.form === 'ekko') return EKKO;
-  if (o.form === 'fodnote') return FRU_FODNOTE;
-  if (o.form === 'tvivl') return TVIVL;
-  if (o.form === 'snegl') return POSTSNEGL;
-  if (o.form === 'krusedulle') return KRUSEDULLE;
-  if (o.form === 'prinsesse') return PRINSESSE;
-  if (o.form === 'lup') return LUP;
-  if (o.form === 'grumsen') return GRUMSEN;
-  if (o.form === 'bip') return BIP;
-  if (o.form === 'halvsaetning') return HALVSAETNING;
-  if (o.form === 'skygge') return LILLE_SKYGGE;
-  return null;
+  if (o.form === 'person') return PERSON_FIGUR[o.id] ?? voksen(o.farve);
+  if (o.form === 'borger') return BORGER_FIGUR[o.farve] ?? voksen(o.farve);
+  return FORM_FIGUR[o.form] ?? null;
+}
+
+/** Hvor højt over feltets midte pilen svæver: lige over figuren eller tingen. */
+export function pilHoejde(o: StedObjekt): number {
+  const figur = figurTegnkort(o);
+  return figur ? figur.raekker.length + 2 : (PIL_HOEJDE[o.form] ?? 6);
 }
