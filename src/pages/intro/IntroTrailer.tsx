@@ -2,11 +2,12 @@ import { useEffect, useMemo, useRef, type CSSProperties } from 'react';
 import { STANDARD_AVATAR } from '../../data/gem';
 import { BFELT, laesBane } from '../../game/bane';
 import { tegnBane, tegnBjergBaggrund, tegnByBaggrund, tegnSkovBaggrund, tegnSoeBaggrund } from '../../game/pixel/banetegn';
-import { figurRammer, type FigurId } from '../../game/pixel/kampliv';
+import { figurRammer, type FigurId } from '../../game/pixel/kampbevaegelser';
 import { FJENDE_PLADS, HOLD_PLADS, kampBillede } from '../../game/pixel/kampscene';
 import { lerred, tegnkortTilLerred } from '../../game/pixel/lerred';
-import { avatarPixel, FUGL, type Tegnkort } from '../../game/pixel/sprites';
-import { STUMMING, TOMORD, VIMS } from '../../game/pixel/viskeskov';
+import { HOLD_KAMP, VAESEN_KAMP } from '../../game/pixel/kampfigurer';
+import { spillerKampPixel } from '../../game/pixel/spillerkamp';
+import { avatarPixel, type Tegnkort } from '../../game/pixel/sprites';
 import { baneSti, TRAILER_BANE } from '../../game/trailer';
 
 /**
@@ -37,8 +38,6 @@ type Grafik = {
   stumming: Strimmel;
   slag: string;
 };
-
-const spejl = (k: Tegnkort): Tegnkort => ({ ...k, raekker: k.raekker.map((r) => [...r].reverse().join('')) });
 
 /** Alle billeder i et klip sat side om side, så CSS kan skifte mellem dem. */
 function strimmel(rammer: Tegnkort[], ms: number): Strimmel {
@@ -90,11 +89,11 @@ function hentGrafik(): Grafik | null {
       eng: kampBillede('pennedal')!,
       kamp: kampBillede('viskeskov')!,
       gaa: strimmel([avatarPixel(a, 'hoejre', 1), avatarPixel(a, 'hoejre', 0), avatarPixel(a, 'hoejre', 2), avatarPixel(a, 'hoejre', 0)], 120),
-      avatarLiv: levende('avatar', avatarPixel(a, 'hoejre', 0), 1),
-      vims: levende('vims', spejl(VIMS), 1),
-      fugl: levende('fugl', spejl(FUGL), 1),
-      tomordet: levende('tomordet', spejl(TOMORD), -1),
-      stumming: levende('stumming', spejl(STUMMING), -1),
+      avatarLiv: levende('avatar', spillerKampPixel(a.figur), 1),
+      vims: levende('vims', HOLD_KAMP.vims, 1),
+      fugl: levende('fugl', HOLD_KAMP.fugl, 1),
+      tomordet: levende('tomordet', VAESEN_KAMP.tomordet, -1),
+      stumming: levende('stumming', VAESEN_KAMP.stumming, -1),
       slag: url(tegnkortTilLerred(SLAG)),
     };
   } catch {
@@ -105,24 +104,21 @@ function hentGrafik(): Grafik | null {
 
 const pct = (v: number, af: number) => `${(v / af) * 100}%`;
 
-/** En figur med fodpunkt (x, y) i scenens 320 x 180. skala er størrelsen i forhold til figurens pixel. */
+/** En figur med fodpunkt (x, y) i scenens 320 x 180. */
 function Figur({
   s,
   x,
   y,
-  skala = 1,
   className = '',
   refFn,
 }: {
   s: Strimmel;
   x: number;
   y: number;
-  skala?: number;
   className?: string;
   refFn?: (el: HTMLElement | null) => void;
 }) {
-  const b = s.b * skala;
-  const h = s.h * skala;
+  const { b, h } = s;
   const stil = { left: pct(x - b / 2, B), top: pct(y - h, H), width: pct(b, B), height: pct(h, H), '--n': s.n, '--ms': `${s.ms}ms` } as CSSProperties;
   return (
     <span className={`trailer-figur ${className}`} style={stil} ref={refFn}>
@@ -241,8 +237,8 @@ function Venner({ g }: { g: Grafik }) {
   const vims = useRef<HTMLElement | null>(null);
   useEffect(() => {
     if (roligt() || !fugl.current || !vims.current) return;
-    const fb = g.fugl.b * 1.8;
-    const fh = g.fugl.h * 1.8;
+    const fb = g.fugl.b;
+    const fh = g.fugl.h;
     // Æseløre dykker ind fra venstre og lander ved siden af hovedpersonen.
     const a1 = fugl.current.animate(
       [
@@ -254,8 +250,8 @@ function Venner({ g }: { g: Grafik }) {
       { duration: 1800, easing: 'ease-out', fill: 'backwards' },
     );
     // Vims hopper ind fra højre i tre hop.
-    const vb = g.vims.b * 1.8;
-    const vh = g.vims.h * 1.8;
+    const vb = g.vims.b;
+    const vh = g.vims.h;
     const hop: Keyframe[] = [];
     [150, 100, 50, 0].forEach((dx, i, alle) => {
       hop.push({ offset: i / alle.length, transform: flyt(dx, 0, vb, vh) });
@@ -269,12 +265,12 @@ function Venner({ g }: { g: Grafik }) {
     <>
       <img className="intro-lag" src={g.eng} alt="" />
       <span className="intro-lag trailer-zoom">
-        <Figur s={g.avatarLiv} x={160} y={140} skala={2} />
+        <Figur s={g.avatarLiv} x={160} y={140} />
         <Figur
           s={g.fugl}
           x={118}
           y={104}
-          skala={2}
+         
           refFn={(el) => {
             fugl.current = el;
           }}
@@ -283,7 +279,7 @@ function Venner({ g }: { g: Grafik }) {
           s={g.vims}
           x={204}
           y={142}
-          skala={2}
+         
           refFn={(el) => {
             vims.current = el;
           }}
@@ -329,22 +325,22 @@ function Kamp({ g, mild }: { g: Grafik; mild: boolean }) {
         { duration: 420, delay },
       );
     // 1. Hovedpersonen angriber Tomordet.
-    angreb(r.avatar, 70, 16 * 1.8, 24 * 1.8, 200);
+    angreb(r.avatar, 70, g.avatarLiv.b, g.avatarLiv.h, 200);
     ramt(r.tom, 470);
     glimt(r.slag1, 470);
     // 2. Vims angriber Stummingen.
-    angreb(r.vims, 80, g.vims.b * 1.8, g.vims.h * 1.8, 1200);
+    angreb(r.vims, 80, g.vims.b, g.vims.h, 1200);
     ramt(r.stum, 1470);
     glimt(r.slag2, 1470);
     // 3. Æseløre dykker ned over Tomordet.
-    a(r.fugl, [{ transform: 'none' }, { transform: flyt(110, -30, g.fugl.b * 1.8, g.fugl.h * 1.8, 'rotate(20deg)'), offset: 0.5 }, { transform: 'none' }], {
+    a(r.fugl, [{ transform: 'none' }, { transform: flyt(110, -30, g.fugl.b, g.fugl.h, 'rotate(20deg)'), offset: 0.5 }, { transform: 'none' }], {
       duration: 800,
       delay: 2100,
       easing: 'ease-in-out',
     });
     ramt(r.tom, 2500);
     // 4. Tomordet slår igen: det farer frem, og scenen ryster.
-    a(r.tom, [{ transform: 'none' }, { transform: flyt(-90, 0, g.tomordet.b * 2.4, g.tomordet.h * 2.4), offset: 0.4 }, { transform: 'none' }], {
+    a(r.tom, [{ transform: 'none' }, { transform: flyt(-90, 0, g.tomordet.b, g.tomordet.h), offset: 0.4 }, { transform: 'none' }], {
       duration: 700,
       delay: 3100,
       easing: 'ease-in',
@@ -373,16 +369,16 @@ function Kamp({ g, mild }: { g: Grafik; mild: boolean }) {
     );
     return () => anim.forEach((x) => x.cancel());
   }, [g, mild]);
-  const tomB = g.tomordet.b * 2.4;
-  const tomH = g.tomordet.h * 2.4;
+  const tomB = g.tomordet.b;
+  const tomH = g.tomordet.h;
   return (
     <span ref={scene} className="intro-lag">
       <img className="intro-lag" src={g.kamp} alt="" />
-      <Figur s={g.avatarLiv} x={HOLD_PLADS[0][0]} y={HOLD_PLADS[0][1]} skala={2} refFn={saet('avatar')} />
-      <Figur s={g.fugl} x={HOLD_PLADS[1][0] - 22} y={HOLD_PLADS[1][1] - 46} skala={2} refFn={saet('fugl')} />
-      <Figur s={g.vims} x={HOLD_PLADS[2][0]} y={HOLD_PLADS[2][1]} skala={2} refFn={saet('vims')} />
-      <Figur s={g.tomordet} x={p1[0]} y={p1[1]} skala={2} refFn={saet('tom')} />
-      <Figur s={g.stumming} x={p2[0]} y={p2[1]} skala={2} refFn={saet('stum')} />
+      <Figur s={g.avatarLiv} x={HOLD_PLADS[0][0]} y={HOLD_PLADS[0][1]} refFn={saet('avatar')} />
+      <Figur s={g.fugl} x={HOLD_PLADS[1][0] - 22} y={HOLD_PLADS[1][1] - 46} refFn={saet('fugl')} />
+      <Figur s={g.vims} x={HOLD_PLADS[2][0]} y={HOLD_PLADS[2][1]} refFn={saet('vims')} />
+      <Figur s={g.tomordet} x={p1[0]} y={p1[1]} refFn={saet('tom')} />
+      <Figur s={g.stumming} x={p2[0]} y={p2[1]} refFn={saet('stum')} />
       <img
         className="trailer-slag"
         ref={saet('slag1')}

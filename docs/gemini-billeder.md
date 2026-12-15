@@ -233,3 +233,21 @@ buildings, huts, rocks or objects that are not in the map, and do not remove any
 
 Hent maleriet som JPEG i 2 gange kortets størrelse (passer under grænsen for svar fra den indbyggede browser).
 Uden "paper fir trees" maler Gemini snedækkede graner, og uden forbuddet mod nye ting tilføjer den hytter på steder, man kan gå.
+
+## Kampfigurer (12. og 15. december 2026)
+
+Spilleren, holdet og væsnerne har en kampfigur hver, højst 64 x 64, vist i skala 1. Holdet kigger mod højre, væsnerne mod venstre.
+
+1. Vælg "Opret billede" i Gemini, og vent, til siden er skiftet, før teksten skrives. Send KAMPFIGUR-teksten. Lav alle figurer i samme chat, så stilen holder.
+2. Indsæt `scripts/portraet-browser/kerne.js` i fanen. `P.laesS(S, nr)` gør svarbillede nummer nr til S x S i paletten. Prøv flere S (54-62):
+   et mindre S giver en mindre figur, og øjne og mund bliver tydeligere eller mere mudrede fra trin til trin. Se dem, og vælg.
+3. Et svar på over cirka 100.000 tegn gemmes selv som en fil hos Claude. Læg derfor fyld efter svaret, så teksten ikke skal skrives af.
+   `node scripts/portraet-browser/svar-til-png.mjs <fil> <mappe>` laver PNG-filerne (linjer med `<navn> <S>:<tekst>`).
+4. Læg den valgte i `public/kampfigurer/<navn>.png`, og kør `node scripts/portraet-browser/kamp-til-ts.mjs --figurer <navn>`.
+5. Bevægelserne i `kampbevaegelser.ts` bruger faste pixel (øjne, mund, hat), så de skal rettes, når en figur laves om. Se dem med `npm run grafik:ark`.
+
+**KAMPFIGUR**
+```
+New image, not an edit. Same pixel size, outline and style as the images above. Detailed 16-bit pixel art, 64x64 pixels, full body battle sprite, square 1:1 image: <figuren>. Three-quarter view, body and eyes turned to the <RIGHT eller LEFT>, feet at the bottom edge, filling the frame. No weapons, large clearly visible square pixels, clean dark navy outline, light from the left, plain flat magenta background (#ff00ff) with no floor and no shadow, no text, no letters.
+```
+Tynde streger og mange små detaljer forsvinder, når billedet gøres mindre. Bed om tykke streger og et stort, frit ansigt.

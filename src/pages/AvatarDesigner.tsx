@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { navne, t, type TekstId } from '../content';
 import type { Avatar } from '../data/gem';
-import { figurRammer } from '../game/pixel/kampliv';
+import { figurRammer } from '../game/pixel/kampbevaegelser';
 import { lerred, tegnkortTilLerred } from '../game/pixel/lerred';
 import { avatarPixel, type Retning } from '../game/pixel/sprites';
 import { SPILLERFIGURER, spillerPortraetSti } from '../game/pixel/spillerfigurer';

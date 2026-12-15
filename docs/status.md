@@ -1,6 +1,6 @@
 # Status for Pennedal
 
-Overdragelsesfil til hver ny session (Claude eller Henrik). Læs den først, og opdatér den i hver pull request, der ændrer noget af det, der står her. Sidst opdateret 10. december 2026.
+Overdragelsesfil til hver ny session (Claude eller Henrik). Læs den først, og opdatér den i hver pull request, der ændrer noget af det, der står her. Sidst opdateret 15. december 2026.
 
 Regler og stak står i `CLAUDE.md`. Historien står i `docs/historie.md`, grafikken i `docs/grafik.md`, og hvad der er lavet hvornår i `docs/logbog.md`.
 
@@ -66,7 +66,8 @@ Kort overblik. Hvornår og hvordan hver ting blev lavet, står i `docs/logbog.md
 - **Slag i kampen:** kort stop, hvidt glimt på det ramte væsen og farvede tal (guld, rød, grøn, grå).
 - **Udtryk** (glad, bange, vred) findes for Æseløre, Klatten, Vims, Fru Fodnote, Rimfod, Den Ufærdige, Holm, Kommissær Lup, Halvfuglen og den lille Skygge. Andre figurer viser altid det faste portræt.
 - **Masterpaletten** gælder al pixelgrafik: figurerne (`src/ark/tjek.test.ts`), verdenen, banerne, introen, titelskærmen, minderne, kampene og himlene (`verdenspalet.test.ts`). Himlene tegnes med dither (`ditherHimmel`). Undtaget: lys, nat og toning, gennemsigtige farver og effekter, der regner farver om mens spillet kører (`blegt`, `halvtTegnet`, `sne`). Menuer og vinduer (CSS): 48 farver, der lå tæt på paletten, er rettet til paletfarver (8. december 2026). 51 andre står uændret med vilje: hvid og sort tekst og stærke effektfarver (fx giftgrøn og lilla i kampen), hvor læsbarhed og tydelighed går forud.
-- **Udseende (6 figurer fra Gemini, 12. december 2026):** set i Chrome i 1366 x 768 (Udseende, biblioteket i kapitel 1 og øvekampen), ikke på en Chromebook og ikke i alle kapitlernes scener. Kun spilleren har en fin kampfigur (64 x 64). Æseløre, Vims, Klatten og væsnerne står stadig i den grove pixel i kampen, så pixelstørrelsen er blandet, indtil de får deres egne (fase 2).
+- **Udseende (6 figurer fra Gemini, 12. december 2026):** set i Chrome i 1366 x 768 (Udseende, biblioteket i kapitel 1 og øvekampen), ikke på en Chromebook og ikke i alle kapitlernes scener. 
+- **Kampfigurer fra Gemini (15. december 2026):** Æseløre, Vims, Klatten og de 7 væsner har nu egne kampfigurer i samme fine pixel som spilleren (`public/kampfigurer/`, bevægelser i `kampbevaegelser.ts`). Set i Chrome i 1366 x 768 i alle 8 kampe og i introens trailer. Ikke set af Henrik, ikke på en Chromebook. På kortet har de stadig de gamle figurer (fase 3). På en smal skærm (390 pixel) dækker kampens paneler for scenen; det er ikke nyt og ikke rettet.
 - **Introens trailer:** kun set i Chrome på en server, ikke på en Chromebook. Med "reducer bevægelse" står klippene stille.
 - **Pergament og blæk:** kun set på forsiden, i dialogen, menuen, tasken og Blækdybet i Chrome. Ikke prøvet på en Chromebook eller med høj kontrast (Windows). Knapperne er 6 pixel højere end før.
 - **Animationerne fra 14. november:** kun set i Chrome på en server, ikke på en Chromebook. Broen bygges uden for skærmen, hvis man ikke står ved den (sker kun i testen). Fyrtårnets blafren er svær at se på stillbilleder.

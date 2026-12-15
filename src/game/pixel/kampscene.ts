@@ -246,13 +246,14 @@ export const MARKOER: Tegnkort = {
 export const FJENDE_PLADS: [number, number][][] = [
   [[244, 130]],
   // Ingen væsner nede til højre, hvor menuen står (13. november 2026).
-  [[262, 106], [222, 138]],
-  [[236, 96], [288, 102], [246, 138]],
+  // Rykket fra hinanden 15. december 2026, så et navneskilt ikke dækker et andet væsens ansigt.
+  [[274, 114], [190, 138]],
+  [[232, 98], [290, 108], [180, 142]],
 ];
 export const HOLD_PLADS: [number, number][] = [
-  [82, 116],
-  [58, 138],
-  [84, 160],
+  [96, 114],
+  [52, 136],
+  [98, 162],
   // Klatten (kapitel 6) står yderst til venstre.
-  [32, 150],
+  [28, 166],
 ];
