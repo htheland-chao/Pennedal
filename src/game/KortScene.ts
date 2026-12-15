@@ -273,6 +273,8 @@ export class KortScene extends Phaser.Scene {
     this.events.on(Phaser.Scenes.Events.SHUTDOWN, () => {
       this.input.off('pointerdown');
     });
+    // Til billedtesten: scenens eget ur i sekunder (e2e/billeder.spec.ts).
+    (window as unknown as { __pennedalUr?: () => number }).__pennedalUr = () => this.ur;
   }
 
   saetAktive(aktive: string[]) {

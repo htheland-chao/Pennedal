@@ -112,6 +112,8 @@ export class BaneScene extends Phaser.Scene {
 
   create() {
     byggBane(this);
+    // Til billedtesten: scenens eget ur i sekunder (e2e/billeder.spec.ts).
+    (window as unknown as { __pennedalUr?: () => number }).__pennedalUr = () => this.ur;
   }
 
   // Samme metoder som de andre scener, så React kan kalde dem uden at vide, hvilken scene der kører.
