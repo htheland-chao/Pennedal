@@ -368,7 +368,7 @@ export class BaneScene extends Phaser.Scene {
       if (this.klatten.x < maalX) this.klatten.x = Math.min(maalX, this.klatten.x + 85 * dt);
       const fod = this.jordUnder(this.klatten.x, this.klatten.y);
       this.klatten.y = fod;
-      this.klatten.setFlipX(false).setDisplayOrigin(7, 17 + (this.roligt ? 0 : Math.abs(Math.sin(this.ur * 10)) * 2));
+      this.klatten.setFlipX(false).setDisplayOrigin(8, 17 + (this.roligt ? 0 : Math.abs(Math.sin(this.ur * 10)) * 2));
     }
 
     // Skyggen svajer langsomt og flimrer, som om den ikke helt er der.

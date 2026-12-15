@@ -4,49 +4,6 @@
  */
 import type { Tegnkort } from './sprites';
 
-/** Prinsesse Hilde fra eventyret, der mangler sin slutning: en krone, en lang kjole og et sværd, hun selv har fundet. */
-export const PRINSESSE: Tegnkort = {
-  raekker: [
-    '....Y.Y.Y.....',
-    '....YYYYY.....',
-    '...KHHHHHK....',
-    '..KHSSSSSHK...',
-    '..KHSESESHK...',
-    '..KHSSSSSHK...',
-    '...KSSmSSK.s..',
-    '..KRRRRRRRK.s.',
-    '.KRRrRRRrRRKs.',
-    '.KSRRRRRRRSKs.',
-    '.KRRRRRRRRRKy.',
-    '.KRRrRRRrRRK..',
-    'KRRRRRRRRRRRK.',
-    'KRRRRRRRRRRRK.',
-    'KKKKKKKKKKKKK.',
-  ],
-  palet: { K: '#222222', Y: '#e5c03a', H: '#c98d63', S: '#eec1a0', E: '#222222', m: '#c0503e', R: '#7b4bb3', r: '#603979', s: '#c9dcf2', y: '#8a7656' },
-};
-
-/** Kommissær Lup fra krimien uden opklaring: lang frakke, hat og en stor lup. */
-export const LUP: Tegnkort = {
-  raekker: [
-    '...KKKKKK......',
-    '..KBBBBBBK.....',
-    '.KKKKKKKKKK....',
-    '...KSSSSK......',
-    '...KSESEK......',
-    '...KSSSSK......',
-    '...KSmmSK..KK..',
-    '..KTTTTTTK.KGGK',
-    '.KTTtTTtTTKKGGK',
-    '.KTTTTTTTTSK.KK',
-    '.KTTtTTtTTK.K..',
-    '.KTTTTTTTTK....',
-    '.KTTTTTTTTK....',
-    '..KKK..KKK.....',
-  ],
-  palet: { K: '#1b1b24', B: '#4a3426', S: '#e0a982', E: '#1b1b24', m: '#7a4e33', T: '#8a7656', t: '#5d5243', G: '#c9dcf2' },
-};
-
 /** Grumsen fra gyseren uden monster: et lille, lodent monster i hjemmesko, der er blevet bange for mørket. */
 export const GRUMSEN: Tegnkort = {
   raekker: [

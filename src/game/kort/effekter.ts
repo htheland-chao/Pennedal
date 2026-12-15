@@ -1,6 +1,6 @@
 import Phaser from 'phaser';
 import type { KortScene } from '../KortScene';
-import { FASTE_FORMER, PIL_HOEJDE } from './figurer';
+import { FASTE_FORMER, pilHoejde } from './figurer';
 import { aktivtObjekt } from './gang';
 import { talerPunkt } from './kameraet';
 import { byggGloed } from './lys';
@@ -211,7 +211,7 @@ export function opdaterFigurer(s: KortScene) {
   const aktiv = aktivtObjekt(s);
   if (aktiv?.felt && !s.laast && !s.taler) {
     const m = feltMidte(aktiv.felt);
-    const hoejde = PIL_HOEJDE[aktiv.form] ?? 6;
+    const hoejde = pilHoejde(aktiv);
     s.pil.setVisible(true).setPosition(m.x, m.y - hoejde - 2 - (Math.sin(s.ur * 5) > 0 ? 1 : 0));
   } else s.pil.setVisible(false);
 }

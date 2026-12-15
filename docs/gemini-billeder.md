@@ -251,3 +251,19 @@ Spilleren, holdet og væsnerne har en kampfigur hver, højst 64 x 64, vist i ska
 New image, not an edit. Same pixel size, outline and style as the images above. Detailed 16-bit pixel art, 64x64 pixels, full body battle sprite, square 1:1 image: <figuren>. Three-quarter view, body and eyes turned to the <RIGHT eller LEFT>, feet at the bottom edge, filling the frame. No weapons, large clearly visible square pixels, clean dark navy outline, light from the left, plain flat magenta background (#ff00ff) with no floor and no shadow, no text, no letters.
 ```
 Tynde streger og mange små detaljer forsvinder, når billedet gøres mindre. Bed om tykke streger og et stort, frit ansigt.
+
+## Kortets figurer (15. december 2026)
+
+Figurerne på kortet er små (mennesker cirka 16 x 24). Gemini vælger selv en finere pixel, hvis arket ikke passer til det.
+
+1. Lav et ark på **64 x 64 felter med fire figurer** (2 x 2, hver i 32 x 32) på magenta, og gør det 16 gange større (1024 x 1024). Så følger Gemini gitteret præcist.
+   Ark på 88 x 88 og 128 x 128 felter gav pæne, men for store figurer (35 felter høje), som blev mudrede, når de blev gjort mindre.
+2. Figurerne i arket skal allerede have den rigtige størrelse og de rigtige farver. De første kom fra de for store figurer gjort mindre med `P.laesS(88)`.
+3. Brug en **ny chat** uden store figurer i, sæt arket på som fil (`P.vedhaeft(tekst, navn, 16)`), og send KORTFIGUR-teksten. Alle ark kan sendes i samme chat.
+4. Læs svaret med S = 64, klip figurerne ud til `scripts/portraet-browser/kortark/<navn>.png`, skriv øjnenes pixel i `kort-til-ts.mjs`, og kør det.
+   Se dem med `npm run grafik:ark` (gruppen kortfigurer, også med lukkede øjne).
+
+**KORTFIGUR**
+```
+Edit this exact pixel art image and give me the edited image. It is a 64x64 pixel grid where every pixel is a 16x16 block. Keep the same 64x64 grid and the same big 16x16 blocks, never use smaller pixels. The 4 tiny SNES map sprites are already the right size, place and colours, only their faces and a few lines are broken. Change only the broken pixels: give each one a clear, simple, symmetrical face with two black eyes 1 block wide and 2 high and an unbroken dark navy 1-block outline. Top left: <figur>. Top right: <figur>. Bottom left: <figur>. Bottom right: <figur>. Flat magenta background, no text.
+```

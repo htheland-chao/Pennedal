@@ -5,14 +5,15 @@
 import { AVATAR_GRAENSER, STANDARD_AVATAR } from '../data/gem';
 import { PORTRAETTER } from '../game/pixel/portraetter';
 import { figurRammer, type FigurId } from '../game/pixel/kampbevaegelser';
+import { BORGER_FIGUR, FORM_FIGUR, PERSON_FIGUR } from '../game/pixel/kortfigurer';
+import { lukOejne } from '../game/pixel/liv';
+import { OEJNE } from '../game/kort/figurer';
 import { HOLD_KAMP, VAESEN_KAMP } from '../game/pixel/kampfigurer';
 import { SPILLER_KAMP } from '../game/pixel/spillerkamp';
 import { portraetBilleder, type PortraetFigur } from '../game/pixel/levende';
 import {
   avatarPixel,
   BLADE,
-  FUGL,
-  KLATTEN,
   LANTERNE,
   PIL,
   PLANKE,
@@ -26,11 +27,9 @@ import {
 } from '../game/pixel/sprites';
 import { MARKOER } from '../game/pixel/kampscene';
 import { TING_IKONER } from '../game/pixel/ting';
-import { STUMMING, TOMORD, VIMS } from '../game/pixel/viskeskov';
-import { FODNOTETAL, FRU_FODNOTE, HAEFTE_KORT, TVIVL, UFAERDIGE_KORT } from '../game/pixel/arkiv';
-import { BREV, hytte, KRUSEDULLE, POSTSNEGL } from '../game/pixel/blaeksoe';
-import { BIP, GRUMSEN, LUP, PRINSESSE, SPOR } from '../game/pixel/halvelande';
-import { HALVSAETNING, LILLE_SKYGGE } from '../game/pixel/sidstesiden';
+import { FODNOTETAL, HAEFTE_KORT } from '../game/pixel/arkiv';
+import { BREV, hytte } from '../game/pixel/blaeksoe';
+import { SPOR } from '../game/pixel/halvelande';
 import { PAPIRGRAN_FORMER, papirgran } from '../game/pixel/papirgraner';
 import { SKOVBUND_TING, STRAA_MAERKER } from '../game/pixel/laant/ninja-skovbund';
 
@@ -102,31 +101,24 @@ export function grupper(): Gruppe[] {
       elementer: retninger,
     },
     {
+      id: 'kortfigurer',
+      titel: 'Kortets figurer fra Gemini (15. december 2026), åbne og lukkede øjne',
+      skala: 6,
+      elementer: Object.entries({ ...FORM_FIGUR, ...PERSON_FIGUR, ...BORGER_FIGUR }).flatMap(([navn, kort]) => {
+        const lukket = lukOejne(kort, OEJNE);
+        return [{ navn, kort }, ...(lukket ? [{ navn: `${navn} blink`, kort: lukket }] : [])];
+      }),
+    },
+    {
       id: 'figurer',
-      titel: 'Figurer og væsner',
+      titel: 'Andre figurer og ting på kortet',
       skala: 5,
       elementer: [
-        { navn: 'klatten', kort: KLATTEN },
-        { navn: 'fugl (Æseløre)', kort: FUGL },
-        { navn: 'vims', kort: VIMS },
-        { navn: 'tomordet', kort: TOMORD },
-        { navn: 'Fru Fodnote', kort: FRU_FODNOTE },
-        { navn: 'Den Tvivlende Sætning', kort: TVIVL },
         { navn: 'fodnotetal', kort: FODNOTETAL },
         { navn: 'det grønne hæfte', kort: HAEFTE_KORT },
-        { navn: 'Den Ufærdige', kort: UFAERDIGE_KORT },
-        { navn: 'Krusedullen', kort: KRUSEDULLE },
-        { navn: 'Postsneglen', kort: POSTSNEGL },
         { navn: 'et vådt brev', kort: BREV },
         { navn: 'Klattens hytte', kort: hytte() },
-        { navn: 'Prinsesse Hilde', kort: PRINSESSE },
-        { navn: 'Kommissær Lup', kort: LUP },
-        { navn: 'Grumsen', kort: GRUMSEN },
-        { navn: 'Bip', kort: BIP },
         { navn: 'et spor', kort: SPOR },
-        { navn: 'Halvsætningen', kort: HALVSAETNING },
-        { navn: 'Skyggen (med en slutning)', kort: LILLE_SKYGGE },
-        { navn: 'stumming', kort: STUMMING },
         { navn: 'skygge', kort: SKYGGE },
         { navn: 'voksen', kort: voksen('#603979') },
       ],

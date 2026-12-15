@@ -4,26 +4,6 @@
  */
 import type { Tegnkort } from './sprites';
 
-/** Fru Fodnote: en meget lille dame med knold i håret, store briller og en mørk kjole. */
-export const FRU_FODNOTE: Tegnkort = {
-  raekker: [
-    '...KKK....',
-    '..KhhhK...',
-    '..KhhhK...',
-    '.KKKKKKK..',
-    '.KSgSSgSK.',
-    '.KgEgEgSK.',
-    '.KSSSSSSK.',
-    '..KSmSSK..',
-    '..KDDDDK..',
-    '.KDDLDDDK.',
-    '.KDDDDDDK.',
-    '..KDDDDK..',
-    '..KK..KK..',
-  ],
-  palet: { K: '#222222', h: '#b9bfcf', S: '#eec1a0', g: '#c9dcf2', E: '#222222', m: '#c0503e', D: '#28467c', L: '#f4efe0' },
-};
-
 /** Den Tvivlende Sætning: et ark papir, der er to halvdele med hver sit ansigt. */
 export const TVIVL: Tegnkort = {
   raekker: [
@@ -74,29 +54,3 @@ export const HAEFTE_KORT: Tegnkort = {
   palet: { K: '#222222', G: '#4f9467', g: '#356c4d', s: '#3a3560', E: '#f3ead2' },
 };
 
-/** Den Ufærdige: en høj skikkelse af blyantstreger, der aldrig blev tegnet færdige. To blege øjne. */
-export const UFAERDIGE_KORT: Tegnkort = {
-  raekker: [
-    '.....KKKK.....',
-    '....K....K....',
-    '...K..KK..K...',
-    '...K.E..E.K...',
-    '...K......K...',
-    '....K.KK.K....',
-    '...KKK..KKK...',
-    '..K..K..K..K..',
-    '.K...K..K...K.',
-    '.K..K....K..K.',
-    '..K.K....K.K..',
-    '....K....K....',
-    '....K.KK.K....',
-    '...K..K.K..K..',
-    '...K..K..K.K..',
-    '..K...K...K...',
-    '..K..K.....K..',
-    '.K...K......K.',
-    'K....K.......K',
-    '..K.K.K.K.K...',
-  ],
-  palet: { K: '#2a2f48', E: '#f4efe0' },
-};

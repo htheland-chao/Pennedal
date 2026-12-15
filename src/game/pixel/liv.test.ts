@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { aande, gangRamme, hvileTilstand, lukOejne } from './liv';
-import { KLATTEN, voksen } from './sprites';
+import { FORM_FIGUR, PERSON_FIGUR } from './kortfigurer';
+import { voksen } from './sprites';
 
 describe('levende figurer', () => {
   it('lukker øjnene med øjenlåget, og det lukkede billede har samme størrelse', () => {
@@ -10,10 +11,16 @@ describe('levende figurer', () => {
     expect(l.raekker.map((r) => r.length)).toEqual(v.raekker.map((r) => r.length));
   });
 
-  it('lukker Klattens store øjne med et omrids nederst', () => {
-    const l = lukOejne(KLATTEN, ['O', 'o'])!;
-    expect(l.raekker.join('')).not.toMatch(/[Oo]/);
-    expect(l.raekker[8]).toContain('K');
+  it('kortets figurer fra Gemini kan blinke: øjnene forsvinder, og figuren ændrer sig', () => {
+    for (const [navn, k] of Object.entries({ ...FORM_FIGUR, ...PERSON_FIGUR })) {
+      const l = lukOejne(k, ['E', 'W']);
+      // Tomordet har ingen øjne, og Rimfod, Æseløre og dem med briller blinker ikke.
+      if (['tomord', 'rimfod', 'fugl', 'holm', 'fodnote'].includes(navn)) expect(l, navn).toBeNull();
+      else {
+        expect(l!.raekker.join(''), navn).not.toMatch(/[EW]/);
+        expect(l!.raekker.map((r) => r.length), navn).toEqual(k.raekker.map((r) => r.length));
+      }
+    }
   });
 
   it('giver null for en figur uden øjne', () => {

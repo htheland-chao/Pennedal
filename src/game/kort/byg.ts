@@ -1,18 +1,18 @@
 import Phaser from 'phaser';
 import type { KortScene } from '../KortScene';
-import { figurTegnkort, LEVENDE, PERSONER } from './figurer';
+import { figurTegnkort, LEVENDE, OEJNE } from './figurer';
 import { FELT, feltMidte } from '../kort';
 import { KARTOTEK, KASSE, LOGBOG, PLANTE, PORT, PRESSE, SPRINGVAND, STIGE, bordflade, reol, tegnRum, trappe } from '../pixel/inde';
 import { blegt, halvtTegnet, hash, lavSkygge, linjeretPapir, sne, tegnGrund, tegnTraeskygger, tegnVand, traePladser } from '../pixel/lerred';
 import { aande, lukOejne } from '../pixel/liv';
-import { BLADE, BROPLANKE, FUGL, KLATTEN, LANTERNE, PIL, PLANKE, SKILT, STOLPE, TALEBOBLE, fyrtaarn, voksen } from '../pixel/sprites';
-import { GRENPORT, HALVFUGL, ORDBLAD, STUMMING, TOMORD, VIMS } from '../pixel/viskeskov';
-import { DIGTSTEN, EKKO, RIMFOD, granMedSne } from '../pixel/rimbjerg';
+import { BLADE, BROPLANKE, LANTERNE, PIL, PLANKE, SKILT, STOLPE, TALEBOBLE, fyrtaarn } from '../pixel/sprites';
+import { KORT_FUGL } from '../pixel/kortfigurer';
+import { GRENPORT, ORDBLAD } from '../pixel/viskeskov';
+import { DIGTSTEN, granMedSne } from '../pixel/rimbjerg';
 import { PAPIRGRAN_FORMER, papirgran, vaelgForm } from '../pixel/papirgraner';
-import { FODNOTETAL, FRU_FODNOTE, HAEFTE_KORT, TVIVL, UFAERDIGE_KORT } from '../pixel/arkiv';
-import { BREV, KRUSEDULLE, POSTSNEGL, hytte } from '../pixel/blaeksoe';
-import { BIP, GRUMSEN, LUP, PRINSESSE, SPOR } from '../pixel/halvelande';
-import { HALVSAETNING, LILLE_SKYGGE } from '../pixel/sidstesiden';
+import { FODNOTETAL, HAEFTE_KORT } from '../pixel/arkiv';
+import { BREV, hytte } from '../pixel/blaeksoe';
+import { SPOR } from '../pixel/halvelande';
 import { brugMaleri } from './maleri';
 
 /**
@@ -56,13 +56,12 @@ export function byggGrund(s: KortScene, tema: string, inde: boolean) {
       ? [s.tekstur(`px-trae-gran-${i}`, granMedSne(h))]
       : PAPIRGRAN_FORMER.map((form) => s.tekstur(`px-trae-${form}-${i}`, papirgran(h, form))),
   );
-  s.tekstur('px-klatten', KLATTEN);
   s.tekstur('px-skilt', SKILT);
   s.tekstur('px-blade', BLADE);
   s.tekstur('px-stolpe', STOLPE);
   s.tekstur('px-planke', PLANKE);
   s.tekstur('px-pil', PIL);
-  s.tekstur('px-fugl', FUGL);
+  s.tekstur('px-fugl', KORT_FUGL);
   s.tekstur('px-boble', TALEBOBLE);
   s.tekstur('px-fyr', fyrtaarn());
   s.tekstur('px-lanterne', LANTERNE);
@@ -163,41 +162,22 @@ export function byggObjekter(s: KortScene) {
     const midte = feltMidte(o.felt);
     const billeder: Phaser.GameObjects.Image[] = [];
     let noegle: string | null = null;
-    if (o.form === 'gnom') noegle = 'px-klatten';
+    const figur = figurTegnkort(o);
+    if (figur) noegle = s.tekstur(`px-figur-${o.form === 'person' ? o.id : o.form === 'borger' ? o.farve : o.form}`, figur);
     else if (o.form === 'skilt') noegle = 'px-skilt';
-    else if (o.form === 'person') noegle = PERSONER[o.id] ? s.tekstur(`px-person-${o.id}`, PERSONER[o.id]) : s.tekstur(`px-person-${o.farve}`, voksen(o.farve));
     else if (o.form === 'skab') noegle = s.tekstur('px-kartotek', KARTOTEK);
     else if (o.form === 'port' || o.form === 'doer') noegle = s.tekstur('px-port', PORT);
     else if (o.form === 'kasse') noegle = s.tekstur('px-kasse', KASSE);
     else if (o.form === 'presse') noegle = s.tekstur('px-presse', PRESSE);
     else if (o.form === 'stige') noegle = s.tekstur('px-stige', STIGE);
-    else if (o.form === 'vims') noegle = s.tekstur('px-vims', VIMS);
-    else if (o.form === 'tomord') noegle = s.tekstur('px-tomord', TOMORD);
-    else if (o.form === 'stumming') noegle = s.tekstur('px-stumming', STUMMING);
-    else if (o.form === 'halvfugl') noegle = s.tekstur('px-halvfugl', HALVFUGL);
     else if (o.form === 'ordblad') noegle = s.tekstur('px-ordblad', ORDBLAD);
     else if (o.form === 'grenport') noegle = s.tekstur('px-grenport', GRENPORT);
-    else if (o.form === 'rimfod') noegle = s.tekstur('px-rimfod', RIMFOD);
-    else if (o.form === 'ekko') noegle = s.tekstur('px-ekko', EKKO);
     else if (o.form === 'digtsten') noegle = s.tekstur('px-digtsten', DIGTSTEN);
-    else if (o.form === 'fodnote') noegle = s.tekstur('px-fodnote', FRU_FODNOTE);
-    else if (o.form === 'tvivl') noegle = s.tekstur('px-tvivl', TVIVL);
     else if (o.form === 'fodnotetal') noegle = s.tekstur('px-fodnotetal', FODNOTETAL);
     else if (o.form === 'haefte') noegle = s.tekstur('px-haefte', HAEFTE_KORT);
-    else if (o.form === 'ufaerdige') noegle = s.tekstur('px-ufaerdige', UFAERDIGE_KORT);
     else if (o.form === 'hytte') noegle = s.tekstur('px-hytte', hytte());
-    else if (o.form === 'snegl') noegle = s.tekstur('px-snegl', POSTSNEGL);
     else if (o.form === 'brev') noegle = s.tekstur('px-brev', BREV);
-    else if (o.form === 'krusedulle') noegle = s.tekstur('px-krusedulle', KRUSEDULLE);
-    else if (o.form === 'fugl') noegle = 'px-fugl';
-    else if (o.form === 'prinsesse') noegle = s.tekstur('px-prinsesse', PRINSESSE);
-    else if (o.form === 'lup') noegle = s.tekstur('px-lup', LUP);
-    else if (o.form === 'grumsen') noegle = s.tekstur('px-grumsen', GRUMSEN);
-    else if (o.form === 'bip') noegle = s.tekstur('px-bip', BIP);
     else if (o.form === 'spor') noegle = s.tekstur('px-spor', SPOR);
-    else if (o.form === 'halvsaetning') noegle = s.tekstur('px-halvsaetning', HALVSAETNING);
-    else if (o.form === 'skygge') noegle = s.tekstur('px-lille-skygge', LILLE_SKYGGE);
-    else if (o.form === 'borger') noegle = s.tekstur(`px-person-${o.farve}`, voksen(o.farve, o.lys ? '#3a2a20' : '#6b4a2b'));
     else if (o.form === 'broplanker') {
       // Den færdige bro over floden (kapitel 1): planker fra bred til bred. Bygges planke for planke (saetSkjulte).
       const noeglePlanke = s.tekstur('px-broplanke', BROPLANKE);
@@ -253,25 +233,21 @@ export function byggObjekter(s: KortScene) {
         );
       const hoved = s.add.image(midte.x, midte.y, noegle).setOrigin(0.5, 1).setDepth(midte.y).setData('y0', midte.y);
       billeder.push(hoved);
-      const oejne = LEVENDE[o.form];
-      if (oejne) {
+      if (figur && LEVENDE.has(o.form)) {
         // Lav billeder til at blinke og trække vejret ud fra figurens eget billede.
-        const kilde = figurTegnkort(o);
-        if (kilde) {
-          const lukket = lukOejne(kilde, oejne);
-          if (lukket) s.tekstur(`${noegle}-blink`, lukket);
-          s.tekstur(`${noegle}-aande`, aande(kilde));
-          s.levende.push({ billede: hoved, noegle, fase: hash(o.felt[0] * 3, o.felt[1] * 11) });
-        }
+        const lukket = lukOejne(figur, OEJNE);
+        if (lukket) s.tekstur(`${noegle}-blink`, lukket);
+        s.tekstur(`${noegle}-aande`, aande(figur));
+        s.levende.push({ billede: hoved, noegle, fase: hash(o.felt[0] * 3, o.felt[1] * 11) });
       }
     }
-    if (o.form === 'ufaerdige' && noegle && !s.data_.mindreUhygge) {
+    if (o.form === 'ufaerdige' && figur && !s.data_.mindreUhygge) {
       // Den Ufærdiges blege øjne ses i mørket: de ligger over lyslaget.
-      const oejne = { raekker: UFAERDIGE_KORT.raekker.map((r) => r.replace(/[^E]/g, '.')), palet: UFAERDIGE_KORT.palet };
+      const oejne = { raekker: figur.raekker.map((r) => r.replace(/[^E]/g, '.')), palet: figur.palet };
       billeder.push(s.add.image(midte.x, midte.y, s.tekstur('px-ufaerdige-oejne', oejne)).setOrigin(0.5, 1).setDepth(1_000_001));
       // Blækrøg stiger op fra Den Ufærdige (13. november 2026): små mørke fnug, der svæver op og blegner.
-      const b = Math.max(...UFAERDIGE_KORT.raekker.map((r) => r.length));
-      const h = UFAERDIGE_KORT.raekker.length;
+      const b = Math.max(...figur.raekker.map((r) => r.length));
+      const h = figur.raekker.length;
       let n = 0;
       s.time.addEvent({
         delay: 160,

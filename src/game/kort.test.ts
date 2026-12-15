@@ -3,8 +3,9 @@ import { describe, expect, it } from 'vitest';
 import { kapitler } from '../content';
 import { AVATAR_GRAENSER, STANDARD_AVATAR } from '../data/gem';
 import { erFastTegn, felterVed, findVej, laesKort, type Felt } from './kort';
-import { HOLM, KARTOTEK, KASSE, LOGBOG, PLANTE } from './pixel/inde';
-import { avatarPixel, BLADE, FUGL, fyrtaarn, KLATTEN, LANTERNE, papirtrae, PIL, PLANKE, SKILT, STOLPE, voksen, type Tegnkort } from './pixel/sprites';
+import { BORGER_FIGUR, FORM_FIGUR, PERSON_FIGUR } from './pixel/kortfigurer';
+import { KARTOTEK, KASSE, LOGBOG, PLANTE } from './pixel/inde';
+import { avatarPixel, BLADE, fyrtaarn, LANTERNE, papirtrae, PIL, PLANKE, SKILT, STOLPE, voksen, type Tegnkort } from './pixel/sprites';
 
 const FASTE_FORMER = new Set(['gnom', 'skilt', 'person', 'skab']);
 
@@ -51,9 +52,9 @@ describe('pixelfigurer', () => {
 
   it('har lige lange rækker og en farve til hvert tegn', () => {
     const alle: [string, Tegnkort][] = [
-      ['fugl', FUGL], ['klatten', KLATTEN], ['skilt', SKILT], ['lanterne', LANTERNE], ['blade', BLADE], ['stolpe', STOLPE],
+      ['skilt', SKILT], ['lanterne', LANTERNE], ['blade', BLADE], ['stolpe', STOLPE],
       ['planke', PLANKE], ['pil', PIL], ['fyrtårn', fyrtaarn()], ['voksen', voksen('#b0413e')], ['træ', papirtrae(30)],
-      ['hr. Holm', HOLM], ['kartotek', KARTOTEK], ['kasse', KASSE], ['logbog', LOGBOG], ['plante', PLANTE],
+      ...Object.entries({ ...FORM_FIGUR, ...PERSON_FIGUR, ...BORGER_FIGUR }), ['kartotek', KARTOTEK], ['kasse', KASSE], ['logbog', LOGBOG], ['plante', PLANTE],
     ];
     for (const [n, t] of alle) tjek(n, t);
   });
