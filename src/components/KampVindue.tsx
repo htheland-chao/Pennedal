@@ -3,11 +3,11 @@ import { kapitler, t, type KampTrin, type TekstId } from '../content';
 import type { Avatar } from '../data/gem';
 import type { Haendelse as Tilpasning } from '../engine/tilpasning';
 import { FJENDE_PLADS, HOLD_PLADS, kampBillede, MARKOER, tegnKampBaggrund } from '../game/pixel/kampscene';
-import type { FigurId } from '../game/pixel/kampliv';
+import type { FigurId } from '../game/pixel/kampbevaegelser';
 import { hentKendte, huskKendte } from '../data/bestiarium';
-import { FUGL, KLATTEN, type Tegnkort } from '../game/pixel/sprites';
+import { HOLD_KAMP, VAESEN_KAMP } from '../game/pixel/kampfigurer';
+import type { Tegnkort } from '../game/pixel/sprites';
 import { spillerKampPixel } from '../game/pixel/spillerkamp';
-import { VIMS } from '../game/pixel/viskeskov';
 import { antalTure, tjekKamp, viskUd, type VaesenId } from '../mechanics/kamp';
 import {
   brugEvne,
@@ -34,7 +34,7 @@ import { hentMusikOverride, saetMusikOverride } from '../lyd/musik/afspiller';
 import { Modal } from './Modal';
 import { spilEffekt } from '../lyd/effekter';
 import { LaesOpKnap } from './Tekst';
-import { FJENDE_SKALA, fodskygge, holdSkala, plads, procent, SPEJLET, SPRITE, SPRITE_SPEJLET, uri } from './kamp/figurbilleder';
+import { bredde, fodskygge, plads, procent, uri } from './kamp/figurbilleder';
 import { HoldPanel } from './kamp/HoldPanel';
 import { KampEffekter } from './kamp/KampEffekter';
 import { KampMenu } from './kamp/KampMenu';
@@ -134,15 +134,12 @@ export function KampVindue({ trin, niveauFor, fremskridt, avatar, avatarNavn, ta
   // Blækdybet har sin egen baggrund (14. november 2026). Dens kampe hører ikke til et kapitel.
   const tema = trin.sted === 'dybet' ? 'dybet' : (kapitler.find((k) => k.trin.some((x) => x.id === trin.id))?.steder[trin.sted]?.tema ?? 'viskeskov');
   const baggrund = kampBillede(tema) ?? uri(`kamp.${trin.sted}.${daempet}`, () => tegnKampBaggrund(tema, !daempet));
-  // Holdet står til venstre og kigger mod højre, mod væsnerne. Hjælperne er tegnet, så de kigger mod venstre, og spejles.
-  const avatarKort = useMemo(() => spillerKampPixel(avatar.figur), [avatar]);
-  const holdKort: Record<MedlemId, Tegnkort> = { avatar: avatarKort, aeseloere: SPEJLET.fugl, vims: SPEJLET.vims, klatten: SPEJLET.klatten };
-  /** Figurerne, som de er tegnet (før spejling), til deres egne bevægelser. */
-  const holdBase: Record<MedlemId, { kort: Tegnkort; id: FigurId; spejlet: boolean }> = {
-    avatar: { kort: avatarKort, id: 'avatar', spejlet: false },
-    aeseloere: { kort: FUGL, id: 'fugl', spejlet: true },
-    vims: { kort: VIMS, id: 'vims', spejlet: true },
-    klatten: { kort: KLATTEN, id: 'klatten', spejlet: true },
+  // Holdet står til venstre og kigger mod højre, mod væsnerne.
+  const holdFigur: Record<MedlemId, { kort: Tegnkort; id: FigurId }> = {
+    avatar: { kort: spillerKampPixel(avatar.figur), id: 'avatar' },
+    aeseloere: { kort: HOLD_KAMP.fugl, id: 'fugl' },
+    vims: { kort: HOLD_KAMP.vims, id: 'vims' },
+    klatten: { kort: HOLD_KAMP.klatten, id: 'klatten' },
   };
 
   const fjendeSted = (nr: number): [number, number] => FJENDE_PLADS[Math.min(2, kamp.fjender.length - 1)][nr] ?? [70, 130];
@@ -150,11 +147,11 @@ export function KampVindue({ trin, niveauFor, fremskridt, avatar, avatarNavn, ta
   /** Midten af en figur i procent, til effekterne. */
   const midtFjende = (nr: number) => {
     const [x, y] = fjendeSted(nr);
-    return procent([x, y - (SPRITE[kamp.fjender[nr].vaesen].raekker.length * FJENDE_SKALA) / 2]);
+    return procent([x, y - VAESEN_KAMP[kamp.fjender[nr].vaesen].raekker.length / 2]);
   };
   const midtMedlem = (id: MedlemId) => {
     const [x, y] = holdSted(id);
-    return procent([x, y - (holdKort[id].raekker.length * holdSkala(id)) / 2]);
+    return procent([x, y - holdFigur[id].kort.raekker.length / 2]);
   };
   const { effekter, visLiv, ryst, oploest, smelter, faldet, felt, overgang, afspil, springOver } = useAfspilning({
     kamp,
@@ -312,27 +309,26 @@ export function KampVindue({ trin, niveauFor, fremskridt, avatar, avatarNavn, ta
 
           {kamp.fjender.map((f) => {
             const sted = fjendeSted(f.nr);
-            const kort = SPRITE_SPEJLET[f.vaesen];
+            const kort = VAESEN_KAMP[f.vaesen];
             const vaek = oploest.includes(f.nr);
             const ramt = ryst.fjender.includes(f.nr);
             const liv = livFjende(f.nr);
-            const [ex, ey] = procent([sted[0], sted[1] - kort.raekker.length * FJENDE_SKALA - 4]);
+            const [ex, ey] = procent([sted[0], sted[1] - kort.raekker.length - 4]);
             return (
               <div key={f.nr}>
-                {!vaek && <span className="kamp-fodskygge" aria-hidden="true" style={fodskygge(sted, kort, FJENDE_SKALA)} />}
+                {!vaek && <span className="kamp-fodskygge" aria-hidden="true" style={fodskygge(sted, kort)} />}
                 <LevendeSprite
                   key={`${f.nr}-${ramt ? ryst.nr : 0}-${vaek}`}
                   className={`kamp-sprite kamp-fjende${vaek ? (smelter.includes(f.nr) && visning.type === 'afspil' ? ' rolig' : ' borte') : ramt ? ' ramt' : ''}${f.lammet && !vaek ? ' lammet' : ''}`}
                   noegle={`vaesen.${f.vaesen}`}
                   id={f.vaesen}
-                  base={SPRITE[f.vaesen]}
-                  spejlet
+                  base={kort}
                   retning={-1}
                   stille={vaek || !!f.lammet}
                   fase={f.nr * 2}
                   alt=""
                   aria-hidden="true"
-                  style={plads(sted, kort, FJENDE_SKALA)}
+                  style={plads(sted, kort)}
                 />
                 {!vaek && (
                   <div className={`kamp-etiket kamp-fjende-etiket${liv <= 0 ? ' rolig' : ''}`} style={{ left: `${ex}%`, top: `${ey}%` }}>
@@ -356,32 +352,31 @@ export function KampVindue({ trin, niveauFor, fremskridt, avatar, avatarNavn, ta
                   </div>
                 )}
                 {peg === f.nr && !vaek && !slut && visning.type !== 'afspil' && (
-                  <img className="kamp-sprite kamp-markoer" src={uri('markoer', MARKOER)} alt="" aria-hidden="true" style={plads([sted[0] - 28, sted[1] - 14], MARKOER, 2)} />
+                  <img className="kamp-sprite kamp-markoer" src={uri('markoer', MARKOER)} alt="" aria-hidden="true" style={plads([sted[0] - bredde(kort) / 2 - 4, sted[1] - 6], MARKOER)} />
                 )}
               </div>
             );
           })}
 
           {kamp.hold.map((m, i) => {
-            const kort = holdKort[m.id];
+            const { kort, id } = holdFigur[m.id];
             const ramt = ryst.hold.includes(m.id);
             const nede = faldet.includes(m.id) && livMedlem(m.id) <= 0;
             return (
               <div key={m.id}>
-                {!nede && <span className="kamp-fodskygge hold" aria-hidden="true" style={fodskygge(HOLD_PLADS[i], kort, holdSkala(m.id))} />}
+                {!nede && <span className="kamp-fodskygge hold" aria-hidden="true" style={fodskygge(HOLD_PLADS[i], kort)} />}
                 <LevendeSprite
                   key={`${m.id}-${ramt ? ryst.nr : 0}`}
                   className={`kamp-sprite kamp-medlem${nede ? ' faldet' : ''}${ramt ? ' ramt' : ''}${slut === 'vundet' ? ' jubler' : ''}`}
                   noegle={m.id === 'avatar' ? `avatar.${JSON.stringify(avatar)}` : `medlem.${m.id}`}
-                  id={holdBase[m.id].id}
-                  base={holdBase[m.id].kort}
-                  spejlet={holdBase[m.id].spejlet}
+                  id={id}
+                  base={kort}
                   retning={1}
                   stille={nede}
                   fase={i * 3 + 1}
                   alt=""
                   aria-hidden="true"
-                  style={{ ...plads(HOLD_PLADS[i], kort, holdSkala(m.id)), animationDelay: `${i * 0.2}s` }}
+                  style={{ ...plads(HOLD_PLADS[i], kort), animationDelay: `${i * 0.2}s` }}
                 />
                 {sigtet.has(m.id) && visning.type !== 'afspil' && !slut && (
                   <span className="kamp-sigte" aria-hidden="true" style={{ left: `${midtMedlem(m.id)[0]}%`, top: `${midtMedlem(m.id)[1]}%` }} />

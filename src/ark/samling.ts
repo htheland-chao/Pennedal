@@ -4,8 +4,9 @@
  */
 import { AVATAR_GRAENSER, STANDARD_AVATAR } from '../data/gem';
 import { PORTRAETTER } from '../game/pixel/portraetter';
-import { figurRammer } from '../game/pixel/kampliv';
-import { EKKO } from '../game/pixel/rimbjerg';
+import { figurRammer, type FigurId } from '../game/pixel/kampbevaegelser';
+import { HOLD_KAMP, VAESEN_KAMP } from '../game/pixel/kampfigurer';
+import { SPILLER_KAMP } from '../game/pixel/spillerkamp';
 import { portraetBilleder, type PortraetFigur } from '../game/pixel/levende';
 import {
   avatarPixel,
@@ -89,20 +90,9 @@ export function grupper(): Gruppe[] {
       id: 'kamp-liv',
       titel: 'Liv i kampen: hver figur sin egen bevægelse (alle billeder i rækkefølge)',
       skala: 4,
-      elementer: (
-        [
-          ['avatar', avatarPixel(STANDARD_AVATAR, 'hoejre', 0)],
-          ['vims', VIMS],
-          ['klatten', KLATTEN],
-          ['fugl', FUGL],
-          ['tomordet', TOMORD],
-          ['stumming', STUMMING],
-          ['ekko', EKKO],
-          ['tvivl', TVIVL],
-          ['krusedulle', KRUSEDULLE],
-          ['halvsaetning', HALVSAETNING],
-        ] as const
-      ).flatMap(([navn, kort]) => figurRammer(navn, kort).rammer.map((k, i) => ({ navn: `${navn} ${i}`, kort: k }))),
+      elementer: (Object.entries({ avatar: SPILLER_KAMP[0], ...HOLD_KAMP, ...VAESEN_KAMP }) as [FigurId, Tegnkort][]).flatMap(([navn, kort]) =>
+        figurRammer(navn, kort).rammer.map((k, i) => ({ navn: `${navn} ${i}`, kort: k })),
+      ),
     },
     {
       id: 'avatar-retninger',

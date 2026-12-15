@@ -416,6 +416,12 @@ dialog.modal.kampscene::backdrop {
 }
 .kamp-etiket .kamp-navn {
   font-weight: 700;
+  /* Mørk plade bag navnet, så det kan læses på de lyse baggrunde (15. december 2026). */
+  width: fit-content;
+  margin: 0 auto 0.15rem;
+  padding: 0 0.4rem;
+  border-radius: 0.4rem;
+  background: #1a1e36;
 }
 .kamp-etiket .kamp-maaler {
   width: clamp(4rem, 9cqw, 8rem);
