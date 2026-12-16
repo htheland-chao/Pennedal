@@ -28,7 +28,11 @@
   overflow: hidden;
   border-radius: 6px;
 }
-.tilbageblik-billede img {
+.tilbageblik-billede [hidden] {
+  display: none !important;
+}
+.tilbageblik-billede img,
+.tilbageblik-billede canvas {
   display: block;
   width: 100%;
   height: 100%;
@@ -84,6 +88,7 @@
 @media (prefers-reduced-motion: reduce) {
   .tilbageblik::backdrop,
   .tilbageblik-billede img,
+  .tilbageblik-billede canvas,
   .tilbageblik-korn,
   .tilbageblik-tekst p {
     animation: none;

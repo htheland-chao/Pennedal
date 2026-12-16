@@ -137,6 +137,17 @@ Many years later. View through a rainy bus window on a grey day. Outside a wet r
 Afternoon. A wooden desk seen from the front. A child's hand with a blue sleeve shoves the green notebook into the desk drawer so hard that the drawer slams; small motion lines show the bang.
 ```
 
+## Levende minder (16. december 2026)
+
+1. Åbn mindets billede i stor visning i den gamle chat, og skriv rettelsen i feltet "Beskriv din ændring". Gemini holder resten af billedet helt ens.
+   Prompt: `Remove <the hand, the sleeve and the eraser> completely. Show <the page and the tablecloth> where they were. Keep everything else exactly the same, same pixel grid.`
+   Til to øjeblikke: `The next moment: <...>. Keep everything else exactly the same, same pixel grid.`
+2. Rettelsen erstatter billedet i chatten (fortryd-pilen giver det gamle). Hent den i 640 x 360: ét svar fra siden kan højst fylde 262.000 tegn.
+3. `node scripts/billede-til-palet.mjs` på hver, gem som `<mappe>/<id>.png`, og kør `node scripts/minde-lag.mjs <mappe>`. Lagene og omridsene står i scriptet.
+4. Skriv handlingen i `src/game/pixel/minder/liv.ts`. Se den billede for billede, før den afleveres.
+
+Skåret (`node scripts/minde-lag.mjs --skaar ark.png`) er ét ark med fire billeder på magenta, hvor Geminis felter er 10,5 pixel.
+
 ## Dialogportrætterne (8. december 2026)
 
 Alle 24 figurer, der taler, har et portræt på 64 x 64 i `public/portraetter/`. Ti af dem har også glad, bange og vred
