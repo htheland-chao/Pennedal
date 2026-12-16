@@ -88,8 +88,9 @@
   animation: intro-puls 3s ease-in-out infinite;
   transition: opacity 1.6s ease-in;
 }
+/* Skæret slukker, når det sidste ark er i skuffen (SKUFFE_LUKKES i game/pixel/introliv.ts). */
 .intro-skuffeskaer.slukker {
-  animation: intro-sluk 1.6s ease-in both;
+  animation: intro-sluk 0.5s ease-in 4.1s both;
 }
 
 /* Landet: stjerner blinker, et stjerneskud, glimt i floden. */
@@ -187,13 +188,13 @@
 .falmer .intro-fyrstraale {
   animation:
     intro-fyr 6s linear infinite,
-    intro-sluk 1.2s ease-in 4.2s both;
+    intro-sluk 1.2s ease-in 2.2s both;
 }
 .falmer .intro-stjerne,
 .falmer .intro-flodglimt {
   animation:
     intro-blink 4s ease-in-out infinite,
-    intro-sluk 3s ease-in 1s both;
+    intro-sluk 1.6s ease-in 0.8s both;
 }
 
 /* Kælderen: pæren blafrer, støv svæver, og skuffen rasler i hele pixels. */
@@ -267,7 +268,33 @@
   }
 }
 
+/* Landet er lyst papir, før det bliver malet, og to af trailerens klip er lyse, så teksten får en mørk bund at stå på. */
+.scene-land .intro-scene::after,
+.scene-moerke .intro-scene::after,
+.scene-steder .intro-scene::after,
+.scene-kamp .intro-scene::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(transparent 62%, rgb(7 9 18 / 0.82) 84%, rgb(7 9 18 / 0.92));
+}
+/* Måner, stjerner og lys kommer først, når blyantstegningen er malet. */
+.intro-tegnes {
+  animation: intro-tegnes 1.2s ease-in 3.6s both;
+}
+@keyframes intro-tegnes {
+  from {
+    opacity: 0;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .intro-tegnes {
+    animation: none;
+  }
+  .intro-skuffeskaer.slukker {
+    opacity: 0;
+  }
   .intro-lyn,
   .intro-lyn-rum,
   .intro-stjerneskud,

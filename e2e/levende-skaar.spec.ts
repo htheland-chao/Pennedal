@@ -25,7 +25,7 @@ test('alle 10 hukommelsesskår bevæger sig', async ({ page }) => {
     const minde = page.locator('dialog.tilbageblik');
     await expect(minde.getByRole('heading')).toHaveText(titel);
     await expect(minde.locator('canvas')).toBeVisible();
-    await expect(minde.locator('img')).toBeHidden();
+    await expect(minde.locator('.tilbageblik-billede img')).toHaveCount(0);
     const foerst = await aftryk(page);
     await expect.poll(() => aftryk(page), { timeout: 10_000, message: titel }).not.toBe(foerst);
     await minde.getByRole('button', { name: 'Tilbage til Pennedal' }).click();
@@ -39,6 +39,6 @@ test('med reducer bevægelse står mindet stille som et fast billede', async ({ 
   await aabnTasken(page);
   await page.locator('.minder-liste li').filter({ hasText: TITLER[0] }).getByRole('button').click();
   const minde = page.locator('dialog.tilbageblik');
-  await expect(minde.locator('img')).toBeVisible();
+  await expect(minde.locator('.tilbageblik-billede img')).toBeVisible();
   await expect(minde.locator('canvas')).toBeHidden();
 });

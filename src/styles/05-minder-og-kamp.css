@@ -28,9 +28,6 @@
   overflow: hidden;
   border-radius: 6px;
 }
-.tilbageblik-billede [hidden] {
-  display: none !important;
-}
 .tilbageblik-billede img,
 .tilbageblik-billede canvas {
   display: block;

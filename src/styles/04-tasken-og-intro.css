@@ -99,6 +99,12 @@
   height: 100%;
   display: block;
 }
+.levende {
+  image-rendering: pixelated;
+}
+.levende.skjult {
+  display: none !important;
+}
 .intro-lag[style] {
   inset: auto;
 }
@@ -168,9 +174,9 @@
   border-radius: 50%;
   background: radial-gradient(ellipse, rgb(255 233 168 / 0.6), transparent 65%);
 }
-/* Mørket: månerne slukker én efter én, farverne løber ud, og en skygge glider hen over landet. */
+/* Mørket: månerne og vinduerne slukker én efter én, landet bliver visket ud (game/pixel/introliv.ts), farverne løber ud, og en skygge glider hen over landet. */
 .intro-pan.falmer {
-  animation: intro-falmer 6s ease-in both;
+  animation: intro-falmer 3.5s ease-in 4.2s both;
 }
 @keyframes intro-falmer {
   to {
@@ -182,16 +188,16 @@
   animation: intro-sluk 1.2s ease-in both;
 }
 .falmer .m1 {
-  animation-delay: 0.6s;
+  animation-delay: 0.4s;
 }
 .falmer .m2 {
-  animation-delay: 1.9s;
+  animation-delay: 1.1s;
 }
 .falmer .m3 {
-  animation-delay: 3.2s;
+  animation-delay: 1.8s;
 }
 .falmer .intro-fyrlys {
-  animation-delay: 4.2s;
+  animation-delay: 2.2s;
 }
 @keyframes intro-sluk {
   to {
@@ -200,7 +206,7 @@
 }
 .intro-skygge {
   background: radial-gradient(ellipse 60% 90% at 50% 50%, rgb(0 0 0 / 0.92), rgb(0 0 0 / 0.6) 50%, transparent 75%);
-  animation: intro-skygge 7s ease-in-out both;
+  animation: intro-skygge 4.5s ease-in-out 4s both;
 }
 @keyframes intro-skygge {
   from {

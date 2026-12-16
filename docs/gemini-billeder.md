@@ -146,6 +146,10 @@ Afternoon. A wooden desk seen from the front. A child's hand with a blue sleeve 
 3. `node scripts/billede-til-palet.mjs` på hver, gem som `<mappe>/<id>.png`, og kør `node scripts/minde-lag.mjs <mappe>`. Lagene og omridsene står i scriptet.
 4. Skriv handlingen i `src/game/pixel/minder/liv.ts`. Se den billede for billede, før den afleveres.
 
+Startmenuen og introen er lavet på samme måde med `node scripts/intro-lag.mjs <mappe>`. Filnavnene står i scriptet. Landets blyantstegning:
+`Turn this exact picture into an unfinished pencil drawing: the same hills, town, river, lighthouse and trees in exactly the same places, but only as thin grey-brown pencil outlines on plain blank cream paper. No colours, no shading, no night sky, only light pencil lines. Same composition and same pixel grid.`
+Den gøres klar med `--kontrast=3,0.88 --farver=f3ead2,d9d2bd,a99068,8a7656,7a7468,6b4a2b`, ellers forsvinder stregerne.
+
 Skåret (`node scripts/minde-lag.mjs --skaar ark.png`) er ét ark med fire billeder på magenta, hvor Geminis felter er 10,5 pixel.
 
 ## Dialogportrætterne (8. december 2026)

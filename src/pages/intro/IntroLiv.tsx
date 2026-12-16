@@ -66,8 +66,8 @@ export function LandLiv({ moerke }: { moerke: boolean }) {
   );
 }
 
-/** Kælderen: pæren blafrer, støv svæver i skuffens lys, og skuffen rasler, når den hvisker. */
-export function KaelderLiv({ front, rasler }: { front: string; rasler: boolean }) {
+/** Kælderen: pæren blafrer, støv svæver i skuffens lys, og skuffen rasler, når den hvisker. `front` er null, når skuffen er åben. */
+export function KaelderLiv({ front, rasler }: { front: string | null; rasler: boolean }) {
   return (
     <>
       <span className="intro-lag intro-paerelys" style={pos(STED.paere[0] - 40, STED.paere[1] - 40, 80, 80)} />
@@ -78,7 +78,7 @@ export function KaelderLiv({ front, rasler }: { front: string; rasler: boolean }
           style={{ ...pos(Math.floor(tal(i, 61, 96, 224)), Math.floor(tal(i, 62, 50, 150)), 1, 1), ...forsink(tal(i, 63, 0, 9)) }}
         />
       ))}
-      <img className={`intro-lag intro-skuffefront${rasler ? ' rasler' : ''}`} src={front} alt="" style={pos(...STED.kaelderskuffe)} />
+      {front && <img className={`intro-lag intro-skuffefront${rasler ? ' rasler' : ''}`} src={front} alt="" style={pos(...STED.kaelderskuffe)} />}
     </>
   );
 }

@@ -1,5 +1,7 @@
 import { useMemo, type CSSProperties, type ReactNode } from 'react';
 import { t } from '../content';
+import { LevendeBillede } from '../components/LevendeBillede';
+import { TITEL_LAG, tegnTitel } from '../game/pixel/introliv';
 import { KORT_FUGL } from '../game/pixel/kortfigurer';
 import { FYR_LAMPE, tegnTitelScene, TITEL_B, TITEL_GEMINI, TITEL_H } from '../game/pixel/titel';
 import { tegnkortTilLerred } from '../game/pixel/lerred';
@@ -14,7 +16,7 @@ const ILDFLUER = Array.from({ length: 14 }, (_, i) => ({
 
 /**
  * Titelskærmen (Henrik, 10. november 2026): en pixelscene i fuld skærm med titel og menu ovenpå.
- * Al tekst er rigtig HTML (krav 1). Bevægelse (fyrets lys, ildfluer, Æseløre) slås fra med "reduceret bevægelse".
+ * Al tekst er rigtig HTML (krav 1). Bevægelse (skyggen på bogen, blyanten, fyrets lys, ildfluer, Æseløre) slås fra med "reduceret bevægelse".
  */
 export function Titelskaerm({ children, fod }: { children: ReactNode; fod?: ReactNode }) {
   const scene = useMemo(() => (TITEL_GEMINI ? `${import.meta.env.BASE_URL}${TITEL_GEMINI}` : tegnTitelScene().toDataURL()), []);
@@ -26,7 +28,9 @@ export function Titelskaerm({ children, fod }: { children: ReactNode; fod?: Reac
   return (
     <main className="titelskaerm">
       <div className="titel-scene" style={lampe} aria-hidden="true">
-        <img className="titel-billede" src={scene} alt="" />
+        <LevendeBillede lag={TITEL_LAG} tegn={tegnTitel} className="titel-billede">
+          <img className="titel-billede" src={scene} alt="" />
+        </LevendeBillede>
         <span className="titel-fyrlys" />
         <img className="titel-fugl" src={fugl} alt="" />
         {ILDFLUER.map((f, i) => (
