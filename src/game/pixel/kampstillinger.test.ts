@@ -8,7 +8,7 @@ import { SPILLER_KAMP } from './spillerkamp';
 const MAPPE = 'public/kampfigurer/stillinger';
 
 describe('kampfigurernes stillinger', () => {
-  it('alle figurer har alle fire stillinger', () => {
+  it('alle figurer har alle otte stillinger', () => {
     const ventet = ALLE_STILLING_FILER.flatMap((f) => STILLINGER.map((s) => stillingSti(f, s).split('/').at(-1)));
     expect(readdirSync(MAPPE).sort()).toEqual(ventet.sort());
     expect(new Set(SPILLER_KAMP.map((_, i) => stillingFil('avatar', i))).size).toBe(SPILLER_KAMP.length);

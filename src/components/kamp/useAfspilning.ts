@@ -3,18 +3,23 @@ import { t, type TekstId } from '../../content';
 import type { Haendelse, Kamp, MedlemId } from '../../mechanics/kampmotor';
 import { spilEffekt } from '../../lyd/effekter';
 import { lydForTrin, trinFor, type Effekt, type Trin } from '../kampEffekter';
-import type { Stilling } from '../../game/pixel/kampstillinger';
+import type { Forloeb } from '../../game/pixel/kampstillinger';
 import { roligBevaegelse } from './tilgaengelighed';
 import type { Visning } from './visning';
 
 /** Hvad en figur gør lige nu. hjem: går tilbage på sin plads efter et slag. */
 export type Handling = 'klar' | 'slag' | 'hjem' | 'ramt';
-/** Stillingen, der vises til hver handling. */
-export const HANDLING_STILLING: Record<Handling, Stilling> = { klar: 'klar', slag: 'slag', hjem: 'ned', ramt: 'ramt' };
+/** Stillingerne, der vises til hver handling (17. december 2026: med mellembilleder, så bevægelsen hænger sammen). */
+export const HANDLING_FORLOEB: Record<Handling, Forloeb> = {
+  klar: [[0, 'ned'], [70, 'klar']],
+  slag: [[0, 'spring'], [150, 'slag'], [430, 'efter']],
+  hjem: [[0, 'skridt'], [260, 'ned']],
+  ramt: [[0, 'ramt'], [330, 'rejs']],
+};
 /** Tilløbet før et slag, hvor længe slaget holdes, vejen hjem, og hvornår slaget rammer (samme tid som nedslaget i 07-kampeffekter.css). */
 const TILLOEB = 280;
 const SLAG_HOLDES = 520;
-const HJEMVEJ = 300;
+const HJEMVEJ = 380;
 const RAMMER = 460;
 const RAMT = 560;
 export const fjendeNoegle = (nr: number) => `f${nr}`;

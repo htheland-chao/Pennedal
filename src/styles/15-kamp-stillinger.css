@@ -21,24 +21,28 @@
   animation: goer-klar 0.28s cubic-bezier(0.2, 0.8, 0.4, 1) both;
 }
 .kampscene .kamp-fjende.goer-slag,
-.kampscene .kamp-medlem.goer-slag,
+.kampscene .kamp-medlem.goer-slag {
+  animation: goer-slag 0.52s both, goer-hop 0.28s both;
+}
 .kampscene .kamp-fodskygge.goer-slag {
-  animation: goer-slag 0.52s linear both;
+  animation: goer-slag 0.52s both;
 }
 .kampscene .kamp-sprite.goer-slag {
   z-index: 3;
 }
 .kampscene .kamp-fjende.goer-hjem,
-.kampscene .kamp-medlem.goer-hjem,
+.kampscene .kamp-medlem.goer-hjem {
+  animation: goer-hjem 0.38s cubic-bezier(0.45, 0, 0.3, 1) both, goer-hop 0.19s 2 both;
+}
 .kampscene .kamp-fodskygge.goer-hjem {
-  animation: goer-hjem 0.3s ease-in-out both;
+  animation: goer-hjem 0.38s cubic-bezier(0.45, 0, 0.3, 1) both;
 }
 .kampscene .kamp-fjende.goer-ramt,
 .kampscene .kamp-medlem.goer-ramt {
-  animation: goer-ramt 0.56s linear both;
+  animation: goer-ramt 0.56s both, goer-lys 0.56s linear both, goer-hop 0.24s 0.07s both;
 }
 .kampscene.mild .kamp-medlem.goer-ramt {
-  animation-name: goer-ramt-mild;
+  animation: goer-ramt-mild 0.56s ease-in-out both;
 }
 .kampscene .kamp-fodskygge.goer-ramt {
   animation: none;
@@ -53,30 +57,36 @@
   from { transform: none; }
   to { transform: translateX(calc(var(--frem) * -2.5cqw)) scale(1.03, 0.95); }
 }
-/* Springet: hurtigt frem i en lav bue, et stræk midtvejs, og så bliver figuren stående i slaget. */
+/*
+ * Vandret og lodret er hver sin animation (17. december 2026): goer-slag, goer-hjem og goer-ramt flytter figuren til siden
+ * i én glidende bevægelse, og goer-hop løfter den i en bue. Før var der et lille stop ved hvert punkt undervejs.
+ */
 @keyframes goer-slag {
-  0% { transform: translateX(calc(var(--frem) * -2.5cqw)) scale(1.03, 0.95); animation-timing-function: cubic-bezier(0.3, 0, 0.8, 0.7); }
-  25% { transform: translate(calc(var(--frem) * 8cqw), -2.5cqh) scale(1.06, 0.97); animation-timing-function: ease-out; }
-  50% { transform: translateX(calc(var(--frem) * 17cqw)) scale(0.98, 1.02); }
-  62%, 100% { transform: translateX(calc(var(--frem) * 16cqw)); }
+  0% { transform: translateX(calc(var(--frem) * -2.5cqw)) scale(1.03, 0.95); animation-timing-function: cubic-bezier(0.35, 0, 0.2, 1); }
+  56% { transform: translateX(calc(var(--frem) * 17cqw)); animation-timing-function: ease-in-out; }
+  100% { transform: translateX(calc(var(--frem) * 16cqw)); }
+}
+/* En bue op og ned igen. */
+@keyframes goer-hop {
+  0% { translate: 0 0; animation-timing-function: cubic-bezier(0.2, 0.6, 0.5, 1); }
+  50% { translate: 0 -3cqh; animation-timing-function: cubic-bezier(0.5, 0, 0.8, 0.4); }
+  100% { translate: 0 0; }
 }
 /* Hjem igen i to små hop. */
 @keyframes goer-hjem {
-  0% { transform: translateX(calc(var(--frem) * 16cqw)); }
-  25% { transform: translate(calc(var(--frem) * 12cqw), -2.5cqh); }
-  50% { transform: translateX(calc(var(--frem) * 8cqw)); }
-  75% { transform: translate(calc(var(--frem) * 4cqw), -2cqh); }
-  100% { transform: none; }
+  from { transform: translateX(calc(var(--frem) * 16cqw)); }
+  to { transform: none; }
 }
 /* Stødet: figuren lyser hvidt, bliver slået bagud og finder fodfæste igen. */
 @keyframes goer-ramt {
-  0%, 14% { transform: none; filter: brightness(0) invert(1); }
-  14.1% { filter: brightness(1.5); }
-  34% { transform: translate(calc(var(--frem) * -5cqw), -2cqh); filter: none; }
-  52% { transform: translateX(calc(var(--frem) * -6cqw)); }
-  62% { transform: translateX(calc(var(--frem) * -5.2cqw)); }
-  72% { transform: translateX(calc(var(--frem) * -6cqw)); }
+  0%, 12% { transform: none; animation-timing-function: cubic-bezier(0.1, 0.7, 0.2, 1); }
+  52% { transform: translateX(calc(var(--frem) * -6cqw)); animation-timing-function: cubic-bezier(0.45, 0, 0.4, 1); }
   100% { transform: none; }
+}
+@keyframes goer-lys {
+  0%, 14% { filter: brightness(0) invert(1); }
+  14.1% { filter: brightness(1.5); }
+  34%, 100% { filter: none; }
 }
 @keyframes goer-ramt-mild {
   0% { transform: none; }

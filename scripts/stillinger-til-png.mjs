@@ -1,5 +1,6 @@
 // Klipper Geminis ark med fire kampstillinger ud (16. december 2026): 2 x 2 på magenta, 1024 x 1024.
-// Brug: node scripts/stillinger-til-png.mjs <mappe med <figur>.png> [figur ...]
+// Brug: node scripts/stillinger-til-png.mjs [--mellem] <mappe med <figur>.png> [figur ...]
+// --mellem: arket med mellembillederne (17. december 2026) i stedet for hovedstillingerne.
 // Resultat: public/kampfigurer/stillinger/<figur>-<stilling>.png, 96 x 80 i masterpaletten.
 // Størrelsen passes til den faste kampfigur ud fra arealet. Fødderne står på nederste række, midt i billedet.
 import fs from 'node:fs';
@@ -9,7 +10,8 @@ import { nedskaler } from './nedskaler.mjs';
 
 const B = 96;
 const H = 80;
-const STILLINGER = ['ned', 'klar', 'slag', 'ramt'];
+const mellem = process.argv.includes('--mellem');
+const STILLINGER = mellem ? ['spring', 'efter', 'skridt', 'rejs'] : ['ned', 'klar', 'slag', 'ramt'];
 const UD = 'public/kampfigurer/stillinger';
 /** Den faste kampfigur til hver figur. */
 const FAST = Object.fromEntries([
@@ -20,7 +22,7 @@ const FAST = Object.fromEntries([
 const SVAEVER = ['aeseloere', 'ekko'];
 
 /** Størrelsen måles på den første stilling alene, når de andre har en helt anden form (Halvsætningen er rullet sammen). */
-const MAAL_FOERSTE = ['halvsaetning'];
+const MAAL_FOERSTE = mellem ? [] : ['halvsaetning'];
 
 /** Rettet i hånden: Klattens knebne øjne er mørke på mørkt, så de får en lys streg (x, y i det færdige billede). */
 const RETTELSER = {
@@ -72,7 +74,7 @@ function rens(p) {
   }
 }
 
-const [mappe, ...valgte] = process.argv.slice(2);
+const [mappe, ...valgte] = process.argv.slice(2).filter((x) => x !== '--mellem');
 if (!mappe) throw new Error('Brug: node scripts/stillinger-til-png.mjs <mappe> [figur ...]');
 fs.mkdirSync(UD, { recursive: true });
 for (const figur of valgte.length ? valgte : Object.keys(FAST)) {

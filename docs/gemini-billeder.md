@@ -275,6 +275,8 @@ Make a battle sprite sheet of this exact same character: a square image with exa
 ```
 Gem arkene som `<mappe>/<figur>.png`, og kør `node scripts/stillinger-til-png.mjs <mappe>`. Det virkede i første forsøg for alle 16 figurer.
 
+**Mellembilleder** (17. december 2026): åbn arket med de fire stillinger i stor visning, og skriv samme tekst med "the four IN-BETWEEN animation frames that are missing here". Top left: i luften før slaget. Top right: lige efter slaget, armen halvt tilbage. Bottom left: et skridt baglæns. Bottom right: finder fodfæste efter et stød, det ene øje på vej op. Kør `node scripts/stillinger-til-png.mjs --mellem <mappe>`. Virkede også i første forsøg for alle 16.
+
 ## Kortets figurer (15. december 2026)
 
 Figurerne på kortet er små (mennesker cirka 16 x 24). Gemini vælger selv en finere pixel, hvis arket ikke passer til det.

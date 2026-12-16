@@ -43,7 +43,7 @@ import { KampSlut } from './kamp/KampSlut';
 import { LevendeSprite } from './kamp/LevendeSprite';
 import { nyOpgave } from './kamp/opgaver';
 import { stillingFil } from '../game/pixel/kampstillinger';
-import { fjendeNoegle, HANDLING_STILLING, medlemNoegle, useAfspilning } from './kamp/useAfspilning';
+import { fjendeNoegle, HANDLING_FORLOEB, medlemNoegle, useAfspilning } from './kamp/useAfspilning';
 import type { Visning } from './kamp/visning';
 
 /**
@@ -327,7 +327,7 @@ export function KampVindue({ trin, niveauFor, fremskridt, avatar, avatarNavn, ta
                   fil={stillingFil(f.vaesen)}
                   base={kort}
                   sted={sted}
-                  stilling={goer && !vaek ? HANDLING_STILLING[goer.h] : null}
+                  forloeb={goer && !vaek ? HANDLING_FORLOEB[goer.h] : null}
                   retning={-1}
                   stille={vaek || !!f.lammet}
                   fase={f.nr * 2}
@@ -378,7 +378,7 @@ export function KampVindue({ trin, niveauFor, fremskridt, avatar, avatarNavn, ta
                   fil={stillingFil(id, avatar.figur)}
                   base={kort}
                   sted={HOLD_PLADS[i]}
-                  stilling={goer && !nede ? HANDLING_STILLING[goer.h] : null}
+                  forloeb={goer && !nede ? HANDLING_FORLOEB[goer.h] : null}
                   retning={1}
                   stille={nede}
                   fase={i * 3 + 1}

@@ -29,6 +29,6 @@ test('et slag viser tilløb, slag og stød, og bagefter hviler alle igen', async
   await kamp.getByRole('button', { name: 'Slå!', exact: true }).click();
   await expect(kamp.locator('.kamp-skaerm')).toHaveAttribute('data-fase', 'menu', { timeout: 30_000 });
   const set = await page.evaluate(() => [...(window as unknown as { __set: Set<string> }).__set]);
-  for (const x of ['hold-klar-klar', 'hold-slag-slag', 'hold-hjem-ned', 'fjende-ramt-ramt', 'fjende-klar-klar', 'fjende-slag-slag', 'hold-ramt-ramt']) expect(set, x).toContain(x);
+  for (const x of ['hold-klar-klar', 'hold-slag-spring', 'hold-slag-slag', 'hold-slag-efter', 'hold-hjem-skridt', 'hold-hjem-ned', 'fjende-ramt-ramt', 'fjende-ramt-rejs', 'fjende-klar-klar', 'fjende-slag-slag', 'hold-ramt-ramt']) expect(set, x).toContain(x);
   await expect(kamp.locator('.kamp-sprite[class*="goer-"]')).toHaveCount(0);
 });
