@@ -267,3 +267,25 @@ Figurerne på kortet er små (mennesker cirka 16 x 24). Gemini vælger selv en f
 ```
 Edit this exact pixel art image and give me the edited image. It is a 64x64 pixel grid where every pixel is a 16x16 block. Keep the same 64x64 grid and the same big 16x16 blocks, never use smaller pixels. The 4 tiny SNES map sprites are already the right size, place and colours, only their faces and a few lines are broken. Change only the broken pixels: give each one a clear, simple, symmetrical face with two black eyes 1 block wide and 2 high and an unbroken dark navy 1-block outline. Top left: <figur>. Top right: <figur>. Bottom left: <figur>. Bottom right: <figur>. Flat magenta background, no text.
 ```
+
+## Banernes baggrunde (16. december 2026)
+
+Seks temaer, ét billede til hvert, 320 x 180. Billedet gentages spejlvendt langs banen og flytter sig med halv fart (`src/game/bane/baggrund.ts`).
+Derfor: ingen måne, sol, skygge fra siden eller enkelt ting, man lægger mærke til, for den ville komme igen. Banens jord dækker cirka den nederste tredjedel.
+
+1. Vælg "Opret billede" og formatet 16:9. Send BANE-STIL med temaets tekst i stedet for `<motiv>`. Alle i samme chat.
+2. Hent billedet som PNG, og kør `node scripts/billede-til-palet.mjs ind.png public/baner/<tema>.png`.
+3. Skriv temaet i `BANE_BILLEDER`. `baggrund.test.ts` tjekker størrelse, farver og listen.
+4. Se banen i spillet. Afvis billedet, hvis hovedpersonen, plankerne eller de stiplede kanter er svære at se.
+
+**BANE-STIL**
+```
+16-bit SNES-era pixel art, wide 16:9 parallax background for a side-scrolling platform level, as if drawn at 320x180 and scaled up, large clearly visible square pixels, clean pixel clusters, no blur. Pure side view with a straight, level horizon. <motiv>. Calm and far away: low contrast, muted colours, soft layers that get paler with distance, so a small character in front is easy to see. All interesting things are in the upper two thirds, the bottom third is plain and simple. Evenly spread from left to right, no single big object, no sun or moon, nothing cut off at the left and right edges, no path, no foreground, no platforms. No people, no animals, no text, no letters.
+```
+
+- **tage:** `Night over an old storybook town: rows of distant crooked houses with steep roofs and chimneys in dark blue and navy, a few small warm yellow windows, a deep blue starry sky`
+- **viskesti:** `A very pale forest of white folded paper fir trees in three layers, half erased, fading into white mist, cream white and pale blue-grey, a blank cream sky`
+- **rimbjerg:** `A cold high mountain range in three layers, blue-grey rock with snowy tops, thin bands of cloud between the layers, a clear pale blue sky`
+- **arkiv:** `The inside of an enormous dark archive: endless rows of very tall distant bookshelves in near-black, navy and dark violet, tiny dim warm lamps far up, dust in the air`
+- **blaeksoe:** `Dusk across a wide black ink lake: a low far shore with hills and trees only half drawn with thin pale pencil lines, violet and indigo sky, the black water plain and still at the bottom`
+- **halve:** `An unfinished storybook land: hills, small trees and tiny houses where some parts are painted in soft muted colours and other parts are only pale grey pencil lines on cream paper`

@@ -2,6 +2,7 @@ import Phaser from 'phaser';
 import type { Avatar } from '../data/gem';
 import { BFELT, erFare, erFast, erPlanke, erVisket, FYSIK, type Bane } from './bane';
 import { VIS_H } from './KortScene';
+import { baneBilledeNoegle, baneBilledeSti, harBaneBillede } from './bane/baggrund';
 import { byggBane } from './bane/byg';
 import { tegnkortTilLerred } from './pixel/lerred';
 import { avatarPixel, type Tegnkort } from './pixel/sprites';
@@ -108,6 +109,12 @@ export class BaneScene extends Phaser.Scene {
     const a = this.registry.get('avatar') as Avatar | undefined;
     if (!a) return;
     for (const f of [0, 1, 2] as const) this.tekstur(`px-side-${f}`, avatarPixel(a, 'hoejre', f), true);
+  }
+
+  /** Baggrundsbilledet hentes, før scenen bygges. Kan det ikke hentes, tegnes baggrunden i koden. */
+  preload() {
+    const { tema } = this.data_.sted;
+    if (harBaneBillede(tema) && !this.textures.exists(baneBilledeNoegle(tema))) this.load.image(baneBilledeNoegle(tema), baneBilledeSti(tema));
   }
 
   create() {
