@@ -2,7 +2,8 @@ import Phaser from 'phaser';
 import { BFELT, find, laesBane, viskedeGrupper } from '../bane';
 import type { BaneScene } from '../BaneScene';
 import { SKALA, VIS_B, VIS_H } from '../KortScene';
-import { checkpoint, MAAL, NY_PLANKE, tegnArkivBaggrund, tegnBane, tegnBjergBaggrund, tegnByBaggrund, tegnHalvBaggrund, tegnSkovBaggrund, tegnSoeBaggrund, tegnTaage, VARDE } from '../pixel/banetegn';
+import { baneBaggrund, baneBilledeNoegle } from './baggrund';
+import { checkpoint, MAAL, NY_PLANKE, tegnBane, tegnTaage, VARDE } from '../pixel/banetegn';
 import { ekkosten } from '../pixel/rimbjerg';
 import { GRENPORT, ordsten } from '../pixel/viskeskov';
 import { KORT_FUGL, KORT_KLATTEN } from '../pixel/kortfigurer';
@@ -36,8 +37,11 @@ export function byggBane(s: BaneScene) {
   // Baggrunden er halvt så bred plus skærmen, fordi den flytter sig med halv fart.
   // Kameraet zoomer om sin midte, så baggrunden (som ikke følger med lodret) flyttes, så den står det samme sted
   // med fin grafik (SKALA 2) som med hurtig (SKALA 1).
+  const billedeNoegle = baneBilledeNoegle(tema);
+  const billede = s.textures.exists(billedeNoegle) ? (s.textures.get(billedeNoegle).getSourceImage() as HTMLImageElement) : undefined;
+  const bagtaeppe = baneBaggrund(tema, Math.ceil(W / 2) + VIS_B, Math.max(H, VIS_H), billede);
   s.add
-    .image((VIS_B * (SKALA - 1)) / 4, (VIS_H * (SKALA - 1)) / 2, s.tekstur(`px-bane-bag-${tema}`, (skov ? tegnSkovBaggrund : bjerg ? tegnBjergBaggrund : tema === 'arkiv' ? tegnArkivBaggrund : tema === 'blaeksoe' ? tegnSoeBaggrund : tema === 'halve' ? tegnHalvBaggrund : tegnByBaggrund)(Math.ceil(W / 2) + VIS_B, Math.max(H, VIS_H)), true))
+    .image((VIS_B * (SKALA - 1)) / 4, (VIS_H * (SKALA - 1)) / 2, s.tekstur(`px-bane-bag-${tema}`, bagtaeppe, true))
     .setOrigin(0)
     .setScrollFactor(0.5, 0)
     .setDepth(-2);

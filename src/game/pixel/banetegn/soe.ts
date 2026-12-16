@@ -4,7 +4,7 @@
  */
 import { BFELT, erFast, type Bane } from '../../bane';
 import { ditherHimmel, hash, lerred } from '../lerred';
-import { hx, PLANKE, BLAEK, VISKET } from './farver';
+import { hx, PLANKE, BLAEK, VISKET, VISKET_SKYGGE } from './farver';
 
 const SOESTEN = { top: hx('#8a8a8a'), a: hx('#6a6487'), b: hx('#5b5663'), mos: hx('#356c4d'), fuge: hx('#2a2f48') };
 const BLAEKSOE = { a: hx('#070912'), b: hx('#1b1b24'), glimt: hx('#6a6487') };
@@ -44,6 +44,7 @@ export function tegnSoebane(bane: Bane): HTMLCanvasElement {
             if (py < 5) saet(X, Y, py === 0 ? PLANKE.top : py === 4 ? PLANKE.kant : X % 8 === 0 ? PLANKE.kant : PLANKE.a);
           } else if (t === 'v') {
             if ((py === 0 || py === 4) && (X >> 1) % 2 === 0) saet(X, Y, VISKET);
+            if ((py === 1 || py === 5) && (X >> 1) % 2 === 0) saet(X, Y, VISKET_SKYGGE);
           } else if (t === '^') {
             if (py >= 11) saet(X, Y, py === 11 && r > 0.6 ? BLAEK.glans : r < 0.5 ? BLAEK.a : BLAEK.b);
           } else if (t === '~') {

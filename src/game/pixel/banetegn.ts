@@ -2,7 +2,7 @@
 import { BFELT, erFast, type Bane } from '../bane';
 import { ditherHimmel, halvtTegnet, hash, lerred } from './lerred';
 import type { Tegnkort } from './sprites';
-import { hx, TAG, MUR, PLANKE, BLAEK, VAND, SKOVBUND, TOMRUM, VISKET } from './banetegn/farver';
+import { hx, TAG, MUR, PLANKE, BLAEK, VAND, SKOVBUND, TOMRUM, VISKET_MOERK, VISKET_SKYGGE } from './banetegn/farver';
 import { tegnArkivbane, tegnArkivBaggrund } from './banetegn/arkiv';
 import { tegnSoebane, tegnSoeBaggrund } from './banetegn/soe';
 
@@ -152,7 +152,7 @@ function tegnSkovbane(bane: Bane): HTMLCanvasElement {
             if (py < 5) saet(X, Y, py === 0 ? PLANKE.top : py === 4 ? PLANKE.kant : X % 8 === 0 ? PLANKE.kant : PLANKE.a);
           } else if (t === 'v') {
             // Kun en svag, stiplet kant, hvor planken var.
-            if ((py === 0 || py === 4) && (X >> 1) % 2 === 0) saet(X, Y, VISKET);
+            if ((py === 0 || py === 4) && (X >> 1) % 2 === 0) saet(X, Y, VISKET_MOERK);
           } else if (t === '^') {
             if (py >= 11) saet(X, Y, py === 11 && r > 0.6 ? BLAEK.glans : r < 0.5 ? BLAEK.a : BLAEK.b);
           } else if (t === '~') {
@@ -218,7 +218,7 @@ export const NY_PLANKE: Tegnkort = {
 
 const KLIPPE = { sne: hx('#f4efe0'), sneSkygge: hx('#c9dcf2'), a: hx('#8a8a8a'), b: hx('#6a6487'), lys: hx('#a7aab8') };
 const DYB = { a: hx('#4f4a57'), b: hx('#2a2f48'), streg: hx('#5b5663') };
-const STENSPOR = hx('#a7aab8');
+const STENSPOR = hx('#f4efe0');
 
 /**
  * Rimbjergets bane (kapitel 4, 9. november 2026): grå klippe med sne på toppen, en mørk kløft under stien
@@ -254,8 +254,9 @@ function tegnBjergbane(bane: Bane): HTMLCanvasElement {
           } else if (t === '=') {
             if (py < 5) saet(X, Y, py === 0 ? PLANKE.top : py === 4 ? PLANKE.kant : X % 8 === 0 ? PLANKE.kant : PLANKE.a);
           } else if (t === 'v') {
-            if ((py === 0 || py === 6) && (X >> 1) % 2 === 0) saet(X, Y, STENSPOR);
-            if ((px === 0 || px === 15) && py < 7 && (Y >> 1) % 2 === 0) saet(X, Y, STENSPOR);
+            if ((py === 0 || py === 6) && (X >> 1) % 3 === 0) saet(X, Y, STENSPOR);
+            if ((py === 1 || py === 7) && (X >> 1) % 3 === 0) saet(X, Y, VISKET_SKYGGE);
+            if ((px === 0 || px === 15) && py > 1 && py < 6 && (Y >> 1) % 2 === 0) saet(X, Y, STENSPOR);
           } else if (t === '^') {
             if (py >= 11) saet(X, Y, py === 11 && r > 0.6 ? BLAEK.glans : r < 0.5 ? BLAEK.a : BLAEK.b);
           } else if (t === '~') {
