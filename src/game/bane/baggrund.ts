@@ -5,7 +5,7 @@
 import { tegnArkivBaggrund, tegnBjergBaggrund, tegnByBaggrund, tegnHalvBaggrund, tegnSkovBaggrund, tegnSoeBaggrund } from '../pixel/banetegn';
 
 /** Temaer med et billede i public/baner/. */
-export const BANE_BILLEDER: readonly string[] = [];
+export const BANE_BILLEDER: readonly string[] = ['tage', 'viskesti', 'rimbjerg', 'arkiv', 'blaeksoe', 'halve'];
 
 export const harBaneBillede = (tema: string) => BANE_BILLEDER.includes(tema);
 export const baneBilledeNoegle = (tema: string) => `bane-billede-${tema}`;

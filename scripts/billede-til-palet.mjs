@@ -1,21 +1,33 @@
 // Gør et billede fra Gemini klar til spillet (26. november 2026):
 // skærer til 16:9, skalerer ned til 320 x 180 (gennemsnit af hver blok) og farver om til masterpaletten.
-// Brug: node scripts/billede-til-palet.mjs ind.png ud.png [--dither]
+// Brug: node scripts/billede-til-palet.mjs ind.png ud.png [--dither] [--farver=1a1e36,2a2f48,...]
+// --farver: brug kun disse af palettens farver, når resten giver en forkert tone (banernes baggrunde, 16. december 2026).
+// --kontrast=2,0.5: gør forskelle i lyshed større omkring et midtpunkt (0-1), når skyer eller reoler ellers forsvinder.
+// --prikker: bevar små lys (stjerner, vinduer), som ellers forsvinder i gennemsnittet.
 // Kun PNG. Gem billederne fra Gemini som PNG.
 import fs from 'node:fs';
 import { PNG } from 'pngjs';
-import { PALET, afstand, lab, toNaermeste } from './palet-farver.mjs';
+import { FARVER, PALET, afstand, lab, toNaermeste } from './palet-farver.mjs';
 
 const [ind, ud, ...valg] = process.argv.slice(2);
 if (!ind || !ud) {
-  console.error('Brug: node scripts/billede-til-palet.mjs ind.png ud.png [--dither]');
+  console.error('Brug: node scripts/billede-til-palet.mjs ind.png ud.png [--dither] [--farver=1a1e36,2a2f48,...]');
   process.exit(1);
 }
 const BREDDE = 320;
 const HOEJDE = 180;
 const DITHER = valg.includes('--dither');
+const PRIKKER = valg.includes('--prikker');
 
-const to = toNaermeste;
+const oensket = valg.find((v) => v.startsWith('--farver='))?.slice(9).toLowerCase().split(',').map((h) => `#${h}`);
+const ukendt = oensket?.filter((h) => !PALET.includes(h)) ?? [];
+if (ukendt.length || oensket?.length === 1) {
+  console.error(`--farver skal være mindst to af palettens farver. Ikke i paletten: ${ukendt.join(', ') || 'ingen'}`);
+  process.exit(1);
+}
+const farver = oensket ? FARVER.filter((_, i) => oensket.includes(PALET[i])) : FARVER;
+const [kontrast, midte] = (valg.find((v) => v.startsWith('--kontrast='))?.slice(11) ?? '1,0.5').split(',').map(Number);
+const to = (lb) => toNaermeste(lb, 1, farver);
 const BAYER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5].map((v) => (v + 0.5) / 16);
 
 const kilde = PNG.sync.read(fs.readFileSync(ind));
@@ -40,6 +52,7 @@ for (let y = 0; y < HOEJDE; y++)
     let g = 0;
     let b = 0;
     let n = 0;
+    let lys = [0, 0, 0];
     for (let sy = y0; sy < y1; sy++)
       for (let sx = x0; sx < x1; sx++) {
         const i = (sy * kilde.width + sx) * 4;
@@ -47,8 +60,14 @@ for (let y = 0; y < HOEJDE; y++)
         g += kilde.data[i + 1];
         b += kilde.data[i + 2];
         n++;
+        const p = [kilde.data[i], kilde.data[i + 1], kilde.data[i + 2]];
+        if (p[0] + p[1] + p[2] > lys[0] + lys[1] + lys[2]) lys = p;
       }
     const lb = lab(r / n, g / n, b / n);
+    const lysLab = lab(...lys);
+    // Et lille lys: den lyseste pixel er meget lysere end feltets gennemsnit og lysere end midtpunktet.
+    if (PRIKKER && lysLab[0] - lb[0] > 0.15 && lysLab[0] > midte + 0.1) lb.splice(0, 3, ...lysLab);
+    else lb[0] = midte + (lb[0] - midte) * kontrast;
     const [a, nr2] = to(lb);
     let valgt = a;
     if (DITHER) {
@@ -61,4 +80,4 @@ for (let y = 0; y < HOEJDE; y++)
     resultat.data[o + 3] = 255;
   }
 fs.writeFileSync(ud, PNG.sync.write(resultat));
-console.log(`${ud}: ${BREDDE} x ${HOEJDE}, ${PALET.length} farver${DITHER ? ', dither' : ''}`);
+console.log(`${ud}: ${BREDDE} x ${HOEJDE}, ${farver.length} farver${DITHER ? ', dither' : ''}`);

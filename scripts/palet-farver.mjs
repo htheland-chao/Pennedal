@@ -36,11 +36,11 @@ export const FARVER = PALET.map((h) => {
 /** Afstand i OKLab. `farve` over 1 vægter farvetonen mere end lysheden (bruges til portrætterne). */
 export const afstand = (a, b, farve = 1) => (a[0] - b[0]) ** 2 + farve * ((a[1] - b[1]) ** 2 + (a[2] - b[2]) ** 2);
 
-/** De to paletfarver, der ligger tættest på en OKLab-farve (den nærmeste først). */
-export function toNaermeste(lb, farve = 1) {
-  let a = FARVER[0];
-  let b = FARVER[1];
-  for (const p of FARVER) {
+/** De to paletfarver, der ligger tættest på en OKLab-farve (den nærmeste først). `farver` kan være et udvalg af paletten. */
+export function toNaermeste(lb, farve = 1, farver = FARVER) {
+  let a = farver[0];
+  let b = farver[1];
+  for (const p of farver) {
     if (afstand(p.lab, lb, farve) < afstand(a.lab, lb, farve)) [a, b] = [p, a];
     else if (afstand(p.lab, lb, farve) < afstand(b.lab, lb, farve)) b = p;
   }

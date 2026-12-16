@@ -14,3 +14,7 @@ export const VAND = { a: hx('#1a1e36'), b: hx('#2a2f48'), krus: hx('#28467c') };
 export const SKOVBUND = { top: hx('#f4efe0'), graes: hx('#d9d2bd'), a: hx('#c4ab7c'), b: hx('#a99068'), sten: hx('#8a8a8a') };
 export const TOMRUM = { a: hx('#f4efe0'), b: hx('#f3ead2'), streg: hx('#d9d2bd') };
 export const VISKET = hx('#b9bfcf');
+/** Den stiplede kant foran lyse baggrunde (papirgranerne): mørk nok til at kunne ses. */
+export const VISKET_MOERK = hx('#6a6487');
+/** Skyggen lige under en lys, stiplet kant, så den kan ses foran både lyst og mørkt (bjergene og Blæksøen). */
+export const VISKET_SKYGGE = hx('#2a2f48');
