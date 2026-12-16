@@ -1,5 +1,6 @@
 import { t, type TekstId } from '../../content';
 import { kanBrugeEvne, KRUMMER_LIV, stortSlagKlar, type EvneId, type HjaelperId, type Kamp, type KampTingId, type MedlemId, type Slag } from '../../mechanics/kampmotor';
+import { Ikon } from '../Ikon';
 import { piletaster } from './tilgaengelighed';
 import type { Visning } from './visning';
 
@@ -62,18 +63,23 @@ export function KampMenu({ visning, kamp, slagListe, hjaelpere, navne, medlemNav
       <fieldset className="kamp-menu kamp-hovedmenu" onKeyDown={piletaster}>
         <legend className="sr-only">{t('kamp.hvad')}</legend>
         <button type="button" className="knap knap-primaer" onClick={() => setVisning({ type: 'slag' })} autoFocus>
+          <Ikon navn="slaa" />
           {t('kamp.menu.slaa')}
         </button>
         <button type="button" className="knap" onClick={() => setVisning({ type: 'lyt' })}>
+          <Ikon navn="lyt" />
           {t('kamp.lyt')}
         </button>
         <button type="button" className={`knap${stortVarslet ? ' knap-fremhaev' : ''}`} onClick={onForsvar}>
+          <Ikon navn="skjold" />
           {t('kamp.menu.forsvar')}
         </button>
         <button type="button" className="knap" onClick={() => setVisning({ type: 'hjaelper' })} disabled={hjaelpere.length === 0}>
+          <Ikon navn="venner" />
           {t('kamp.menu.hjaelpere')}
         </button>
         <button type="button" className="knap" onClick={() => setVisning({ type: 'taske' })}>
+          <Ikon navn="taske" />
           {t('kamp.menu.taske')}
         </button>
         <button type="button" className="knap knap-diskret" onClick={onGaaVaek}>

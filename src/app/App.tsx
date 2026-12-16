@@ -27,6 +27,7 @@ import { Kvittering } from '../components/Kvittering';
 import { Samling } from '../pages/Samling';
 import { Verden } from '../pages/Verden';
 import { Blaekdybet, dybetAabent } from '../pages/Blaekdybet';
+import { Ikon } from '../components/Ikon';
 import { Kapitelkort } from '../components/Kapitelkort';
 
 type Skaerm = 'start' | 'intro' | 'ny-avatar' | 'ret-avatar' | 'verden' | 'indlaes' | 'laerer' | 'samling' | 'hop' | 'dybet';
@@ -166,7 +167,8 @@ export function App() {
                 }}
                 autoFocus
               >
-                {t('start.fortsaet')}
+                <Ikon navn="stoevler" />
+              {t('start.fortsaet')}
               </button>
             )}
             <button
@@ -175,6 +177,7 @@ export function App() {
               onClick={() => (spil ? setBekraeftNyt(true) : visIntro('ny-avatar'))}
               autoFocus={!spil}
             >
+              <Ikon navn="slaa" />
               {t('start.nyt')}
             </button>
             {dybetAabent(spil) && (
@@ -183,15 +186,19 @@ export function App() {
               </button>
             )}
             <button type="button" className="knap" onClick={() => setSkaerm('indlaes')}>
+              <Ikon navn="noegle" />
               {t('start.indlaes')}
             </button>
             <button type="button" className="knap" onClick={() => setVisIndstillinger(true)}>
+              <Ikon navn="tandhjul" />
               {t('start.indstillinger')}
             </button>
             <button type="button" className="knap knap-diskret" onClick={() => visIntro('start')}>
+              <Ikon navn="film" />
               {t('start.intro')}
             </button>
             <button type="button" className="knap knap-diskret" onClick={() => setSkaerm('laerer')}>
+              <Ikon navn="laerer" />
               {t('start.laererkig')}
             </button>
           </div>
@@ -361,21 +368,27 @@ export function App() {
           <h2>{t('menu.titel')}</h2>
           <div className="menu">
             <button type="button" className="knap" autoFocus onClick={() => { setVisMenu(false); setGemmekode({}); }}>
+              <Ikon navn="noegle" />
               {t('menu.gem')}
             </button>
             <button type="button" className="knap" onClick={() => { setVisMenu(false); setSkaerm('samling'); }}>
+              <Ikon navn="bog" />
               {t('menu.samling')}
             </button>
             <button type="button" className="knap" onClick={() => { setVisMenu(false); setSkaerm('ret-avatar'); }}>
+              <Ikon navn="stoevler" />
               {t('menu.avatar')}
             </button>
             <button type="button" className="knap" onClick={() => { setVisMenu(false); setVisIndstillinger(true); }}>
+              <Ikon navn="tandhjul" />
               {t('menu.indstillinger')}
             </button>
             <button type="button" className="knap" onClick={() => { setVisMenu(false); setSkaerm('start'); }}>
+              <Ikon navn="lygte" />
               {t('menu.forside')}
             </button>
             <button type="button" className="knap knap-primaer" onClick={() => setVisMenu(false)}>
+              <Ikon navn="kort" />
               {t('menu.luk')}
             </button>
           </div>

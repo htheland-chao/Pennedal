@@ -40,6 +40,7 @@ import { KampEffekter } from './kamp/KampEffekter';
 import { KampMenu } from './kamp/KampMenu';
 import { KampOpgaveKort } from './kamp/KampOpgaveKort';
 import { KampSlut } from './kamp/KampSlut';
+import { Ikon } from './Ikon';
 import { LevendeSprite } from './kamp/LevendeSprite';
 import { nyOpgave } from './kamp/opgaver';
 import { stillingFil } from '../game/pixel/kampstillinger';
@@ -452,6 +453,7 @@ export function KampVindue({ trin, niveauFor, fremskridt, avatar, avatarNavn, ta
         {slut && <KampSlut slut={slut} onVundet={onVundet} onGaaVaek={gaaVaek} />}
 
         <button type="button" className="kamp-hjaelp-knap" aria-expanded={hjaelp} onClick={() => setHjaelp((x) => !x)}>
+          <Ikon navn="lygte" />
           {t('kamp.hjaelp')}
         </button>
         {hjaelp && (

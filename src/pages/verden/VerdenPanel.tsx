@@ -1,6 +1,7 @@
 import type { RefObject } from 'react';
 import { kapitler, t, type RumTrin, type Sted, type Trin } from '../../content';
 import { naesteKapitel } from '../../engine/kapitel';
+import { Ikon } from '../../components/Ikon';
 import { LaesOpKnap } from '../../components/Tekst';
 import { spilEffekt } from '../../lyd/effekter';
 
@@ -134,10 +135,11 @@ export function VerdenPanel(p: Props) {
           }}
           disabled={p.travl.trin || p.travl.rumVindue}
         >
+          <Ikon navn="taske" />
           {t('taske.knap')} ({p.antalTing})
         </button>
         <button type="button" className="knap" onClick={p.onMenu}>
-          <span aria-hidden="true">☰ </span>
+          <Ikon navn="bog" />
           {t('verden.menu')}
         </button>
       </div>

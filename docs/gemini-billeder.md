@@ -325,3 +325,9 @@ arkiv     --kontrast=1.5,0.1 --farver=070912,1b1b24,1a1e36,2a2f48,3a3560,3a2a20,
 blaeksoe  --kontrast=2,0.5 --farver=1b1b24,1a1e36,2a2f48,3a3560,6a6487,a7aab8
 halve     --farver=f4efe0,f3ead2,d9d2bd,b9bfcf,a7aab8,c9dcf2,698fc1,5aa572,4f9467,e0c995,c4ab7c,a99068,8a7656,a96e48,8a8a8a,7a7468
 ```
+
+## Menuerne (17. december 2026)
+
+Tre ark i én chat: rammer, knapper og ikoner. Alle tre blev brugt i første forsøg. Gem dem som `rammer.png`, `knapper.png` og `ikoner.png`, og kør `node scripts/menu-til-png.mjs <mappe>`. Felterne i scriptet passer kun til netop de ark.
+
+Det, der virkede: "a chunky 16-bit SNES pixel art UI kit for a cosy storybook fantasy game", hver ting set fladt forfra på magenta, pynt **kun i hjørnerne** og "straight plain edges between the corners", og tomme, flade midter. Ikoner: 16 ting i 4 x 4, "simple and easy to recognise at 24x24 pixels".
