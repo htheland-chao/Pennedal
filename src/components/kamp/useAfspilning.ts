@@ -3,8 +3,22 @@ import { t, type TekstId } from '../../content';
 import type { Haendelse, Kamp, MedlemId } from '../../mechanics/kampmotor';
 import { spilEffekt } from '../../lyd/effekter';
 import { lydForTrin, trinFor, type Effekt, type Trin } from '../kampEffekter';
+import type { Stilling } from '../../game/pixel/kampstillinger';
 import { roligBevaegelse } from './tilgaengelighed';
 import type { Visning } from './visning';
+
+/** Hvad en figur gør lige nu. hjem: går tilbage på sin plads efter et slag. */
+export type Handling = 'klar' | 'slag' | 'hjem' | 'ramt';
+/** Stillingen, der vises til hver handling. */
+export const HANDLING_STILLING: Record<Handling, Stilling> = { klar: 'klar', slag: 'slag', hjem: 'ned', ramt: 'ramt' };
+/** Tilløbet før et slag, hvor længe slaget holdes, vejen hjem, og hvornår slaget rammer (samme tid som nedslaget i 07-kampeffekter.css). */
+const TILLOEB = 280;
+const SLAG_HOLDES = 520;
+const HJEMVEJ = 300;
+const RAMMER = 460;
+const RAMT = 560;
+export const fjendeNoegle = (nr: number) => `f${nr}`;
+export const medlemNoegle = (id: MedlemId) => `m${id}`;
 
 type Args = {
   kamp: Kamp;
@@ -37,6 +51,25 @@ export function useAfspilning({ kamp, setKamp, setVisning, setNotat, setLinje, n
   const [faldet, setFaldet] = useState<MedlemId[]>([]);
   const afspilning = useRef<{ ur: number | null; trin: Trin[]; i: number; slut: (() => void) | null }>({ ur: null, trin: [], i: 0, slut: null });
   const effektNr = useRef(0);
+  // Tilløb, slag og stød (16. december 2026): hver figur kan have en handling, og hver handling har sit nummer, så den kan starte forfra.
+  const [handlinger, setHandlinger] = useState<Record<string, { h: Handling; nr: number }>>({});
+  const ekstraUre = useRef<number[]>([]);
+  const senere = (f: () => void, ms: number) => ekstraUre.current.push(window.setTimeout(f, ms));
+  function stopUre() {
+    ekstraUre.current.forEach((u) => window.clearTimeout(u));
+    ekstraUre.current = [];
+  }
+  function handl(noegler: string[], h: Handling | null) {
+    if (!noegler.length) return;
+    setHandlinger((gl) => {
+      const ny = { ...gl };
+      for (const n of noegler) {
+        if (h) ny[n] = { h, nr: ++effektNr.current };
+        else delete ny[n];
+      }
+      return ny;
+    });
+  }
   const felt = useRef<HTMLDivElement>(null);
 
   // Skærmen ryster ved hårde slag. Det sker med en animation på elementet, så scenen ikke tegnes forfra
@@ -56,8 +89,11 @@ export function useAfspilning({ kamp, setKamp, setVisning, setNotat, setLinje, n
     if (!ryst.fjender.length && !ryst.hold.length) return;
     if (roligBevaegelse() || !felt.current?.getAnimations) return;
     const andre = felt.current.getAnimations({ subtree: true }).filter((x) => {
+      // En færdig animation ville starte forfra af play().
+      if (x.playState !== 'running') return false;
       const maal = (x.effect as KeyframeEffect | null)?.target;
-      return !(maal instanceof Element && maal.classList.contains('ramt'));
+      // Den ramte og det, der flyver mod den, fryser ikke.
+      return !(maal instanceof Element && ['ramt', 'fx-straale'].some((k) => maal.classList.contains(k)));
     });
     andre.forEach((x) => x.pause());
     const ur = window.setTimeout(() => andre.forEach((x) => x.playState === 'paused' && x.play()), 90);
@@ -69,6 +105,7 @@ export function useAfspilning({ kamp, setKamp, setVisning, setNotat, setLinje, n
 
   useEffect(() => () => {
     if (afspilning.current.ur !== null) window.clearTimeout(afspilning.current.ur);
+    stopUre();
   }, []);
 
   // Overgangen ind i kampen (Henrik, 10. november 2026): bjælker af blæk lukker og åbner skærmen som i gamle rollespil.
@@ -109,6 +146,8 @@ export function useAfspilning({ kamp, setKamp, setVisning, setNotat, setLinje, n
     a.slut = () => {
       a.ur = null;
       a.slut = null;
+      stopUre();
+      setHandlinger({});
       setEffekter([]);
       setVisLiv(null);
       setKamp(ny);
@@ -128,6 +167,27 @@ export function useAfspilning({ kamp, setKamp, setVisning, setNotat, setLinje, n
       return;
     }
     const tr = a.trin[a.i++];
+    // Den, der slår, tager først tilløb. Så sker resten af trinnet.
+    const slaar = [
+      ...(tr.aktoer?.fjende !== undefined ? [fjendeNoegle(tr.aktoer.fjende)] : []),
+      ...(tr.aktoer?.hold ?? []).filter((id) => (kamp.hold.find((m) => m.id === id)?.liv ?? 0) > 0).map(medlemNoegle),
+    ];
+    if (!slaar.length) {
+      udfoer(tr, []);
+      return;
+    }
+    setEffekter([]);
+    handl(slaar, 'klar');
+    a.ur = window.setTimeout(() => udfoer(tr, slaar), TILLOEB);
+  }
+
+  function udfoer(tr: Trin, slaar: string[]) {
+    const a = afspilning.current;
+    handl(slaar, 'slag');
+    if (slaar.length) {
+      senere(() => handl(slaar, 'hjem'), SLAG_HOLDES);
+      senere(() => handl(slaar, null), SLAG_HOLDES + HJEMVEJ);
+    }
     const lyd = lydForTrin(tr);
     if (lyd) spilEffekt(lyd);
     // Det sidste væsen, der opløses, vises langsomt (som en filmisk slowmotion).
@@ -141,6 +201,18 @@ export function useAfspilning({ kamp, setKamp, setVisning, setNotat, setLinje, n
     if (fart !== 1) requestAnimationFrame(() => felt.current?.getAnimations?.({ subtree: true }).forEach((x) => (x.playbackRate = fart)));
     setEffekter(tr.effekter.map((e) => ({ ...e, id: ++effektNr.current })));
     if (tr.linje) setLinje(t(tr.linje.noegle as TekstId, tr.linje.vaerdier));
+    // Livet falder, og den ramte vakler, når slaget når frem.
+    if (slaar.length) senere(() => traef(tr), RAMMER);
+    else traef(tr);
+    if (tr.oploest) {
+      setOploest((o) => [...new Set([...o, ...tr.oploest!])]);
+      setSmelter((x) => [...x, ...tr.oploest!]);
+    }
+    if (tr.faldet) setFaldet((f) => [...new Set([...f, ...tr.faldet!])]);
+    a.ur = window.setTimeout(naesteTrin, tr.varighed / fart);
+  }
+
+  function traef(tr: Trin) {
     if (tr.fjendeLiv || tr.holdLiv)
       setVisLiv((v) => {
         if (!v) return v;
@@ -154,12 +226,9 @@ export function useAfspilning({ kamp, setKamp, setVisning, setNotat, setLinje, n
         return { fjender, hold };
       });
     if (tr.ryst) setRyst((r) => ({ fjender: tr.ryst?.fjender ?? [], hold: tr.ryst?.hold ?? [], skaerm: !!tr.ryst?.skaerm && !daempet, nr: r.nr + 1 }));
-    if (tr.oploest) {
-      setOploest((o) => [...new Set([...o, ...tr.oploest!])]);
-      setSmelter((x) => [...x, ...tr.oploest!]);
-    }
-    if (tr.faldet) setFaldet((f) => [...new Set([...f, ...tr.faldet!])]);
-    a.ur = window.setTimeout(naesteTrin, tr.varighed / fart);
+    const ramte = [...(tr.ryst?.fjender ?? []).map(fjendeNoegle), ...(tr.ryst?.hold ?? []).map(medlemNoegle)];
+    handl(ramte, 'ramt');
+    if (ramte.length) senere(() => handl(ramte, null), RAMT);
   }
 
   /** Spring animationerne over: alt sker med det samme. */
@@ -170,5 +239,5 @@ export function useAfspilning({ kamp, setKamp, setVisning, setNotat, setLinje, n
     a.slut?.();
   }
 
-  return { effekter, visLiv, ryst, oploest, smelter, faldet, felt, overgang, afspil, springOver };
+  return { effekter, handlinger, visLiv, ryst, oploest, smelter, faldet, felt, overgang, afspil, springOver };
 }

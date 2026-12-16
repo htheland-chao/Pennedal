@@ -67,6 +67,8 @@ export type Trin = {
   /** Livet ændres, når trinnet starter. */
   fjendeLiv?: { nr: number; delta: number }[];
   holdLiv?: { id: MedlemId; delta: number }[];
+  /** Hvem der slår i trinnet: figuren tager tilløb, springer frem og går tilbage (16. december 2026). */
+  aktoer?: { fjende?: number; hold?: MedlemId[] };
   /** Figurer, der ryster, blinker eller falder. */
   ryst?: { fjender?: number[]; hold?: MedlemId[]; skaerm?: boolean };
   oploest?: number[];
@@ -89,6 +91,8 @@ const ANGREB_TEKST: Record<AngrebId, string> = {
   stop: 'kamp.kort.angreb.stop',
   tomt: 'kamp.kort.angreb.tomt',
 };
+/** Den, der slår, springer frem (15-kamp-stillinger.css), så det, der flyver, starter ved hånden og ikke på den gamle plads (procent af scenen). */
+const SPRING = 12;
 const TING_TEKST: Record<KampTingId, string> = { lanterne: 'kamp.kort.lanterne', krummer: 'kamp.kort.krummer', punktum: 'kamp.kort.punktum' };
 
 /**
@@ -107,8 +111,8 @@ export function trinFor(hs: Haendelse[], p: Pladser, navn: { fjende: (nr: number
         const effekter: Effekt[] = [];
         if (h.stort && !stortVist) {
           stortVist = true;
-          effekter.push({ type: 'stort', x: avatar[0], y: avatar[1], tx: x, ty: y });
-        } else if (!h.stort) effekter.push({ type: 'straale', x: avatar[0], y: avatar[1], tx: x, ty: y });
+          effekter.push({ type: 'stort', x: avatar[0] + SPRING, y: avatar[1], tx: x, ty: y });
+        } else if (!h.stort) effekter.push({ type: 'straale', x: avatar[0] + SPRING, y: avatar[1], tx: x, ty: y });
         effekter.push({ type: 'nedslag', x, y });
         if (h.svag) effekter.push({ type: 'svag', x, y: y - 22 });
         effekter.push({ type: 'tal', x, y: y - 12, tekst: `-${h.skade}`, slags: h.stort || h.svag ? 'kritisk' : 'slag' });
@@ -116,6 +120,7 @@ export function trinFor(hs: Haendelse[], p: Pladser, navn: { fjende: (nr: number
           effekter,
           linje: { noegle: h.svag ? 'kamp.kort.svag' : 'kamp.kort.ramt', vaerdier: { navn: navn.fjende(h.fjende), skade: h.skade } },
           varighed: h.stort ? 1300 : 1150,
+          aktoer: { hold: h.stort ? hold : ['avatar'] },
           fjendeLiv: [{ nr: h.fjende, delta: -h.skade }],
           ryst: { fjender: [h.fjende], skaerm: h.svag || h.stort },
         });
@@ -124,9 +129,10 @@ export function trinFor(hs: Haendelse[], p: Pladser, navn: { fjende: (nr: number
       case 'forbi': {
         const [x, y] = p.fjende(h.fjende);
         ud.push({
-          effekter: [{ type: 'forbi', x: avatar[0], y: avatar[1], tx: x, ty: y - 30 }],
+          effekter: [{ type: 'forbi', x: avatar[0] + SPRING, y: avatar[1], tx: x, ty: y - 30 }],
           linje: { noegle: 'kamp.kort.forbi', vaerdier: { navn: navn.fjende(h.fjende) } },
           varighed: 1000,
+          aktoer: { hold: ['avatar'] },
         });
         break;
       }
@@ -142,7 +148,7 @@ export function trinFor(hs: Haendelse[], p: Pladser, navn: { fjende: (nr: number
         break;
       }
       case 'kombi':
-        ud.push({ effekter: [{ type: 'kombi', x: 50, y: 40 }], linje: { noegle: 'kamp.kort.kombi', vaerdier: {} }, varighed: 1100 });
+        ud.push({ effekter: [{ type: 'kombi', x: 50, y: 40 }], linje: { noegle: 'kamp.kort.kombi', vaerdier: {} }, varighed: 1100, aktoer: { hold } });
         break;
       case 'forsvar':
         ud.push({ effekter: hold.map((id) => ({ type: 'skjold' as const, x: p.medlem(id)[0], y: p.medlem(id)[1] })), linje: { noegle: 'kamp.kort.forsvar', vaerdier: {} }, varighed: 900 });
@@ -199,7 +205,7 @@ export function trinFor(hs: Haendelse[], p: Pladser, navn: { fjende: (nr: number
         const effekter: Effekt[] = [];
         for (const a of samme) {
           const [mx, my] = p.medlem(a.hvem);
-          effekter.push({ type: `angreb-${a.angreb}`, x, y, tx: mx, ty: my });
+          effekter.push({ type: `angreb-${a.angreb}`, x: x - SPRING, y, tx: mx, ty: my });
           effekter.push({ type: 'tal', x: mx, y: my - 14, tekst: a.skade > 0 ? `-${a.skade}` : '0', slags: a.skade > 0 ? 'skade' : 'info' });
         }
         const ramte = samme.filter((a) => a.skade > 0);
@@ -210,6 +216,7 @@ export function trinFor(hs: Haendelse[], p: Pladser, navn: { fjende: (nr: number
               ? { noegle: 'kamp.kort.afvist', vaerdier: { navn: navn.fjende(h.fjende), hvem: navn.medlem(h.hvem) } }
               : { noegle: ANGREB_TEKST[h.angreb], vaerdier: { navn: navn.fjende(h.fjende), hvem: navn.medlem(h.hvem), skade: h.skade } },
           varighed: 1250,
+          aktoer: { fjende: h.fjende },
           holdLiv: samme.map((a) => ({ id: a.hvem, delta: -a.skade })),
           ryst: { hold: ramte.map((a) => a.hvem), skaerm: ramte.length > 0 },
         });
@@ -217,7 +224,7 @@ export function trinFor(hs: Haendelse[], p: Pladser, navn: { fjende: (nr: number
       }
       case 'misser': {
         const [x, y] = p.fjende(h.fjende);
-        ud.push({ effekter: [{ type: 'blaendet', x, y }], linje: { noegle: 'kamp.kort.misser', vaerdier: { navn: navn.fjende(h.fjende) } }, varighed: 900 });
+        ud.push({ effekter: [{ type: 'blaendet', x, y }], linje: { noegle: 'kamp.kort.misser', vaerdier: { navn: navn.fjende(h.fjende) } }, varighed: 900, aktoer: { fjende: h.fjende } });
         break;
       }
       case 'lammet': {

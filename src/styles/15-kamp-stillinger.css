@@ -1,0 +1,96 @@
+/*
+ * Tilløb, slag og stød i kampen (16. december 2026). Stillingerne er Geminis billeder (src/game/pixel/kampstillinger.ts),
+ * og her står, hvordan figuren flytter sig. Tiderne passer med src/components/kamp/useAfspilning.ts.
+ * --frem er 1 for holdet (mod højre) og -1 for væsnerne (mod venstre).
+ */
+.kamp-medlem,
+.kamp-fodskygge.hold {
+  --frem: 1;
+}
+.kamp-fjende,
+.kamp-fodskygge.fjende {
+  --frem: -1;
+}
+/* Hvilen: figuren trækker vejret med fødderne på jorden i stedet for at svæve op og ned. */
+.kampscene .kamp-sprite {
+  transform-origin: 50% 100%;
+}
+.kampscene .kamp-fjende.goer-klar,
+.kampscene .kamp-medlem.goer-klar,
+.kampscene .kamp-fodskygge.goer-klar {
+  animation: goer-klar 0.28s cubic-bezier(0.2, 0.8, 0.4, 1) both;
+}
+.kampscene .kamp-fjende.goer-slag,
+.kampscene .kamp-medlem.goer-slag,
+.kampscene .kamp-fodskygge.goer-slag {
+  animation: goer-slag 0.52s linear both;
+}
+.kampscene .kamp-sprite.goer-slag {
+  z-index: 3;
+}
+.kampscene .kamp-fjende.goer-hjem,
+.kampscene .kamp-medlem.goer-hjem,
+.kampscene .kamp-fodskygge.goer-hjem {
+  animation: goer-hjem 0.3s ease-in-out both;
+}
+.kampscene .kamp-fjende.goer-ramt,
+.kampscene .kamp-medlem.goer-ramt {
+  animation: goer-ramt 0.56s linear both;
+}
+.kampscene.mild .kamp-medlem.goer-ramt {
+  animation-name: goer-ramt-mild;
+}
+.kampscene .kamp-fodskygge.goer-ramt {
+  animation: none;
+}
+/* En hjælper, der er faldet, ligger på jorden på sin plads. */
+.kampscene .kamp-medlem.faldet {
+  animation: none;
+  transform: translate(8cqw, -4cqw) rotate(-90deg);
+}
+/* Tilløbet: et skridt tilbage og ned i knæ. */
+@keyframes goer-klar {
+  from { transform: none; }
+  to { transform: translateX(calc(var(--frem) * -2.5cqw)) scale(1.03, 0.95); }
+}
+/* Springet: hurtigt frem i en lav bue, et stræk midtvejs, og så bliver figuren stående i slaget. */
+@keyframes goer-slag {
+  0% { transform: translateX(calc(var(--frem) * -2.5cqw)) scale(1.03, 0.95); animation-timing-function: cubic-bezier(0.3, 0, 0.8, 0.7); }
+  25% { transform: translate(calc(var(--frem) * 8cqw), -2.5cqh) scale(1.06, 0.97); animation-timing-function: ease-out; }
+  50% { transform: translateX(calc(var(--frem) * 17cqw)) scale(0.98, 1.02); }
+  62%, 100% { transform: translateX(calc(var(--frem) * 16cqw)); }
+}
+/* Hjem igen i to små hop. */
+@keyframes goer-hjem {
+  0% { transform: translateX(calc(var(--frem) * 16cqw)); }
+  25% { transform: translate(calc(var(--frem) * 12cqw), -2.5cqh); }
+  50% { transform: translateX(calc(var(--frem) * 8cqw)); }
+  75% { transform: translate(calc(var(--frem) * 4cqw), -2cqh); }
+  100% { transform: none; }
+}
+/* Stødet: figuren lyser hvidt, bliver slået bagud og finder fodfæste igen. */
+@keyframes goer-ramt {
+  0%, 14% { transform: none; filter: brightness(0) invert(1); }
+  14.1% { filter: brightness(1.5); }
+  34% { transform: translate(calc(var(--frem) * -5cqw), -2cqh); filter: none; }
+  52% { transform: translateX(calc(var(--frem) * -6cqw)); }
+  62% { transform: translateX(calc(var(--frem) * -5.2cqw)); }
+  72% { transform: translateX(calc(var(--frem) * -6cqw)); }
+  100% { transform: none; }
+}
+@keyframes goer-ramt-mild {
+  0% { transform: none; }
+  40%, 70% { transform: translateX(calc(var(--frem) * -3cqw)); }
+  100% { transform: none; }
+}
+/* Skyggen bliver på jorden, når figuren hopper. */
+.kampscene .kamp-fodskygge.goer-slag,
+.kampscene .kamp-fodskygge.goer-hjem {
+  opacity: 0.8;
+}
+@media (prefers-reduced-motion: reduce) {
+  .kampscene .kamp-sprite[class*='goer-'],
+  .kampscene .kamp-fodskygge[class*='goer-'] {
+    animation: none;
+  }
+}

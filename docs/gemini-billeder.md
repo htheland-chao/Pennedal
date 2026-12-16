@@ -267,6 +267,14 @@ New image, not an edit. Same pixel size, outline and style as the images above. 
 ```
 Tynde streger og mange små detaljer forsvinder, når billedet gøres mindre. Bed om tykke streger og et stort, frit ansigt.
 
+### Stillinger (16. december 2026)
+
+Åbn den gamle kampfigur i stor visning i chatten, og skriv i "Beskriv din ændring":
+```
+Make a battle sprite sheet of this exact same character: a square image with exactly four poses in a 2 x 2 grid, one pose centred in each quarter, all four at the same size and with the feet at the same height, not touching each other or the edges. Same colours, same thick dark outline, same light, same pixel art style, facing <RIGHT eller LEFT> in all four. Top left: <tung vejrtrækning, armene nede>. Top right: <tager tilløb, læner sig langt tilbage>. Bottom left: <slår, strækker sig langt frem>. Bottom right: hurt, knocked back, eyes squeezed shut, arms thrown out. Flat plain magenta background (#ff00ff), no floor, no shadow, no effects, no text, no lines between the poses.
+```
+Gem arkene som `<mappe>/<figur>.png`, og kør `node scripts/stillinger-til-png.mjs <mappe>`. Det virkede i første forsøg for alle 16 figurer.
+
 ## Kortets figurer (15. december 2026)
 
 Figurerne på kortet er små (mennesker cirka 16 x 24). Gemini vælger selv en finere pixel, hvis arket ikke passer til det.

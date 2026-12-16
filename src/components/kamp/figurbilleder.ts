@@ -5,7 +5,8 @@
  */
 import type { CSSProperties } from 'react';
 import { KAMP_B, KAMP_H } from '../../game/pixel/kampscene';
-import { tegnkortTilLerred } from '../../game/pixel/lerred';
+import { STILLING_B, STILLING_H } from '../../game/pixel/kampstillinger';
+import { lerred, tegnkortTilLerred } from '../../game/pixel/lerred';
 import type { Tegnkort } from '../../game/pixel/sprites';
 
 export const billeder = new Map<string, string>();
@@ -27,6 +28,17 @@ export function plads([x, y]: [number, number], kort: Tegnkort): CSSProperties {
   const b = bredde(kort);
   const h = kort.raekker.length;
   return { left: `${((x - b / 2) / KAMP_B) * 100}%`, top: `${((y - h) / KAMP_H) * 100}%`, width: `${(b / KAMP_B) * 100}%` };
+}
+/** Den faste figur tegnet i samme ramme som stillingerne, med fødderne nederst i midten. */
+export function iStillingsramme(kort: Tegnkort): HTMLCanvasElement {
+  const c = lerred(STILLING_B, STILLING_H);
+  const l = tegnkortTilLerred(kort);
+  c.getContext('2d')?.drawImage(l, Math.floor((STILLING_B - l.width) / 2), STILLING_H - l.height);
+  return c;
+}
+/** Placering af en stilling (96 x 80) ud fra det samme fodpunkt. */
+export function stillingPlads([x, y]: [number, number]): CSSProperties {
+  return { left: `${((x - STILLING_B / 2) / KAMP_B) * 100}%`, top: `${((y - STILLING_H) / KAMP_H) * 100}%`, width: `${(STILLING_B / KAMP_B) * 100}%` };
 }
 /** En blød skygge på jorden under en figur (13. november 2026), så figurerne står på scenen. */
 export function fodskygge([x, y]: [number, number], kort: Tegnkort): CSSProperties {
