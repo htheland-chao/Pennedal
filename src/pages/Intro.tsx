@@ -2,7 +2,9 @@ import { useCallback, useEffect, useMemo, useRef, useState, type MouseEvent } fr
 import { t, type TekstId } from '../content';
 import { tegnkortTilLerred } from '../game/pixel/lerred';
 import { introSti, STED, STUDIE_MAERKE, tegnMaane, tegnRegn } from '../game/pixel/intro';
+import { INTRO_LAG, KAELDER_LAG, LAND_LAG, RUM_LAG, tegnKaelder, tegnLand, tegnRum } from '../game/pixel/introliv';
 import { useApp } from '../components/Kontekst';
+import { hentLag, LevendeBillede } from '../components/LevendeBillede';
 import { LaesOpKnap, type Del } from '../components/Tekst';
 import { TrailerKlip, type KlipId } from './intro/IntroTrailer';
 import { KaelderLiv, LandLiv, pos, VaerelsesLiv } from './intro/IntroLiv';
@@ -28,7 +30,7 @@ function overgang(fra: SceneId, til: SceneId): Overgang | null {
 /**
  * Introen (31. oktober 2026). Den skal vække nysgerrighed uden at afsløre forhistorien
  * (se docs/historie.md): man ser en skuffe blive lukket, men ikke hvad der ligger i den.
- * Al tekst er HTML, grafikken er pixelbilleder, og bevægelsen er CSS. Kan springes over.
+ * Al tekst er HTML, grafikken er pixelbilleder, og bevægelsen er lag (game/pixel/introliv.ts) og CSS. Kan springes over.
  */
 type SceneId = 'studie' | 'regn' | 'skuffe' | 'land' | 'moerke' | 'kaelder' | 'opgave' | 'opgave2' | KlipId | 'titel';
 /** varighed: klippet varer mindst så længe (ms), også når teksten er læst op før. */
@@ -37,9 +39,9 @@ type Scene = { id: SceneId; tekst?: TekstId; hvisken?: TekstId; slut?: TekstId; 
 export const SCENER: Scene[] = [
   { id: 'studie' },
   { id: 'regn', tekst: 'intro.1' },
-  { id: 'skuffe', tekst: 'intro.2' },
-  { id: 'land', tekst: 'intro.3' },
-  { id: 'moerke', tekst: 'intro.4' },
+  { id: 'skuffe', tekst: 'intro.2', varighed: 6200 },
+  { id: 'land', tekst: 'intro.3', varighed: 7500 },
+  { id: 'moerke', tekst: 'intro.4', varighed: 8500 },
   { id: 'kaelder', tekst: 'intro.5', slut: 'intro.5.slut' },
   // Hvem du er, hvad der er på spil, og hvad du skal (Henrik, 10. november 2026). Twistet afsløres ikke.
   { id: 'opgave', tekst: 'intro.6' },
@@ -101,8 +103,10 @@ function Billede({ scene, b, mild }: { scene: SceneId; b: Billeder; mild: boolea
   if (scene === 'regn' || scene === 'skuffe')
     return (
       <>
-        <img className="intro-lag" src={b.aaben} alt="" />
-        <img className={`intro-lag intro-lukket${scene === 'skuffe' ? ' vis' : ''}`} src={b.lukket} alt="" />
+        <LevendeBillede lag={RUM_LAG} tegn={tegnRum} fase={scene} className="intro-lag">
+          <img className="intro-lag" src={b.aaben} alt="" />
+          <img className={`intro-lag intro-lukket${scene === 'skuffe' ? ' vis' : ''}`} src={b.lukket} alt="" />
+        </LevendeBillede>
         <span className="intro-lag intro-vindue" style={pos(...STED.vindue)}>
           <img className="intro-regn" src={b.regn} alt="" />
         </span>
@@ -112,8 +116,10 @@ function Billede({ scene, b, mild }: { scene: SceneId; b: Billeder; mild: boolea
   if (scene === 'kaelder' || scene === 'opgave' || scene === 'opgave2')
     return (
       <span className="intro-lag intro-zoom">
-        <img className="intro-lag" src={b.kaelder} alt="" />
-        <KaelderLiv front={b.front} rasler={scene === 'kaelder' && !mild} />
+        <LevendeBillede lag={KAELDER_LAG} tegn={tegnKaelder} fase={scene} className="intro-lag">
+          <img className="intro-lag" src={b.kaelder} alt="" />
+        </LevendeBillede>
+        <KaelderLiv front={scene === 'kaelder' ? b.front : null} rasler={!mild} />
         <span className="intro-lag intro-skuffelys" style={pos(STED.kaelderskuffe[0] - 1, STED.kaelderskuffe[1] - 2, 26, 19)} />
         <span className="intro-lag intro-vignet" />
       </span>
@@ -121,9 +127,13 @@ function Billede({ scene, b, mild }: { scene: SceneId; b: Billeder; mild: boolea
   return (
     <>
       <span className={`intro-lag intro-pan${scene === 'moerke' ? ' falmer' : ''}`}>
-        <img className="intro-lag" src={b.land} alt="" />
-        <Maaner b={b} />
-        <LandLiv moerke={scene === 'moerke'} />
+        <LevendeBillede lag={LAND_LAG} tegn={tegnLand} fase={scene} className="intro-lag">
+          <img className="intro-lag" src={b.land} alt="" />
+        </LevendeBillede>
+        <span className={`intro-lag${scene === 'land' ? ' intro-tegnes' : ''}`}>
+          <Maaner b={b} />
+          <LandLiv moerke={scene === 'moerke'} />
+        </span>
       </span>
       {scene === 'moerke' && <span className="intro-lag intro-skygge" />}
     </>
@@ -137,6 +147,10 @@ export function Intro({ onFaerdig }: { onFaerdig: () => void }) {
   const scene = SCENER[nr];
   const sidste = nr === SCENER.length - 1;
   const b = useMemo(() => hentBilleder(), []);
+  // Alle lag hentes med det samme, så en scene aldrig starter med det forkerte billede.
+  useEffect(() => {
+    for (const l of INTRO_LAG) for (const sti of Object.values(l)) hentLag(sti).catch(() => undefined);
+  }, []);
   const sceneStart = useRef(Date.now());
   useEffect(() => {
     sceneStart.current = Date.now();

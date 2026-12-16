@@ -137,6 +137,21 @@ Many years later. View through a rainy bus window on a grey day. Outside a wet r
 Afternoon. A wooden desk seen from the front. A child's hand with a blue sleeve shoves the green notebook into the desk drawer so hard that the drawer slams; small motion lines show the bang.
 ```
 
+## Levende minder (16. december 2026)
+
+1. Åbn mindets billede i stor visning i den gamle chat, og skriv rettelsen i feltet "Beskriv din ændring". Gemini holder resten af billedet helt ens.
+   Prompt: `Remove <the hand, the sleeve and the eraser> completely. Show <the page and the tablecloth> where they were. Keep everything else exactly the same, same pixel grid.`
+   Til to øjeblikke: `The next moment: <...>. Keep everything else exactly the same, same pixel grid.`
+2. Rettelsen erstatter billedet i chatten (fortryd-pilen giver det gamle). Hent den i 640 x 360: ét svar fra siden kan højst fylde 262.000 tegn.
+3. `node scripts/billede-til-palet.mjs` på hver, gem som `<mappe>/<id>.png`, og kør `node scripts/minde-lag.mjs <mappe>`. Lagene og omridsene står i scriptet.
+4. Skriv handlingen i `src/game/pixel/minder/liv.ts`. Se den billede for billede, før den afleveres.
+
+Startmenuen og introen er lavet på samme måde med `node scripts/intro-lag.mjs <mappe>`. Filnavnene står i scriptet. Landets blyantstegning:
+`Turn this exact picture into an unfinished pencil drawing: the same hills, town, river, lighthouse and trees in exactly the same places, but only as thin grey-brown pencil outlines on plain blank cream paper. No colours, no shading, no night sky, only light pencil lines. Same composition and same pixel grid.`
+Den gøres klar med `--kontrast=3,0.88 --farver=f3ead2,d9d2bd,a99068,8a7656,7a7468,6b4a2b`, ellers forsvinder stregerne.
+
+Skåret (`node scripts/minde-lag.mjs --skaar ark.png`) er ét ark med fire billeder på magenta, hvor Geminis felter er 10,5 pixel.
+
 ## Dialogportrætterne (8. december 2026)
 
 Alle 24 figurer, der taler, har et portræt på 64 x 64 i `public/portraetter/`. Ti af dem har også glad, bange og vred
@@ -252,6 +267,16 @@ New image, not an edit. Same pixel size, outline and style as the images above. 
 ```
 Tynde streger og mange små detaljer forsvinder, når billedet gøres mindre. Bed om tykke streger og et stort, frit ansigt.
 
+### Stillinger (16. december 2026)
+
+Åbn den gamle kampfigur i stor visning i chatten, og skriv i "Beskriv din ændring":
+```
+Make a battle sprite sheet of this exact same character: a square image with exactly four poses in a 2 x 2 grid, one pose centred in each quarter, all four at the same size and with the feet at the same height, not touching each other or the edges. Same colours, same thick dark outline, same light, same pixel art style, facing <RIGHT eller LEFT> in all four. Top left: <tung vejrtrækning, armene nede>. Top right: <tager tilløb, læner sig langt tilbage>. Bottom left: <slår, strækker sig langt frem>. Bottom right: hurt, knocked back, eyes squeezed shut, arms thrown out. Flat plain magenta background (#ff00ff), no floor, no shadow, no effects, no text, no lines between the poses.
+```
+Gem arkene som `<mappe>/<figur>.png`, og kør `node scripts/stillinger-til-png.mjs <mappe>`. Det virkede i første forsøg for alle 16 figurer.
+
+**Mellembilleder** (17. december 2026): åbn arket med de fire stillinger i stor visning, og skriv samme tekst med "the four IN-BETWEEN animation frames that are missing here". Top left: i luften før slaget. Top right: lige efter slaget, armen halvt tilbage. Bottom left: et skridt baglæns. Bottom right: finder fodfæste efter et stød, det ene øje på vej op. Kør `node scripts/stillinger-til-png.mjs --mellem <mappe>`. Virkede også i første forsøg for alle 16.
+
 ## Kortets figurer (15. december 2026)
 
 Figurerne på kortet er små (mennesker cirka 16 x 24). Gemini vælger selv en finere pixel, hvis arket ikke passer til det.
@@ -300,3 +325,9 @@ arkiv     --kontrast=1.5,0.1 --farver=070912,1b1b24,1a1e36,2a2f48,3a3560,3a2a20,
 blaeksoe  --kontrast=2,0.5 --farver=1b1b24,1a1e36,2a2f48,3a3560,6a6487,a7aab8
 halve     --farver=f4efe0,f3ead2,d9d2bd,b9bfcf,a7aab8,c9dcf2,698fc1,5aa572,4f9467,e0c995,c4ab7c,a99068,8a7656,a96e48,8a8a8a,7a7468
 ```
+
+## Menuerne (17. december 2026)
+
+Tre ark i én chat: rammer, knapper og ikoner. Alle tre blev brugt i første forsøg. Gem dem som `rammer.png`, `knapper.png` og `ikoner.png`, og kør `node scripts/menu-til-png.mjs <mappe>`. Felterne i scriptet passer kun til netop de ark.
+
+Det, der virkede: "a chunky 16-bit SNES pixel art UI kit for a cosy storybook fantasy game", hver ting set fladt forfra på magenta, pynt **kun i hjørnerne** og "straight plain edges between the corners", og tomme, flade midter. Ikoner: 16 ting i 4 x 4, "simple and easy to recognise at 24x24 pixels".

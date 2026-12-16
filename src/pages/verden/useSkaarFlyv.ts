@@ -1,7 +1,7 @@
 import { useRef, useState } from 'react';
 
 /**
- * Et skår flyver op i tasken (Henrik, 10. november 2026): et lysende stykke papir flyver fra midten af skærmen hen
+ * Et skår flyver op i tasken (Henrik, 10. november 2026): et stykke af hæftet snurrer og flyver fra midten af skærmen hen
  * til knappen Taske, som derefter pulserer. Slået fra med reducer bevægelse.
  * Delt ud af Verden.tsx 16. november 2026.
  */
@@ -18,7 +18,7 @@ export function useSkaarFlyv() {
       setSkaarFlyv(null);
       setTaskePuls(true);
       window.setTimeout(() => setTaskePuls(false), 900);
-    }, 1100);
+    }, 2000);
   }
   return { taskeKnap, skaarFlyv, taskePuls, flyvTilTasken };
 }

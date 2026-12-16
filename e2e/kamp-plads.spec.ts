@@ -26,10 +26,30 @@ for (const { navn, width, height } of SKAERME) {
     const vaesner = kamp.locator('.kamp-fjende');
     await expect(vaesner).toHaveCount(3);
     for (const v of await vaesner.all()) {
-      const b = (await v.boundingBox())!;
-      const x = Math.max(0, Math.min(k.x + k.width, b.x + b.width) - Math.max(k.x, b.x));
-      const y = Math.max(0, Math.min(k.y + k.height, b.y + b.height) - Math.max(k.y, b.y));
-      expect((x * y) / (b.width * b.height), 'andel af væsnet, der er dækket').toBeLessThan(0.05);
+      // Billedets ramme er større end figuren, så kun de synlige pixel tæller med.
+      const daekket = await v.evaluate(async (el, kort) => {
+        const img = el as HTMLImageElement;
+        await img.decode();
+        const b = img.getBoundingClientRect();
+        const c = document.createElement('canvas');
+        c.width = img.naturalWidth;
+        c.height = img.naturalHeight;
+        const t = c.getContext('2d')!;
+        t.drawImage(img, 0, 0);
+        const d = t.getImageData(0, 0, c.width, c.height).data;
+        let synlige = 0;
+        let under = 0;
+        for (let n = 0; n < c.width * c.height; n++) {
+          if (d[n * 4 + 3] === 0) continue;
+          synlige++;
+          const x = b.x + (((n % c.width) + 0.5) / c.width) * b.width;
+          const y = b.y + ((Math.floor(n / c.width) + 0.5) / c.height) * b.height;
+          if (x >= kort.x && x <= kort.x + kort.width && y >= kort.y && y <= kort.y + kort.height) under++;
+        }
+        return { synlige, andel: under / synlige };
+      }, k);
+      expect(daekket.synlige).toBeGreaterThan(200);
+      expect(daekket.andel, 'andel af væsnet, der er dækket').toBeLessThan(0.05);
     }
     // Svarene skal kunne nås, og kortet må ikke gå ud over kanten.
     await expect(kort.locator('.kamp-mulighed').first()).toBeInViewport();

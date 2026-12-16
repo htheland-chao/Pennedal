@@ -33,6 +33,11 @@
   animation: trailer-pan-bag 1.9s linear both;
   animation-delay: calc(var(--i) * 1.75s);
 }
+.trailer-stykke {
+  position: absolute;
+  top: 0;
+  height: 100%;
+}
 .trailer-bag {
   top: 0;
   height: 100%;

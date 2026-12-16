@@ -362,7 +362,7 @@ export function Verden({ spil, opdater, indstillinger, andetVindueAabent, onMenu
           key={skaarFlyv.nr}
           className="skaar-flyv"
           aria-hidden="true"
-          style={{ '--til-x': `${skaarFlyv.x}px`, '--til-y': `${skaarFlyv.y}px` } as CSSProperties}
+          style={{ '--til-x': `${skaarFlyv.x}px`, '--til-y': `${skaarFlyv.y}px`, '--skaar': `url(${import.meta.env.BASE_URL}minder/liv/skaar.png)` } as CSSProperties}
         />
       )}
       {visTaske && (

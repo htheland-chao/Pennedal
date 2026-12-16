@@ -40,9 +40,11 @@ import { KampEffekter } from './kamp/KampEffekter';
 import { KampMenu } from './kamp/KampMenu';
 import { KampOpgaveKort } from './kamp/KampOpgaveKort';
 import { KampSlut } from './kamp/KampSlut';
+import { Ikon } from './Ikon';
 import { LevendeSprite } from './kamp/LevendeSprite';
 import { nyOpgave } from './kamp/opgaver';
-import { useAfspilning } from './kamp/useAfspilning';
+import { stillingFil } from '../game/pixel/kampstillinger';
+import { fjendeNoegle, HANDLING_FORLOEB, medlemNoegle, useAfspilning } from './kamp/useAfspilning';
 import type { Visning } from './kamp/visning';
 
 /**
@@ -153,7 +155,7 @@ export function KampVindue({ trin, niveauFor, fremskridt, avatar, avatarNavn, ta
     const [x, y] = holdSted(id);
     return procent([x, y - holdFigur[id].kort.raekker.length / 2]);
   };
-  const { effekter, visLiv, ryst, oploest, smelter, faldet, felt, overgang, afspil, springOver } = useAfspilning({
+  const { effekter, handlinger, visLiv, oploest, smelter, faldet, felt, overgang, afspil, springOver } = useAfspilning({
     kamp,
     setKamp,
     setVisning,
@@ -311,24 +313,27 @@ export function KampVindue({ trin, niveauFor, fremskridt, avatar, avatarNavn, ta
             const sted = fjendeSted(f.nr);
             const kort = VAESEN_KAMP[f.vaesen];
             const vaek = oploest.includes(f.nr);
-            const ramt = ryst.fjender.includes(f.nr);
+            const goer = handlinger[fjendeNoegle(f.nr)];
+            const ramt = goer?.h === 'ramt';
             const liv = livFjende(f.nr);
             const [ex, ey] = procent([sted[0], sted[1] - kort.raekker.length - 4]);
             return (
               <div key={f.nr}>
-                {!vaek && <span className="kamp-fodskygge" aria-hidden="true" style={fodskygge(sted, kort)} />}
+                {!vaek && <span className={`kamp-fodskygge fjende${goer ? ` goer-${goer.h}` : ''}`} aria-hidden="true" style={fodskygge(sted, kort)} />}
                 <LevendeSprite
-                  key={`${f.nr}-${ramt ? ryst.nr : 0}-${vaek}`}
-                  className={`kamp-sprite kamp-fjende${vaek ? (smelter.includes(f.nr) && visning.type === 'afspil' ? ' rolig' : ' borte') : ramt ? ' ramt' : ''}${f.lammet && !vaek ? ' lammet' : ''}`}
+                  key={`${f.nr}-${goer?.nr ?? 0}-${vaek}`}
+                  className={`kamp-sprite kamp-fjende${vaek ? (smelter.includes(f.nr) && visning.type === 'afspil' ? ' rolig' : ' borte') : goer ? ` goer-${goer.h}${ramt ? ' ramt' : ''}` : ''}${f.lammet && !vaek ? ' lammet' : ''}`}
                   noegle={`vaesen.${f.vaesen}`}
                   id={f.vaesen}
+                  fil={stillingFil(f.vaesen)}
                   base={kort}
+                  sted={sted}
+                  forloeb={goer && !vaek ? HANDLING_FORLOEB[goer.h] : null}
                   retning={-1}
                   stille={vaek || !!f.lammet}
                   fase={f.nr * 2}
                   alt=""
                   aria-hidden="true"
-                  style={plads(sted, kort)}
                 />
                 {!vaek && (
                   <div className={`kamp-etiket kamp-fjende-etiket${liv <= 0 ? ' rolig' : ''}`} style={{ left: `${ex}%`, top: `${ey}%` }}>
@@ -360,23 +365,27 @@ export function KampVindue({ trin, niveauFor, fremskridt, avatar, avatarNavn, ta
 
           {kamp.hold.map((m, i) => {
             const { kort, id } = holdFigur[m.id];
-            const ramt = ryst.hold.includes(m.id);
+            const goer = handlinger[medlemNoegle(m.id)];
+            const ramt = goer?.h === 'ramt';
             const nede = faldet.includes(m.id) && livMedlem(m.id) <= 0;
             return (
               <div key={m.id}>
-                {!nede && <span className="kamp-fodskygge hold" aria-hidden="true" style={fodskygge(HOLD_PLADS[i], kort)} />}
+                {!nede && <span className={`kamp-fodskygge hold${goer ? ` goer-${goer.h}` : ''}`} aria-hidden="true" style={fodskygge(HOLD_PLADS[i], kort)} />}
                 <LevendeSprite
-                  key={`${m.id}-${ramt ? ryst.nr : 0}`}
-                  className={`kamp-sprite kamp-medlem${nede ? ' faldet' : ''}${ramt ? ' ramt' : ''}${slut === 'vundet' ? ' jubler' : ''}`}
+                  key={`${m.id}-${goer?.nr ?? 0}`}
+                  className={`kamp-sprite kamp-medlem${nede ? ' faldet' : goer ? ` goer-${goer.h}${ramt ? ' ramt' : ''}` : ''}${slut === 'vundet' ? ' jubler' : ''}`}
                   noegle={m.id === 'avatar' ? `avatar.${JSON.stringify(avatar)}` : `medlem.${m.id}`}
                   id={id}
+                  fil={stillingFil(id, avatar.figur)}
                   base={kort}
+                  sted={HOLD_PLADS[i]}
+                  forloeb={goer && !nede ? HANDLING_FORLOEB[goer.h] : null}
                   retning={1}
                   stille={nede}
                   fase={i * 3 + 1}
                   alt=""
                   aria-hidden="true"
-                  style={{ ...plads(HOLD_PLADS[i], kort), animationDelay: `${i * 0.2}s` }}
+                  style={{ animationDelay: `${i * 0.2}s` }}
                 />
                 {sigtet.has(m.id) && visning.type !== 'afspil' && !slut && (
                   <span className="kamp-sigte" aria-hidden="true" style={{ left: `${midtMedlem(m.id)[0]}%`, top: `${midtMedlem(m.id)[1]}%` }} />
@@ -444,6 +453,7 @@ export function KampVindue({ trin, niveauFor, fremskridt, avatar, avatarNavn, ta
         {slut && <KampSlut slut={slut} onVundet={onVundet} onGaaVaek={gaaVaek} />}
 
         <button type="button" className="kamp-hjaelp-knap" aria-expanded={hjaelp} onClick={() => setHjaelp((x) => !x)}>
+          <Ikon navn="lygte" />
           {t('kamp.hjaelp')}
         </button>
         {hjaelp && (

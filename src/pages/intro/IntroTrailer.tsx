@@ -1,13 +1,14 @@
 import { useEffect, useMemo, useRef, type CSSProperties } from 'react';
 import { STANDARD_AVATAR } from '../../data/gem';
 import { BFELT, laesBane } from '../../game/bane';
-import { tegnBane, tegnBjergBaggrund, tegnByBaggrund, tegnSkovBaggrund, tegnSoeBaggrund } from '../../game/pixel/banetegn';
+import { tegnBane } from '../../game/pixel/banetegn';
 import { figurRammer, type FigurId } from '../../game/pixel/kampbevaegelser';
 import { FJENDE_PLADS, HOLD_PLADS, kampBillede } from '../../game/pixel/kampscene';
 import { lerred, tegnkortTilLerred } from '../../game/pixel/lerred';
 import { HOLD_KAMP, VAESEN_KAMP } from '../../game/pixel/kampfigurer';
 import { spillerKampPixel } from '../../game/pixel/spillerkamp';
 import { avatarPixel, type Tegnkort } from '../../game/pixel/sprites';
+import { baneBilledeSti } from '../../game/bane/baggrund';
 import { baneSti, TRAILER_BANE } from '../../game/trailer';
 
 /**
@@ -25,8 +26,7 @@ const H = 180;
 
 type Strimmel = { uri: string; n: number; b: number; h: number; ms: number };
 type Grafik = {
-  steder: { bag: string; forgrund: string }[];
-  by: string;
+  steder: { tema: string; forgrund: string }[];
   bane: string;
   eng: string;
   kamp: string;
@@ -76,15 +76,13 @@ function hentGrafik(): Grafik | null {
   if (cache !== undefined) return cache;
   try {
     const url = (c: HTMLCanvasElement) => c.toDataURL('image/png');
-    const BW = 480;
     const a = STANDARD_AVATAR;
     cache = {
       steder: [
-        { bag: url(tegnSkovBaggrund(BW, H)), forgrund: url(tegnBane(JORD, 'viskesti')) },
-        { bag: url(tegnBjergBaggrund(BW, H)), forgrund: url(tegnBane(JORD, 'rimbjerg')) },
-        { bag: url(tegnSoeBaggrund(BW, H)), forgrund: url(tegnBane(JORD, 'blaeksoe')) },
+        { tema: 'viskesti', forgrund: url(tegnBane(JORD, 'viskesti')) },
+        { tema: 'rimbjerg', forgrund: url(tegnBane(JORD, 'rimbjerg')) },
+        { tema: 'blaeksoe', forgrund: url(tegnBane(JORD, 'blaeksoe')) },
       ],
-      by: url(tegnByBaggrund(Math.ceil((TRAILER_BANE.bredde * BFELT) / 2) + B, H)),
       bane: url(tegnBane(TRAILER_BANE, 'tage')),
       eng: kampBillede('pennedal')!,
       kamp: kampBillede('viskeskov')!,
@@ -103,6 +101,17 @@ function hentGrafik(): Grafik | null {
 }
 
 const pct = (v: number, af: number) => `${(v / af) * 100}%`;
+
+/** Banens Gemini-baggrund, gentaget og spejlet som i banerne (game/bane/baggrund.ts). `bredde` er i pixel af scenen. */
+function Stribe({ tema, bredde }: { tema: string; bredde: number }) {
+  return (
+    <>
+      {Array.from({ length: Math.ceil(bredde / B) }, (_, i) => (
+        <img key={i} className="trailer-stykke" src={baneBilledeSti(tema)} alt="" style={{ left: pct(i * B, bredde), width: pct(B, bredde), transform: i % 2 ? 'scaleX(-1)' : undefined }} />
+      ))}
+    </>
+  );
+}
 
 /** En figur med fodpunkt (x, y) i scenens 320 x 180. */
 function Figur({
@@ -165,7 +174,9 @@ function Steder({ g }: { g: Grafik }) {
     <>
       {g.steder.map((s, i) => (
         <span key={i} className="intro-lag trailer-glimt" style={{ '--i': i } as CSSProperties}>
-          <img className="trailer-bag" src={s.bag} alt="" />
+          <span className="trailer-bag">
+            <Stribe tema={s.tema} bredde={480} />
+          </span>
           <img className="trailer-jord" src={s.forgrund} alt="" ref={(el) => {
               jord.current[i] = el;
             }} />
@@ -181,7 +192,7 @@ function Steder({ g }: { g: Grafik }) {
 function Platform({ g }: { g: Grafik }) {
   const verden = useRef<HTMLSpanElement>(null);
   const figur = useRef<HTMLSpanElement>(null);
-  const bag = useRef<HTMLImageElement>(null);
+  const bag = useRef<HTMLSpanElement>(null);
   const W = TRAILER_BANE.bredde * BFELT;
   const BH = TRAILER_BANE.hoejde * BFELT;
   useEffect(() => {
@@ -208,7 +219,9 @@ function Platform({ g }: { g: Grafik }) {
   const start = baneSti(TRAILER_BANE, 2, 3)[0];
   return (
     <>
-      <img ref={bag} className="trailer-by" src={g.by} alt="" style={{ width: pct(W / 2 + B, B) }} />
+      <span ref={bag} className="trailer-by" style={{ width: pct(W / 2 + B, B) }}>
+        <Stribe tema="tage" bredde={W / 2 + B} />
+      </span>
       <span ref={verden} className="trailer-verden" style={{ width: pct(W, B), height: pct(BH, H), top: pct(H - BH, H) }}>
         <img className="intro-lag" src={g.bane} alt="" />
         <span
