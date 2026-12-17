@@ -12,6 +12,8 @@ export type OpgaveApi = {
   tjek: (rigtigt: boolean, fejltekst?: string) => void;
   /** Sand, mens eleven ikke må svare (efter et rigtigt svar eller under regelvalg). */
   laast: boolean;
+  /** Fjerner en gammel besked, når eleven retter i sit svar. */
+  ryd: () => void;
   loest: boolean;
   forsoeg: number;
 };
@@ -128,7 +130,7 @@ export function OpgaveRamme(props: Props) {
         </button>
       </header>
 
-      <div className="opgave-krop">{children({ tjek, laast: fase !== 'svar', loest: fase === 'rigtig', forsoeg })}</div>
+      <div className="opgave-krop">{children({ tjek, ryd: () => fase === 'svar' && setBesked(null), laast: fase !== 'svar', loest: fase === 'rigtig', forsoeg })}</div>
 
       <div className="opgave-feedback" aria-live="polite">
         {besked && (

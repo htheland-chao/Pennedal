@@ -29,10 +29,6 @@
 .orm-led:disabled .orm-saks {
   display: none;
 }
-.orm-led.av {
-  background: var(--roed);
-  color: #fff;
-}
 .orm-saks {
   width: 22px;
   height: 24px;
@@ -70,6 +66,18 @@
   background: #2f4a8a;
   color: #fff;
   font-weight: 700;
+}
+
+/* Limen mellem to stykker, og det sted tjekket peger på */
+.orm-lim {
+  margin: 0 0.4rem;
+}
+.orm-lim.her {
+  outline: 4px solid var(--roed);
+  outline-offset: 2px;
+}
+.orm-stykke.for-langt .orm-krop {
+  box-shadow: 0 0 0 4px #f0c45a;
 }
 
 /* Huskelisten i et escape room */

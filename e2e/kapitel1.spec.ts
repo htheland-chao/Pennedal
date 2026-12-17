@@ -114,19 +114,24 @@ async function loesOgorm(page: Page, foersteGangForkert: boolean) {
   const tekst = ogTekster.find((x) => x.id === id)!;
   const tokens = parseOgTekst(tekst.tekst);
   const bliv = tokens.findIndex((t) => t.ogType === 'b');
-  if (foersteGangForkert && bliv >= 0) {
-    // Et "og", der binder to ting sammen, kan ikke klippes: så kommer reglen og et eksempel.
-    await opgave.locator(`[data-token="${bliv}"]`).click();
-    await expect(page.locator('.besked-fejl')).toContainText('ikke en hel sætning');
-    await expect(page.locator('.besked-fejl .regel')).toBeVisible();
-    const proevIgen = page.getByRole('button', { name: 'Prøv igen' });
-    if (await proevIgen.isVisible()) await proevIgen.click();
-  }
+  const tjek = opgave.getByRole('button', { name: 'Tjek ormen' });
   const klip = tokens.map((t, i) => (t.ogType === 's' ? i : -1)).filter((i) => i >= 0);
-  for (const i of klip) {
-    await opgave.locator(`[data-token="${i}"]`).click();
-    await expect(opgave.locator(`[data-token="${i}"]`)).toHaveCount(0);
+  if (foersteGangForkert) {
+    // At klippe alle steder er ikke nok: tjekket peger på et stykke, der ikke kan stå alene, og det kan limes igen.
+    for (const i of [...klip, bliv]) await opgave.locator(`[data-token="${i}"]`).click();
+    await expect(page.locator('.opgave-feedback .besked')).toHaveCount(0);
+    await tjek.click();
+    await expect(page.locator('.besked-fejl')).toContainText('kan ikke stå alene');
+    await expect(page.locator('.besked-fejl .regel')).toBeVisible();
+    await expect(opgave.locator('.orm-lim.her')).toHaveCount(1);
+    await opgave.locator('.orm-lim.her').click();
+  } else {
+    for (const i of klip) {
+      await opgave.locator(`[data-token="${i}"]`).click();
+      await expect(opgave.locator(`[data-token="${i}"]`)).toHaveCount(0);
+    }
   }
+  await tjek.click();
   await expect(page.locator('.besked-god')).toBeVisible();
   await expect(opgave.locator('.facit')).toHaveText(facit(tokens));
 }

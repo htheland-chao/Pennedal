@@ -1,6 +1,6 @@
 # Korrekturliste - Pennedal
 
-Lavet 2026-12-17. 2106 tekster.
+Lavet 2026-12-17. 2108 tekster.
 
 Sæt kryds, når en tekst er læst. Bevidste fejl står under "Bevidste fejl" og skal ikke rettes.
 Stavetjekket fanger ikke rigtige ord brugt forkert (fx "landet" for "landede"), så læs hele teksten.
@@ -209,9 +209,9 @@ Stavetjekket fanger ikke rigtige ord brugt forkert (fx "landet" for "landede"), 
 - [ ] `bevisjagt.regel`: Svaret står i teksten. Læs sætningerne én ad gangen, og find den, der passer præcist til spørgsmålet.
 - [ ] `ogorm.titel`: Og-ormen
 - [ ] `ogorm.klip.instruks`: Lav den lange sætning om til korte sætninger.
-- [ ] `ogorm.trin.1`: Læs, hvad der står på ormen.
-- [ ] `ogorm.trin.2`: Find et "og", hvor en ny sætning begynder. Tryk på det, så klipper saksen.
-- [ ] `ogorm.trin.3`: Lad "og" være, når det kun binder to ting sammen, fx "brød og smør".
+- [ ] `ogorm.trin.1`: Læs ormen. Tryk på et "og", hvor en ny sætning begynder. Så klipper saksen.
+- [ ] `ogorm.trin.2`: Læs stykkerne. Kan hvert stykke stå alene? Hvis ikke, så tryk på "Lim".
+- [ ] `ogorm.trin.3`: Tryk på "Tjek ormen", når du er færdig.
 - [ ] `ogorm.oev.titel`: Øveorm - prøv først her
 - [ ] `ogorm.oev.foer.1`: Og-ormen har spist punktummet og sat "og" i stedet. Derfor er sætningen alt for lang.
 - [ ] `ogorm.oev.foer.2`: Tryk på det "og", der lyser.
@@ -220,9 +220,11 @@ Stavetjekket fanger ikke rigtige ord brugt forkert (fx "landet" for "landede"), 
 - [ ] `ogorm.oev.videre`: Nu prøver jeg selv
 - [ ] `ogorm.oev.igen`: Vis mig hvordan
 - [ ] `ogorm.klip.her`: Klip ormen over ved dette og
-- [ ] `ogorm.klip.stort`: Klip! Ormen er delt i to. {ord} får stort begyndelsesbogstav, fordi en ny sætning begynder.
-- [ ] `ogorm.klip.tilbage`: Klippet: {antal} af {alle}
-- [ ] `ogorm.fejl.alene`: Lad det "og" være. Ellers kommer der til at stå: "{stykke}" Det er ikke en hel sætning.
+- [ ] `ogorm.fejl.mangler`: Et af stykkerne er stadig for langt. Det lyser. Læs det igen, og find det sted, hvor en ny sætning begynder.
+- [ ] `ogorm.lim`: Lim
+- [ ] `ogorm.lim.her`: Lim de to stykker sammen igen
+- [ ] `ogorm.tjek`: Tjek ormen
+- [ ] `ogorm.fejl.alene`: Se på stykket: "{stykke}" Det kan ikke stå alene. Lim ormen sammen dér.
 - [ ] `ogorm.eksempel`: "Klatten snublede og hatten fløj af" bliver til: "Klatten snublede. Hatten fløj af."
 - [ ] `ogorm.regel`: Klip, når der står en hel sætning på begge sider af "og". En hel sætning kan stå alene.
 - [ ] `raaber.titel`: Råberens tegn
@@ -2162,16 +2164,16 @@ Stavetjekket fanger ikke rigtige ord brugt forkert (fx "landet" for "landede"), 
 - [ ] `k14.klatten` (Klattens tekster): Kagene er til dig. De smager lidt af san.
 - [ ] `k15.klatten` (Klattens tekster): I nat drømmede jeg, at chefen kom tilbage. Han stod ved trapen og kiggede ind.
 - [ ] `k16.klatten` (Klattens tekster): Jeg har lært noget. Vis jeg skriver forkert, er det ikke farligt. Jeg retter det bare, og så bliver orderne lidt smukere.
-- [ ] `og-1a` (Og-ormen): Æseløre fløj op i træet og han kiggede ud over Pennedal.
-  - Facit: Æseløre fløj op i træet. Han kiggede ud over Pennedal.
-- [ ] `og-1b` (Og-ormen): Klatten drypper blæk overalt og hans sko er helt sorte.
-  - Facit: Klatten drypper blæk overalt. Hans sko er helt sorte.
-- [ ] `og-1c` (Og-ormen): Skuffen hviskede igen og lyden kom nærmere.
-  - Facit: Skuffen hviskede igen. Lyden kom nærmere.
-- [ ] `og-2a` (Og-ormen): Vi gik ned ad stien og bladene knasede under vores fødder og en ugle tudede i mørket.
-  - Facit: Vi gik ned ad stien. Bladene knasede under vores fødder. En ugle tudede i mørket.
-- [ ] `og-2b` (Og-ormen): Klatten snublede over en rod og hatten fløj af hans hoved og den landede i floden.
-  - Facit: Klatten snublede over en rod. Hatten fløj af hans hoved. Den landede i floden.
+- [ ] `og-1a` (Og-ormen): Æseløre fløj op i træet og han kiggede ud over skoven og floden.
+  - Facit: Æseløre fløj op i træet. Han kiggede ud over skoven og floden.
+- [ ] `og-1b` (Og-ormen): Klatten drypper blæk på gulvet og væggen og hans sko er helt sorte.
+  - Facit: Klatten drypper blæk på gulvet og væggen. Hans sko er helt sorte.
+- [ ] `og-1c` (Og-ormen): Skuffen hviskede og knirkede og lyden kom nærmere.
+  - Facit: Skuffen hviskede og knirkede. Lyden kom nærmere.
+- [ ] `og-2a` (Og-ormen): Vi gik ned ad stien og blade og kviste knasede under vores fødder og en ugle tudede i mørket.
+  - Facit: Vi gik ned ad stien. Blade og kviste knasede under vores fødder. En ugle tudede i mørket.
+- [ ] `og-2b` (Og-ormen): Klatten snublede over en rod og hatten fløj af hans hoved og den landede i mudder og vand.
+  - Facit: Klatten snublede over en rod. Hatten fløj af hans hoved. Den landede i mudder og vand.
 - [ ] `og-2c` (Og-ormen): Du tog lanternen og kappen med og så gik du ud i natten.
   - Facit: Du tog lanternen og kappen med. Så gik du ud i natten.
 - [ ] `og-2d` (Og-ormen): Vims fandt en blyant og et viskelæder og han stak dem i lommen.
@@ -2182,8 +2184,8 @@ Stavetjekket fanger ikke rigtige ord brugt forkert (fx "landet" for "landede"), 
   - Facit: Månerne lyste gult og hvidt over dalen. Papirtræerne raslede i vinden. Et sted langt væk hviskede nogen.
 - [ ] `og-4a` (Og-ormen): På markedet købte de brød og ost og så satte de sig ved floden og spiste.
   - Facit: På markedet købte de brød og ost. Så satte de sig ved floden og spiste.
-- [ ] `og-4b` (Og-ormen): Det blev mørkt i skoven og træerne begyndte at hviske og Æseløre krøb ind under din jakke og han rystede som et blad.
-  - Facit: Det blev mørkt i skoven. Træerne begyndte at hviske. Æseløre krøb ind under din jakke. Han rystede som et blad.
+- [ ] `og-4b` (Og-ormen): Det blev mørkt og koldt i skoven og træerne begyndte at hviske og Æseløre krøb ind under din jakke og han rystede som et blad.
+  - Facit: Det blev mørkt og koldt i skoven. Træerne begyndte at hviske. Æseløre krøb ind under din jakke. Han rystede som et blad.
 - [ ] `og-5a` (Og-ormen): Klatten ville være frygtelig og han øvede sig i at brøle foran en vandpyt og en lille frø grinede ad ham og så blev han rød i hovedet og gik hjem.
   - Facit: Klatten ville være frygtelig. Han øvede sig i at brøle foran en vandpyt. En lille frø grinede ad ham. Så blev han rød i hovedet og gik hjem.
 - [ ] `og-5b` (Og-ormen): Pennedal har tre måner og de hedder Blæk, Papir og Pen og de lyser hver sin farve.
