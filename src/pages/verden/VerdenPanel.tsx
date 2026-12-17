@@ -2,6 +2,7 @@ import type { RefObject } from 'react';
 import { kapitler, t, type RumTrin, type Sted, type Trin } from '../../content';
 import { naesteKapitel } from '../../engine/kapitel';
 import { Ikon } from '../../components/Ikon';
+import { Findeliste, type RumTing } from '../../components/rum/Findeliste';
 import { LaesOpKnap } from '../../components/Tekst';
 import { spilEffekt } from '../../lyd/effekter';
 
@@ -22,8 +23,8 @@ type Props = {
   objektNavn: string | undefined;
   /** Navnet på det, opgaven handler om. */
   aktivtNavn: string | undefined;
-  /** Ting fundet i et escape room (navnene). */
-  rumTing: string[];
+  /** Det, man skal finde i et escape room, og om det er fundet. */
+  rumTing: RumTing[];
   antalTing: number;
   taskeKnap: RefObject<HTMLButtonElement | null>;
   taskePuls: boolean;
@@ -43,6 +44,8 @@ type Props = {
 export function VerdenPanel(p: Props) {
   const { sted, trin, rum, naer, objektNavn, laast } = p;
   const tryk = naer && objektNavn && !laast ? t('verden.tryk.enter', { navn: objektNavn }) : null;
+  /** I et escape room: find tingene, og gå så hen til låsen. */
+  const rumTekst = rum && (p.rumTing.every((x) => x.fundet) ? rum.laas.klar : rum.opgavetekst);
   return (
     <aside className="panel hud">
       <p className="sted-navn">{t('verden.sted', { sted: sted.navn })}</p>
@@ -81,8 +84,8 @@ export function VerdenPanel(p: Props) {
       ) : rum ? (
         <>
           <p className="naeste-overskrift">{t('verden.naeste')}</p>
-          <p className="naeste-tekst">{rum.opgavetekst}</p>
-          {rum.opgavetekst && <LaesOpKnap tekst={rum.opgavetekst} figur="fortaeller" auto={!p.travl.trin && !p.travl.andetVindue && !p.travl.rumVindue} ikon />}
+          <p className="naeste-tekst">{rumTekst}</p>
+          {rumTekst && <LaesOpKnap key={rumTekst} tekst={rumTekst} figur="fortaeller" auto={!p.travl.trin && !p.travl.andetVindue && !p.travl.rumVindue} ikon />}
           {naer && objektNavn && (
             <button type="button" className="knap knap-primaer hud-handling" disabled={laast} onClick={() => p.onUndersoeg(naer)}>
               {t('verden.undersoeg', { navn: objektNavn })}
@@ -92,16 +95,8 @@ export function VerdenPanel(p: Props) {
             {tryk ?? t('rum.udforsk')}
           </p>
           <div className="taske">
-            <p className="naeste-overskrift">{t('rum.taske')}</p>
-            {p.rumTing.length === 0 ? (
-              <p className="lille-tekst">{t('rum.taske.tom')}</p>
-            ) : (
-              <ul>
-                {p.rumTing.map((navn, i) => (
-                  <li key={`${i}-${navn}`}>{navn}</li>
-                ))}
-              </ul>
-            )}
+            <p className="naeste-overskrift">{t('rum.liste')}</p>
+            <Findeliste ting={p.rumTing} />
           </div>
         </>
       ) : (

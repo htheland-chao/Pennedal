@@ -99,7 +99,16 @@ async function loesHviske(page: Page) {
 }
 
 async function loesOgorm(page: Page, foersteGangForkert: boolean) {
-  const opgave = page.locator('dialog.opgave .ogorm');
+  const oevelse = page.locator('dialog.opgave .ogorm-oevelse');
+  await expect(page.locator('dialog.opgave .ogorm')).toBeVisible();
+  if (await oevelse.isVisible()) {
+    // Øveormen: kun det og, der lyser, kan klippes.
+    await expect(oevelse.locator('.orm-led:enabled')).toHaveCount(1);
+    await oevelse.locator('.orm-led.lyser').click();
+    await expect(oevelse).toContainText('Nu er der to sætninger');
+    await oevelse.getByRole('button', { name: 'Nu prøver jeg selv' }).click();
+  }
+  const opgave = page.locator('dialog.opgave .ogorm-klip');
   await expect(opgave).toBeVisible();
   const id = await opgave.getAttribute('data-tekst-id');
   const tekst = ogTekster.find((x) => x.id === id)!;
@@ -108,7 +117,7 @@ async function loesOgorm(page: Page, foersteGangForkert: boolean) {
   if (foersteGangForkert && bliv >= 0) {
     // Et "og", der binder to ting sammen, kan ikke klippes: så kommer reglen og et eksempel.
     await opgave.locator(`[data-token="${bliv}"]`).click();
-    await expect(page.locator('.besked-fejl')).toContainText('binder');
+    await expect(page.locator('.besked-fejl')).toContainText('ikke en hel sætning');
     await expect(page.locator('.besked-fejl .regel')).toBeVisible();
     const proevIgen = page.getByRole('button', { name: 'Prøv igen' });
     if (await proevIgen.isVisible()) await proevIgen.click();

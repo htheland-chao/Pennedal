@@ -25,3 +25,22 @@ export const ORM_HALE: Tegnkort = {
   raekker: ['.......', '.......', '.....DD', '...DDGG', '.DDGGGG', 'DGGGGGG', '.DDGGGG', '...DDGG', '.....DD', '.......'],
   palet: P,
 };
+
+/** Saksen på hvert "og" (17. december 2026). Åben, spidsen opad, mørke blade og røde greb. 11 x 12. */
+export const SAKS: Tegnkort = {
+  raekker: [
+    '.k.......k.',
+    '.WW.....WW.',
+    '..WW...WW..',
+    '...WW.WW...',
+    '....WWW....',
+    '.....k.....',
+    '....RkR....',
+    '..RRR.RRR..',
+    '.RR.R.R.RR.',
+    '.R..R.R..R.',
+    '.RR.R.R.RR.',
+    '..RR...RR..',
+  ],
+  palet: { W: '#2a2f48', k: '#1b1b24', R: '#a83b33' },
+};
