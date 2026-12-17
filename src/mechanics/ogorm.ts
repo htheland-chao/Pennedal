@@ -128,8 +128,10 @@ export function vaelgOgTekst(tekster: OgTekst[], niveau: number, tal: () => numb
 }
 
 /*
- * Klip ormen i stykker (Henrik, 8. november 2026). Eleven klipper ormen ved et "og", hvor en ny tanke begynder.
+ * Klip ormen i stykker (Henrik, 8. november 2026). Eleven klipper ormen ved et "og", hvor en ny sætning begynder.
  * Det store begyndelsesbogstav kommer selv, så eleven kun skal tage én beslutning ad gangen.
+ * 17. december 2026 (Henrik: man kan bare trykke på alle de gule knapper): alle "og" kan klippes og limes igen, og svaret
+ * kommer først, når eleven selv beder om at få ormen tjekket (tjekOgorm).
  */
 
 /** De ord, der skal skifte begyndelsesbogstav, når ormen er klippet ved punktummer. Navne og første ord står rigtigt i kilden. */
@@ -143,23 +145,12 @@ export function automatiskStort(tokens: OgToken[], punktummer: number[]): number
   return skiftet;
 }
 
-export type KlipResultat =
-  | { ok: true; tilstand: OgTilstand; /** Ordet, der fik stort begyndelsesbogstav. */ stort: number | null }
-  | { ok: false; fejl: 'bliv' };
-
-/** Klip ved og'et på plads i. Et og, der binder to ting sammen i samme sætning, kan ikke klippes. */
-export function klip(tokens: OgToken[], tilstand: OgTilstand, i: number): KlipResultat {
-  const tok = tokens[i];
-  if (!tok?.erOg || tilstand.punktummer.includes(i)) return { ok: true, tilstand, stort: null };
-  if (tok.ogType === 'b') return { ok: false, fejl: 'bliv' };
-  const punktummer = [...tilstand.punktummer, i].sort((a, b) => a - b);
-  const naeste = tokens.findIndex((t, j) => j > i && !(t.erOg && punktummer.includes(j)));
-  return { ok: true, tilstand: { punktummer, skiftet: automatiskStort(tokens, punktummer) }, stort: naeste >= 0 ? naeste : null };
+/** Klip ved og'et på plads i, eller lim det sammen igen, hvis det allerede er klippet. */
+export function klipEllerLim(tokens: OgToken[], tilstand: OgTilstand, i: number): OgTilstand {
+  if (!tokens[i]?.erOg) return tilstand;
+  const punktummer = tilstand.punktummer.includes(i) ? tilstand.punktummer.filter((x) => x !== i) : [...tilstand.punktummer, i].sort((a, b) => a - b);
+  return { punktummer, skiftet: automatiskStort(tokens, punktummer) };
 }
-
-/** Ormen er klippet færdig, når alle og'er mellem to sætninger er klippet. */
-export const klippetFaerdig = (tokens: OgToken[], tilstand: OgTilstand) =>
-  tokens.every((t, i) => t.ogType !== 's' || tilstand.punktummer.includes(i));
 
 /** Ormens stykker: delene mellem de klip, eleven har lavet. Hvert stykke er en liste af indeks i tokens. */
 export function stykker(tokens: OgToken[], tilstand: OgTilstand): number[][] {

@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { ogorm, t } from '../../content';
 import { spilEffekt } from '../../lyd/effekter';
-import { klip, parseOgTekst, tomOgTilstand, type OgTilstand } from '../../mechanics/ogorm';
+import { klipEllerLim, parseOgTekst, tomOgTilstand, type OgTilstand } from '../../mechanics/ogorm';
 import { LaesOpKnap } from '../Tekst';
 import { Orm } from './Orm';
 
@@ -34,10 +34,8 @@ export function OgormOevelse({ onFaerdig }: { onFaerdig: () => void }) {
         kun={klippet ? undefined : RIGTIGT}
         nytStort={klippet ? RIGTIGT + 1 : null}
         onKlip={(i) => {
-          const r = klip(tokens, tilstand, i);
-          if (!r.ok) return;
           spilEffekt('rigtig');
-          setTilstand(r.tilstand);
+          setTilstand(klipEllerLim(tokens, tilstand, i));
         }}
       />
       {klippet && (

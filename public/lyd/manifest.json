@@ -924,14 +924,6 @@
       "kilde": "Kapitel 4 / rimfodsaetning.start.1",
       "lavet": "2026-11-12"
     },
-    "01e66ed9ab2643": {
-      "figur": "fortaeller",
-      "tekst": "Klatten drypper blæk overalt og hans sko er helt sorte.",
-      "fil": "01e66ed9ab2643.ogg",
-      "kilde": "Og-ormen / og-1b.0-1",
-      "lavet": "2026-11-20",
-      "model": "gemini-3.8-flash-tts"
-    },
     "01e7a1591595c9": {
       "figur": "fortaeller",
       "tekst": "en lille frø grinede ad ham",
@@ -1556,14 +1548,6 @@
       "kilde": "Svar / rim.ring.sving",
       "lavet": "2026-11-16",
       "model": "gemini-3.8-flash-tts"
-    },
-    "03014fd7a3bd54": {
-      "figur": "fortaeller",
-      "tekst": "den landede i floden.",
-      "fil": "03014fd7a3bd54.ogg",
-      "kilde": "Og-ormen / og-2b.2-2",
-      "lavet": "2026-11-20",
-      "model": "gemini-3.8-flash-lite-tts"
     },
     "0309fcdcef489b": {
       "figur": "fortaeller",
@@ -4464,14 +4448,6 @@
       "lavet": "2026-11-15",
       "model": "gemini-3.8-flash-tts"
     },
-    "090d0b0533380b": {
-      "figur": "fortaeller",
-      "tekst": "han kiggede ud over Pennedal.",
-      "fil": "090d0b0533380b.ogg",
-      "kilde": "Og-ormen / og-1a.1-1",
-      "lavet": "2026-11-20",
-      "model": "gemini-3.8-flash-tts"
-    },
     "09102012d4ebf4": {
       "figur": "aeseloere",
       "tekst": "Ja. Den, der fortæller, er selv med og siger jeg.",
@@ -5287,14 +5263,6 @@
       "lavet": "2026-11-16",
       "model": "gemini-3.8-flash-lite-tts"
     },
-    "0acbd3630c2a94": {
-      "figur": "fortaeller",
-      "tekst": "Det blev mørkt i skoven og træerne begyndte at hviske",
-      "fil": "0acbd3630c2a94.ogg",
-      "kilde": "Og-ormen / og-4b.0-1",
-      "lavet": "2026-11-20",
-      "model": "gemini-3.8-flash-lite-tts"
-    },
     "0acc8103024d86": {
       "figur": "aeseloere",
       "tekst": "Punktum (.) passer ikke helt. Læs sætningen igen, og se på reglen.",
@@ -5559,14 +5527,6 @@
       "fil": "0b5640900b304a.ogg",
       "kilde": "Kapitel 1 / k1-blaekling-moede.1",
       "lavet": "2026-11-17",
-      "model": "gemini-3.8-flash-tts"
-    },
-    "0b56717d8a4600": {
-      "figur": "fortaeller",
-      "tekst": "Skuffen hviskede igen",
-      "fil": "0b56717d8a4600.ogg",
-      "kilde": "Og-ormen / og-1c.0-0",
-      "lavet": "2026-11-20",
       "model": "gemini-3.8-flash-tts"
     },
     "0b5c31521fe233": {
@@ -6303,14 +6263,6 @@
       "lavet": "2026-11-15",
       "model": "gemini-3.8-flash-tts"
     },
-    "0ca16045f9cc1d": {
-      "figur": "fortaeller",
-      "tekst": "Det blev mørkt i skoven og træerne begyndte at hviske og Æseløre krøb ind under din jakke og han rystede som et blad.",
-      "fil": "0ca16045f9cc1d.ogg",
-      "kilde": "Og-ormen / og-4b.0-3",
-      "lavet": "2026-11-20",
-      "model": "gemini-3.8-flash-lite-tts"
-    },
     "0ca46c59add8d2": {
       "figur": "fortaeller",
       "tekst": "Svampen er kæmpestor.",
@@ -6659,14 +6611,6 @@
       "fil": "0d5d40644eb6a2.ogg",
       "kilde": "Kapitel 5 / k5-fodnote.5",
       "lavet": "2026-11-09"
-    },
-    "0d5d963a349e60": {
-      "figur": "fortaeller",
-      "tekst": "bladene knasede under vores fødder og en ugle tudede i mørket.",
-      "fil": "0d5d963a349e60.ogg",
-      "kilde": "Og-ormen / og-2a.1-2",
-      "lavet": "2026-11-20",
-      "model": "gemini-3.8-flash-lite-tts"
     },
     "0d68af2ab35899": {
       "figur": "fortaeller",
@@ -7494,14 +7438,6 @@
       "lavet": "2026-11-19",
       "model": "gemini-3.8-flash-tts"
     },
-    "0f2fa77906b29d": {
-      "figur": "fortaeller",
-      "tekst": "hatten fløj af hans hoved og den landede i floden.",
-      "fil": "0f2fa77906b29d.ogg",
-      "kilde": "Og-ormen / og-2b.1-2",
-      "lavet": "2026-11-20",
-      "model": "gemini-3.8-flash-lite-tts"
-    },
     "0f2fb58c2eb519": {
       "figur": "aeseloere",
       "tekst": "Planke 5 står forkert. Hvordan løser hovedpersonen selv problemet?",
@@ -8257,14 +8193,6 @@
       "kilde": "Gemmekode / fodnote.3",
       "lavet": "2026-11-14",
       "model": "gemini-3.8-flash-tts"
-    },
-    "1088c2044abff9": {
-      "figur": "fortaeller",
-      "tekst": "Det blev mørkt i skoven og træerne begyndte at hviske og Æseløre krøb ind under din jakke",
-      "fil": "1088c2044abff9.ogg",
-      "kilde": "Og-ormen / og-4b.0-2",
-      "lavet": "2026-11-20",
-      "model": "gemini-3.8-flash-lite-tts"
     },
     "108b87041073eb": {
       "figur": "fortaeller",
@@ -10430,14 +10358,6 @@
       "lavet": "2026-11-16",
       "model": "gemini-3.8-flash-tts"
     },
-    "14b06957bd187b": {
-      "figur": "fortaeller",
-      "tekst": "Vi gik ned ad stien og bladene knasede under vores fødder",
-      "fil": "14b06957bd187b.ogg",
-      "kilde": "Og-ormen / og-2a.0-1",
-      "lavet": "2026-11-20",
-      "model": "gemini-3.8-flash-tts"
-    },
     "14bb0a58bb94a9": {
       "figur": "holm",
       "tekst": "Hviskede? Fra kælderen? Det har jeg ikke lagt mærke til.",
@@ -11067,14 +10987,6 @@
       "fil": "16008c472fb919.ogg",
       "kilde": "Svar / ikkerim.vind.spoergsmaal",
       "lavet": "2026-11-16",
-      "model": "gemini-3.8-flash-lite-tts"
-    },
-    "1602392109a09e": {
-      "figur": "fortaeller",
-      "tekst": "Det blev mørkt i skoven",
-      "fil": "1602392109a09e.ogg",
-      "kilde": "Og-ormen / og-4b.0-0",
-      "lavet": "2026-11-20",
       "model": "gemini-3.8-flash-lite-tts"
     },
     "1603b76c105741": {
@@ -12720,14 +12632,6 @@
       "kilde": "Kapitel 7 / k7-slut.opgavetekst",
       "lavet": "2026-11-12"
     },
-    "19431d85b63f13": {
-      "figur": "fortaeller",
-      "tekst": "Skuffen hviskede igen og lyden kom nærmere.",
-      "fil": "19431d85b63f13.ogg",
-      "kilde": "Og-ormen / og-1c.0-1",
-      "lavet": "2026-11-20",
-      "model": "gemini-3.8-flash-tts"
-    },
     "1944fc036fdf79": {
       "figur": "aeseloere",
       "tekst": "Ordet sove betyder ikke det samme som begynde. Sæt ordet ind i sætningen, og hør, om den stadig betyder det samme.",
@@ -12752,14 +12656,6 @@
       "lavet": "2026-11-20",
       "model": "gemini-3.8-flash-tts"
     },
-    "1949a7ebcbbc05": {
-      "figur": "fortaeller",
-      "tekst": "bladene knasede under vores fødder",
-      "fil": "1949a7ebcbbc05.ogg",
-      "kilde": "Og-ormen / og-2a.1-1",
-      "lavet": "2026-11-20",
-      "model": "gemini-3.8-flash-lite-tts"
-    },
     "19501fc44dce18": {
       "figur": "aeseloere",
       "tekst": "tå rimer ikke på top. Sig begge ord højt, og lyt til slutningen.",
@@ -12774,14 +12670,6 @@
       "fil": "1954357797eb06.ogg",
       "kilde": "Svar / synonym.beroemt.sulten",
       "lavet": "2026-11-15",
-      "model": "gemini-3.8-flash-tts"
-    },
-    "19557c75a1ba07": {
-      "figur": "fortaeller",
-      "tekst": "Æseløre fløj op i træet og han kiggede ud over Pennedal.",
-      "fil": "19557c75a1ba07.ogg",
-      "kilde": "Og-ormen / og-1a.0-1",
-      "lavet": "2026-11-20",
       "model": "gemini-3.8-flash-tts"
     },
     "1956663692d4ff": {
@@ -13679,14 +13567,6 @@
       "fil": "1b115bb510e8e1.ogg",
       "kilde": "Halvsætninger / t11",
       "lavet": "2026-11-14",
-      "model": "gemini-3.8-flash-lite-tts"
-    },
-    "1b11de21d2dc05": {
-      "figur": "fortaeller",
-      "tekst": "Klatten snublede over en rod og hatten fløj af hans hoved og den landede i floden.",
-      "fil": "1b11de21d2dc05.ogg",
-      "kilde": "Og-ormen / og-2b.0-2",
-      "lavet": "2026-11-20",
       "model": "gemini-3.8-flash-lite-tts"
     },
     "1b138a28541765": {
@@ -14900,14 +14780,6 @@
       "kilde": "Stumme bogstaver / ild.saetning",
       "lavet": "2026-11-04"
     },
-    "1d9baf62556777": {
-      "figur": "fortaeller",
-      "tekst": "Klatten drypper blæk overalt",
-      "fil": "1d9baf62556777.ogg",
-      "kilde": "Og-ormen / og-1b.0-0",
-      "lavet": "2026-11-20",
-      "model": "gemini-3.8-flash-tts"
-    },
     "1da52348afa930": {
       "figur": "aeseloere",
       "tekst": "Undskyld. Igen. Jeg er her nu, og jeg går ikke mere.",
@@ -16104,14 +15976,6 @@
       "lavet": "2026-11-17",
       "model": "gemini-3.8-flash-tts"
     },
-    "1fc18e561ced9c": {
-      "figur": "fortaeller",
-      "tekst": "Vi gik ned ad stien og bladene knasede under vores fødder og en ugle tudede i mørket.",
-      "fil": "1fc18e561ced9c.ogg",
-      "kilde": "Og-ormen / og-2a.0-2",
-      "lavet": "2026-11-20",
-      "model": "gemini-3.8-flash-lite-tts"
-    },
     "1fc31393d1784f": {
       "figur": "aeseloere",
       "tekst": "rive rimer ikke på rime. Sig begge ord højt, og lyt til slutningen.",
@@ -16304,6 +16168,6 @@
     }
   },
   "model": "gemini-3.8-flash-tts",
-  "i_alt": 2190,
-  "mangler": 39
+  "i_alt": 2197,
+  "mangler": 63
 }

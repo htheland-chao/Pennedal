@@ -68,13 +68,6 @@
   color: #1b1b24;
   outline: 3px solid var(--fokus, #1b1b24);
 }
-.orm-led.av {
-  background: var(--roed);
-  animation: orm-av 0.4s steps(2) 2;
-}
-.ogorm-ny {
-  font-weight: 700;
-}
 /* Og-ormen kryber væk efter sidste klip (14. november 2026). Den rigtige tekst står tilbage i facit. */
 .orm-bane.kryber .orm-stykke {
   animation: orm-vaek 1.8s steps(9) forwards;
@@ -114,12 +107,8 @@
 @keyframes orm-glimt {
   50% { background: #f0c45a; }
 }
-@keyframes orm-av {
-  0% { transform: translateX(-4px); }
-  100% { transform: translateX(4px); }
-}
 @media (prefers-reduced-motion: reduce) {
-  .orm-stykke, .orm-stykke.delt, .orm-hoved, .orm-hale, .orm-ord.nyt-stort, .orm-led.av { animation: none !important; }
+  .orm-stykke, .orm-stykke.delt, .orm-hoved, .orm-hale, .orm-ord.nyt-stort { animation: none !important; }
 }
 
 /* ============================================================

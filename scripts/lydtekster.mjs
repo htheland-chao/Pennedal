@@ -149,7 +149,7 @@ export function alleLydtekster(stemmer = hentStemmer()) {
   for (const id of [
     'opgave.ros.1', 'opgave.ros.2', 'opgave.ros.3', 'opgave.ros.4', 'opgave.ros.foersteforsoeg', 'opgave.proev.igen',
     'opgave.regel.rigtig', 'opgave.regel.forkert', 'opgave.niveau.op', 'opgave.niveau.ned', 'opgave.vaelg.regel',
-    'bro.fejl.fremmed', 'bro.fejl.fjernet',
+    'ogorm.fejl.mangler', 'bro.fejl.fremmed', 'bro.fejl.fjernet',
   ])
     tilfoej('aeseloere', t(id), `Beskeder / ${id}`);
   // Før eleven har mødt Æseløre, siger fortælleren beskederne (Bevisjagten i biblioteket, src/content/beskedstemme.mjs).
