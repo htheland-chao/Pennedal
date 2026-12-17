@@ -95,7 +95,7 @@ export function alleLydtekster(stemmer = hentStemmer()) {
         tilfoej('fortaeller', f.tekst, `${navn}.${f.objekt}`);
         (f.laesning ?? []).forEach((l, i) => tilfoej('fortaeller', l, `${navn}.${f.objekt}.${i + 1}`));
       }
-      for (const felt of ['mangler', 'gaade', 'aabnet']) tilfoej('fortaeller', trin.laas[felt], `${navn}.laas.${felt}`);
+      for (const felt of ['mangler', 'klar', 'gaade', 'aabnet']) tilfoej('fortaeller', trin.laas[felt], `${navn}.laas.${felt}`);
       tilfoej('aeseloere', `${t('feedback.regel')}: ${trin.laas.regel}`, `${navn}.laas.regel`);
       tilfoej('aeseloere', `${t('feedback.eksempel')}: ${trin.laas.eksempel}`, `${navn}.laas.eksempel`);
     }
@@ -143,13 +143,12 @@ export function alleLydtekster(stemmer = hentStemmer()) {
 
   for (const id of [
     'hviske.instruks.vaelg', 'hviske.instruks.skriv', 'hviske.instruks.to', 'hviske.instruks.helt',
-    'ogorm.klip.instruks', 'ogorm.pas.paa', 'bro.instruks', 'bro.instruks.fremmed', 'bevisjagt.foer', 'bevisjagt.instruks',
+    'ogorm.klip.instruks', 'ogorm.trin.1', 'ogorm.trin.2', 'ogorm.trin.3', 'ogorm.oev.foer.1', 'ogorm.oev.foer.2', 'ogorm.oev.efter.1', 'ogorm.oev.efter.2', 'bro.instruks', 'bro.instruks.fremmed', 'bevisjagt.foer', 'bevisjagt.instruks',
   ])
     tilfoej('fortaeller', t(id), `Opgaver / ${id}`);
   for (const id of [
     'opgave.ros.1', 'opgave.ros.2', 'opgave.ros.3', 'opgave.ros.4', 'opgave.ros.foersteforsoeg', 'opgave.proev.igen',
     'opgave.regel.rigtig', 'opgave.regel.forkert', 'opgave.niveau.op', 'opgave.niveau.ned', 'opgave.vaelg.regel',
-    'ogorm.fejl.mangler', 'ogorm.fejl.bliv', 'ogorm.fejl.stort', 'ogorm.fejl.lille', 'ogorm.fejl.navn',
     'bro.fejl.fremmed', 'bro.fejl.fjernet',
   ])
     tilfoej('aeseloere', t(id), `Beskeder / ${id}`);
@@ -325,6 +324,7 @@ export function alleLydtekster(stemmer = hentStemmer()) {
 
   // Og-ormen (kapitel 2): hele teksten og de stykker, der kommer, når eleven klipper ved et og.
   for (const o of laes('ord/ogorm.json').tekster) {
+    for (const stykke of o.alene ?? []) tilfoej('aeseloere', t('ogorm.fejl.alene', { stykke }), `Og-ormen / ${o.id}.alene`);
     const dele = o.tekst.replace(/\{n\}/g, '').split(/\s+og\{s\}\s+/);
     for (let fra = 0; fra < dele.length; fra++)
       for (let til = fra; til < dele.length; til++) tilfoej('fortaeller', dele.slice(fra, til + 1).join(' og ').replace(/\{[a-z]\}/g, ''), `Og-ormen / ${o.id}.${fra}-${til}`);

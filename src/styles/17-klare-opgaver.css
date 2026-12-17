@@ -1,0 +1,195 @@
+/*
+ * Klarere opgaver (Henrik, 17. december 2026: børnene forstod ikke Og-ormen og kodelåsen i trykkeriet).
+ */
+
+/* Og-ormen: saksen står på hvert "og", så man kan se, at det er en knap. Også på touch, hvor der ikke er nogen mus. */
+.orm-bane .orm-led {
+  display: inline-flex;
+  flex: none;
+  width: auto;
+  height: auto;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.15rem 0.7rem 0.15rem 0.5rem;
+  border: 3px solid #1b1b24;
+  background: #f0c45a;
+  color: #1b1b24;
+  box-shadow: 0 3px 0 #1b1b24;
+}
+.orm-led:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 #1b1b24;
+}
+.orm-led:disabled {
+  background: none;
+  border-color: transparent;
+  box-shadow: none;
+  cursor: default;
+}
+.orm-led:disabled .orm-saks {
+  display: none;
+}
+.orm-led.av {
+  background: var(--roed);
+  color: #fff;
+}
+.orm-saks {
+  width: 22px;
+  height: 24px;
+  image-rendering: pixelated;
+}
+.orm-led.lyser {
+  animation: orm-lyser 1.1s ease-in-out infinite;
+}
+@keyframes orm-lyser {
+  50% { box-shadow: 0 3px 0 #1b1b24, 0 0 0 7px rgb(240 196 90 / 0.75); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .orm-led.lyser { animation: none; box-shadow: 0 3px 0 #1b1b24, 0 0 0 6px #f0c45a; }
+}
+.ogorm-hoved {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+}
+.ogorm-hoved .instruks {
+  margin: 0;
+}
+.ogorm-trin {
+  margin: 0.4rem 0 0.9rem;
+  padding-left: 1.4rem;
+}
+.ogorm-trin li {
+  margin: 0.15rem 0;
+}
+.oev-maerke {
+  display: inline-block;
+  margin: 0 0 0.4rem;
+  padding: 0.15rem 0.7rem;
+  background: #2f4a8a;
+  color: #fff;
+  font-weight: 700;
+}
+
+/* Huskelisten i et escape room */
+.findeliste {
+  list-style: none;
+  margin: 0.3rem 0;
+  padding: 0;
+  display: grid;
+  gap: 0.3rem;
+}
+.taske .findeliste {
+  padding: 0;
+}
+.findeliste li {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.findeboks {
+  flex: none;
+  width: 30px;
+  height: 30px;
+  background: url('/menu/boks.png') center / 30px 30px no-repeat;
+  image-rendering: pixelated;
+}
+.findeliste .fundet .findeboks {
+  background-image: url('/menu/boks-valgt.png');
+}
+
+/* Kodelåsen: sedlen til venstre, tal-hjulene til højre */
+.kode-flade {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+  gap: 0.5rem 1.5rem;
+  align-items: start;
+}
+.kode-flade .seddel {
+  margin: 0.4rem 0;
+  font-size: 1.1rem;
+  line-height: 1.7;
+}
+.kode-flade .seddel mark {
+  background: #f0c45a;
+  color: #1b1b24;
+  font-weight: 700;
+  padding: 0 0.25rem;
+  margin: 0 0.1rem;
+}
+.kode-flade > .knaprad {
+  grid-column: 1 / -1;
+}
+.tal-hjul-raekke {
+  display: grid;
+  gap: 0.6rem;
+}
+.tal-hjul {
+  display: grid;
+  grid-template-columns: 3.2rem minmax(0, 1fr) auto 3.2rem auto;
+  align-items: center;
+  gap: 0.2rem 0.5rem;
+  padding: 0.35rem 0.6rem;
+  border: 3px solid #8a5638;
+  background: #f4efe0;
+}
+.tal-hjul .hjul-tegn {
+  font-size: 1.7rem;
+  font-weight: 700;
+  text-align: center;
+  line-height: 1.1;
+}
+.tal-hjul .hjul-navn {
+  font-weight: 700;
+}
+.tal-hjul .knap {
+  min-width: 3rem;
+  min-height: 2.75rem;
+  padding: 0;
+  font-size: 1.4rem;
+  font-weight: 700;
+}
+.tal-hjul input {
+  width: 3.2rem;
+  height: 3rem;
+  padding: 0;
+  border: 3px solid #1b1b24;
+  background: #fff;
+  font: inherit;
+  font-size: 1.7rem;
+  font-weight: 700;
+  text-align: center;
+}
+.tal-hjul .hjul-svar {
+  grid-column: 2 / -1;
+  font-weight: 700;
+}
+.tal-hjul .hjul-svar:empty {
+  display: none;
+}
+.tal-hjul.passer {
+  border-color: #356c4d;
+  background: #dcebd3;
+}
+.tal-hjul.passer-ikke {
+  border-color: #a8322f;
+}
+@media (max-width: 700px) {
+  .kode-flade {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .tal-hjul {
+    grid-template-columns: 2.6rem auto 2.8rem auto minmax(0, 1fr);
+    gap: 0.3rem;
+  }
+  .tal-hjul .hjul-navn {
+    grid-column: 2 / -1;
+  }
+  .tal-hjul .hjul-navn + .knap {
+    grid-column: 2;
+  }
+  .tal-hjul input {
+    width: 2.8rem;
+  }
+}

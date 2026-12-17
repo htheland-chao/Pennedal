@@ -1,6 +1,6 @@
 # Korrekturliste - Pennedal
 
-Lavet 2026-11-26. 2056 tekster.
+Lavet 2026-12-17. 2106 tekster.
 
 Sæt kryds, når en tekst er læst. Bevidste fejl står under "Bevidste fejl" og skal ikke rettes.
 Stavetjekket fanger ikke rigtige ord brugt forkert (fx "landet" for "landede"), så læs hele teksten.
@@ -71,18 +71,31 @@ Stavetjekket fanger ikke rigtige ord brugt forkert (fx "landet" for "landede"), 
 - [ ] `avatar.gem`: Gem ændringerne
 - [ ] `avatar.annuller`: Fortryd
 - [ ] `avatar.billede`: Sådan ser din hovedperson ud
+- [ ] `avatar.figurer`: Vælg din figur
+- [ ] `avatar.figur.pige-flet`: Med fletning
+- [ ] `avatar.figur.dreng-kroller`: Med krøller
+- [ ] `avatar.figur.pige-toerklaede`: Med tørklæde
+- [ ] `avatar.figur.dreng-briller`: Med briller
+- [ ] `avatar.figur.pige-regnfrakke`: Med regnfrakke
+- [ ] `avatar.figur.barn-hue`: Med hue
 - [ ] `verden.naeste`: Det næste, du skal gøre:
 - [ ] `verden.undersoeg`: Undersøg {navn}
 - [ ] `verden.tryk.enter`: Tryk på E for at undersøge {navn}.
 - [ ] `verden.tast.e`: E
 - [ ] `rum.luk`: Luk
-- [ ] `rum.kode`: Kode
-- [ ] `rum.proev`: Prøv koden
-- [ ] `rum.forkert`: Låsen sidder fast. Koden passer ikke endnu.
-- [ ] `rum.senere`: Kig dig omkring først
+- [ ] `rum.proev`: Prøv låsen
+- [ ] `rum.forkert`: Låsen sidder fast. Se, hvilke hjul der ikke passer, og tæl igen.
+- [ ] `rum.senere`: Luk
+- [ ] `rum.vis`: Vis mig, hvad jeg skal tælle
+- [ ] `rum.hjul.antal`: Antal: {navn}
+- [ ] `rum.hjul.mere`: Én mere: {navn}
+- [ ] `rum.hjul.mindre`: Én mindre: {navn}
+- [ ] `rum.hjul.passer`: Passer!
+- [ ] `rum.hjul.igen`: Tæl igen
+- [ ] `rum.liste`: Det skal du finde:
+- [ ] `rum.liste.fundet`: fundet
+- [ ] `rum.liste.mangler`: mangler
 - [ ] `rum.videre`: Videre
-- [ ] `rum.taske`: Din taske
-- [ ] `rum.taske.tom`: Tasken er tom.
 - [ ] `intro.studie`: Theland Studios
 - [ ] `intro.praesenterer`: præsenterer
 - [ ] `intro.1`: Nogle historier bliver aldrig skrevet færdige.
@@ -195,28 +208,23 @@ Stavetjekket fanger ikke rigtige ord brugt forkert (fx "landet" for "landede"), 
 - [ ] `bevisjagt.vaelg.saetning`: sætning {nr}
 - [ ] `bevisjagt.regel`: Svaret står i teksten. Læs sætningerne én ad gangen, og find den, der passer præcist til spørgsmålet.
 - [ ] `ogorm.titel`: Og-ormen
-- [ ] `ogorm.klip.instruks`: Og-ormen har spist punktummerne og sat "og" i stedet. Klip ormen over med saksen, der hvor én tanke slutter, og en ny begynder.
+- [ ] `ogorm.klip.instruks`: Lav den lange sætning om til korte sætninger.
+- [ ] `ogorm.trin.1`: Læs, hvad der står på ormen.
+- [ ] `ogorm.trin.2`: Find et "og", hvor en ny sætning begynder. Tryk på det, så klipper saksen.
+- [ ] `ogorm.trin.3`: Lad "og" være, når det kun binder to ting sammen, fx "brød og smør".
+- [ ] `ogorm.oev.titel`: Øveorm - prøv først her
+- [ ] `ogorm.oev.foer.1`: Og-ormen har spist punktummet og sat "og" i stedet. Derfor er sætningen alt for lang.
+- [ ] `ogorm.oev.foer.2`: Tryk på det "og", der lyser.
+- [ ] `ogorm.oev.efter.1`: Klip! Nu er der to sætninger. Punktummet og det store bogstav kom af sig selv.
+- [ ] `ogorm.oev.efter.2`: Det andet "og" skal blive. Det binder kun brød og smør sammen, og "smør" er ikke en hel sætning.
+- [ ] `ogorm.oev.videre`: Nu prøver jeg selv
+- [ ] `ogorm.oev.igen`: Vis mig hvordan
 - [ ] `ogorm.klip.her`: Klip ormen over ved dette og
 - [ ] `ogorm.klip.stort`: Klip! Ormen er delt i to. {ord} får stort begyndelsesbogstav, fordi en ny sætning begynder.
-- [ ] `ogorm.klip.tilbage`: Der er {antal} steder tilbage at klippe.
-- [ ] `ogorm.klip.tilbage.et`: Der er ét sted tilbage at klippe.
-- [ ] `ogorm.instruks`: Og-ormen har ædt punktummerne og sat "og" i stedet. Nu er teksten én lang sætning. Gør den til flere sætninger igen.
-- [ ] `ogorm.trin.1`: Læs teksten. Find steder, hvor én tanke slutter, og en ny begynder.
-- [ ] `ogorm.trin.2`: Tryk på "og" lige dér. Så bliver det til et punktum.
-- [ ] `ogorm.trin.3`: Tryk på ordet efter punktummet. Så får det stort begyndelsesbogstav.
-- [ ] `ogorm.pas.paa`: Pas på: Nogle "og" binder to ting sammen i samme sætning, fx "brød og smør". De skal blive stående.
-- [ ] `ogorm.saadan`: Sådan:
-- [ ] `ogorm.foer`: Klatten snublede og hatten fløj af.
-- [ ] `ogorm.laengde`: Ormen har {antal} led tilbage.
-- [ ] `ogorm.punktum`: punktum
-- [ ] `ogorm.fortryd`: Lav punktummet om til "og" igen
-- [ ] `ogorm.fejl.mangler`: Ormen er stadig for lang. Find et "og", der står mellem to hele sætninger, og sæt punktum dér.
-- [ ] `ogorm.fejl.bliv`: Her binder "og" to ting sammen i samme sætning, fx "brød og smør". Det "og" skal blive.
-- [ ] `ogorm.fejl.stort`: Efter et punktum starter en ny sætning. Den skal have stort begyndelsesbogstav.
-- [ ] `ogorm.fejl.lille`: Midt i en sætning skal ordet have lille begyndelsesbogstav. Kun navne og ordet efter et punktum har stort.
-- [ ] `ogorm.fejl.navn`: Navne har altid stort begyndelsesbogstav.
-- [ ] `ogorm.regel`: Når en tanke er færdig, sætter du punktum. Den næste sætning starter med stort begyndelsesbogstav.
-- [ ] `ogorm.eksempel`: Klatten snublede. Hatten fløj af.
+- [ ] `ogorm.klip.tilbage`: Klippet: {antal} af {alle}
+- [ ] `ogorm.fejl.alene`: Lad det "og" være. Ellers kommer der til at stå: "{stykke}" Det er ikke en hel sætning.
+- [ ] `ogorm.eksempel`: "Klatten snublede og hatten fløj af" bliver til: "Klatten snublede. Hatten fløj af."
+- [ ] `ogorm.regel`: Klip, når der står en hel sætning på begge sider af "og". En hel sætning kan stå alene.
 - [ ] `raaber.titel`: Råberens tegn
 - [ ] `raaber.instruks`: Hvilket tegn skal sætningen slutte med? Vælg det, så Råberen kan råbe den rigtigt op.
 - [ ] `raaber.punktum`: Punktum
@@ -829,6 +837,44 @@ Stavetjekket fanger ikke rigtige ord brugt forkert (fx "landet" for "landede"), 
 - [ ] `dybet.igen.kode`: Prøv {kode} igen
 - [ ] `dybet.skjold`: Skjolde: {antal}
 - [ ] `dybet.tryk`: Så dybt nede trykker blækket: et forkert svar koster to dråber.
+- [ ] `film.side.titel`: Film i spillet
+- [ ] `film.side.intro`: Spillet har {antal} film. Hver film står her trin for trin. Knapperne starter filmen i spillet. Starter den ved en figur, så gå hen til figuren.
+- [ ] `film.side.overskrift`: Kapitel {kapitel}: {id}
+- [ ] `film.side.sted`: Sted: {sted}.
+- [ ] `film.side.start.selv`: Starter af sig selv.
+- [ ] `film.side.start.objekt`: Starter ved {figur}.
+- [ ] `film.side.tal`: Replikker: {replikker}. Sekunder med billeder alene, uden dialogen, som eleven selv styrer: 
+- [ ] `film.side.afspil`: Afspil
+- [ ] `film.side.afspil.mild`: Afspil med Mindre uhygge
+- [ ] `film.side.spiller`: hovedpersonen
+- [ ] `film.side.trin.samtidig`: Samtidig:
+- [ ] `film.side.trin.vent`: Pause ( sekunder)
+- [ ] `film.side.trin.kamera.figur`: Kameraet glider til {figur} ( sekunder)
+- [ ] `film.side.trin.kamera.figur.zoom`: Kameraet glider til {figur}, zoom {zoom} ( sekunder)
+- [ ] `film.side.trin.kamera.figur.hop`: Kameraet hopper til {figur}
+- [ ] `film.side.trin.kamera.felt.hop`: Kameraet hopper til felt {x}, {y}
+- [ ] `film.side.trin.kamera.felt`: Kameraet glider til felt {x}, {y} ( sekunder)
+- [ ] `film.side.trin.kamera.felt.zoom`: Kameraet glider til felt {x}, {y}, zoom {zoom} ( sekunder)
+- [ ] `film.side.trin.figur.frem`: {figur} toner frem
+- [ ] `film.side.trin.figur.vaek`: {figur} toner væk
+- [ ] `film.side.trin.figur.gaa`: {figur} går til felt {x}, {y}
+- [ ] `film.side.trin.figur.vend`: {figur} vender sig
+- [ ] `film.side.trin.replikker`: Replikker ({antal}): {talere}
+- [ ] `film.side.trin.bjaelker.ind`: De sorte bjælker kommer
+- [ ] `film.side.trin.bjaelker.ud`: De sorte bjælker forsvinder
+- [ ] `film.side.trin.ton.sort`: Billedet toner til sort ( sekunder)
+- [ ] `film.side.trin.ton.billede`: Billedet toner frem igen ( sekunder)
+- [ ] `film.side.trin.musik.sted`: Stedets egen musik igen
+- [ ] `film.side.trin.musik.stille`: Musikken bliver stille
+- [ ] `film.side.trin.musik.tema`: Musik: {tema}
+- [ ] `film.side.trin.stemning.moerke`: Mørke (ikke med Mindre uhygge)
+- [ ] `film.side.trin.stemning.lys`: Mørket forsvinder
+- [ ] `film.side.trin.stemning.partikler`: Partikler i luften
+- [ ] `film.side.trin.stemning.ingen.partikler`: Ingen partikler i luften
+- [ ] `film.side.trin.lyd`: Lyd: {effekt}
+- [ ] `film.side.trin.ryst`: Kameraet ryster (ikke med Mindre uhygge)
+- [ ] `film.side.trin.blink`: Et lyst glimt (ikke med Mindre uhygge)
+- [ ] `film.side.trin.saet`: Sætter valget {valg}
 
 ## Kapitel 1
 
@@ -895,8 +941,8 @@ Stavetjekket fanger ikke rigtige ord brugt forkert (fx "landet" for "landede"), 
 - [ ] `k1-klatten.1 (klatten)`: Stop! Ingen kommer forbi Klatten den Frygtelige!
 - [ ] `k1-klatten.2 (aeseloere)`: Han er ikke frygtelig. Han er bare klattet.
 - [ ] `k1-klatten.4 (aeseloere)`: Det er Og-ormen. Hver gang nogen binder sætninger sammen med "og", bliver den længere. Til sidst spærrer den hele vejen.
-- [ ] `k1-klatten.5 (aeseloere)`: Klip den over med punktummer. Og husk: Ordet efter et punktum vågner kun, hvis det får stort begyndelsesbogstav.
-- [ ] `k1-ogorm.opgavetekst`: Klip Og-ormen over på Klattens skilt.
+- [ ] `k1-klatten.5 (aeseloere)`: Klip den over, hver gang en ny sætning begynder. Så kommer punktummerne tilbage.
+- [ ] `k1-ogorm.opgavetekst`: Gå hen til Klattens skilt, og klip Og-ormen i korte sætninger.
 - [ ] `k1-klatten-flygter.1 (klatten)`: Min orm! Den var jo så flot.
 - [ ] `k1-klatten-flygter.2 (klatten)`: Det her skal jeg fortælle til ... Nej. Det må jeg ikke sige.
 - [ ] `k1-klatten-flygter.3 (fortaeller)`: Klatten løber sin vej og efterlader en lang stribe blæk på stien. Bag skiltet ligger en kappe, som han har tabt.
@@ -958,7 +1004,7 @@ Stavetjekket fanger ikke rigtige ord brugt forkert (fx "landet" for "landede"), 
 - [ ] `k2-portvagt.1 (portvagt)`: Goddag og velkommen og porten er lukket og jeg kan ikke åbne den og jeg kan ikke holde op med at snakke og det er ret trættende og nu har jeg glemt, hvad jeg ville sige.
 - [ ] `k2-portvagt.2 (aeseloere)`: Han er en og-orm på to ben. Nogen har stjålet hans punktummer.
 - [ ] `k2-portvagt.3 (portvagt)`: Kan du klippe mine sætninger over og så åbner porten sig og så kan jeg måske få vejret og ...
-- [ ] `k2-ogorm.opgavetekst`: Klip Portvagtens og-orme over, så porten åbner sig.
+- [ ] `k2-ogorm.opgavetekst`: Gå hen til porten, og klip Portvagtens og-orme i korte sætninger.
 - [ ] `k2-port-aaben.1 (portvagt)`: Åh. En pause. Tak. Jeg havde glemt, hvor rart det er at stoppe en sætning.
 - [ ] `k2-port-aaben.2 (portvagt)`: I nat forsvandt alle byens tegn. Punktummer, spørgsmålstegn og udråbstegn. Nu snakker alle i munden på hinanden.
 - [ ] `k2-port-aaben.3 (fortaeller)`: Med et tungt suk glider porten op. Bag den summer byen som en bikube.
@@ -1003,26 +1049,28 @@ Stavetjekket fanger ikke rigtige ord brugt forkert (fx "landet" for "landede"), 
 - [ ] `k2-trykkeri.4 (aeseloere)`: Du blev helt bleg. Er det typeskabet? Det giver også mig kuldegysninger.
 - [ ] `k2-trykkeri.5 (aeseloere)`: Her har de trykt byens bøger i hundrede år. Og nogen har haft travlt i nat.
 - [ ] `k2-trykkeri.6 (fortaeller)`: Over dig knirker loftet. Nogen går på taget.
-- [ ] `k2-rum.opgavetekst`: Find det, der passer i typeskabets tre huller, og find koden.
+- [ ] `k2-rum.opgavetekst`: Find de fire ting på listen. Så kan du åbne typeskabet.
 - [ ] `k2-rum.kasse1`: Under en stak krøllet papir ligger et lille, rundt stykke bly. Det er et punktum. Du lægger det i tasken.
 - [ ] `k2-rum.kasse1.ting`: Et punktum af bly
 - [ ] `k2-rum.kasse2`: Bag kassen ligger et spørgsmålstegn af bly. Det ligner en lille krog. Du lægger det i tasken.
 - [ ] `k2-rum.kasse2.ting`: Et spørgsmålstegn af bly
 - [ ] `k2-rum.presse`: I trykpressen sidder et udråbstegn i klemme. Du vrider det fri og lægger det i tasken.
 - [ ] `k2-rum.presse.ting`: Et udråbstegn af bly
-- [ ] `k2-rum.seddel`: Du glatter sedlen ud. Den er skrevet med store, klodsede bogstaver og fuld af blækklatter.
-- [ ] `k2-rum.seddel.1`: Kære chef.
+- [ ] `k2-rum.seddel`: Du glatter sedlen ud. Den er skrevet med store, klodsede bogstaver og fuld af blækklatter. Du lægger den i tasken.
+- [ ] `k2-rum.seddel.ting`: En krøllet seddel
+- [ ] `k2-rum.seddel.1`: Kære chef
 - [ ] `k2-rum.seddel.2`: Jeg har taget alle punktummerne.
-- [ ] `k2-rum.seddel.3`: Er det nok?
-- [ ] `k2-rum.seddel.4`: Skal jeg også tage spørgsmålstegnene?
-- [ ] `k2-rum.seddel.5`: Byen larmer helt vildt nu!
-- [ ] `k2-rum.seddel.6`: Jeg gemmer sækken på taget.
-- [ ] `k2-rum.seddel.7`: Hilsen K.
-- [ ] `k2-rum.laas.mangler`: Typeskabet har tre tomme huller: et rundt, et som en krog og et langt og smalt. Der mangler noget, før du kan prøve låsen.
-- [ ] `k2-rum.laas.gaade`: Du sætter de tre tegn i hullerne. Så lyser tre tal-hjul op. Under dem står der: "Punktum, spørgsmålstegn, udråbstegn. Tæl dem i det sidste brev."
+- [ ] `k2-rum.seddel.3`: De ligger i en stor sæk.
+- [ ] `k2-rum.seddel.4`: Er det nok?
+- [ ] `k2-rum.seddel.5`: Skal jeg også tage spørgsmålstegnene?
+- [ ] `k2-rum.seddel.6`: Byen larmer helt vildt nu!
+- [ ] `k2-rum.seddel.7`: Jeg gemmer sækken på taget.
+- [ ] `k2-rum.seddel.8`: Hilsen K
+- [ ] `k2-rum.laas.mangler`: Typeskabet har tre tomme huller og en lås med tre tal-hjul. Der mangler noget, før du kan prøve låsen. Led i rummet.
+- [ ] `k2-rum.laas.gaade`: Tæl tegnene i sedlen. Drej hvert hjul, til tallet passer.
 - [ ] `k2-rum.laas.aabnet`: Tal-hjulene klikker på plads. Typeskabet glider til side, og bag det står en stige op til en lem i loftet.
-- [ ] `k2-rum.laas.regel`: Tæl tegnene i Klattens seddel. Et punktum står efter en sætning, der fortæller noget. Et spørgsmålstegn står efter et spørgsmål. Et udråbstegn står efter et råb.
-- [ ] `k2-rum.laas.eksempel`: "Er det nok?" har ét spørgsmålstegn. "Hilsen K." har ét punktum.
+- [ ] `k2-rum.laas.regel`: Tæl ét slags tegn ad gangen. Et punktum står efter en sætning, der fortæller noget. Et spørgsmålstegn står efter et spørgsmål. Et udråbstegn står efter et råb.
+- [ ] `k2-rum.laas.eksempel`: "Er det nok?" slutter med et spørgsmålstegn. Det tæller som ét.
 - [ ] `k2-lem.1 (fortaeller)`: Gennem lemmen kan du høre fodtrin på tagstenene. Hurtige, små fodtrin.
 - [ ] `k2-lem.3 (aeseloere)`: Han skriver lige så dårligt, som han løber. Det hedder landede. Efter ham!
 - [ ] `k2-til-tag.opgavetekst`: Kravl op ad stigen til taget.
@@ -1066,6 +1114,7 @@ Stavetjekket fanger ikke rigtige ord brugt forkert (fx "landet" for "landede"), 
 - [ ] `objekt.blad2`: et hvidt blad
 - [ ] `objekt.blad3`: et hvidt blad
 - [ ] `objekt.hvidsti`: den lange hvide sti
+- [ ] `objekt.ufaerdige`: Den Ufærdige
 - [ ] `sted.viskestien`: Den viskede sti
 - [ ] `objekt.maal`: vejen ind i lysningen
 - [ ] `sted.viskestien.intro.1 (aeseloere)`: Hov. Stien er væk. Plankerne er visket ud.
@@ -1307,24 +1356,25 @@ Stavetjekket fanger ikke rigtige ord brugt forkert (fx "landet" for "landede"), 
 - [ ] `k5-sorter-slut.2 (fodnote)`: Men vi har et andet problem. Kartoteksskabet er låst, og bag det er lemmen til det inderste arkiv. Der skal tre små messingskilte i låsen. Jeg har mistet dem. Igen.
 - [ ] `k5-sorter-slut.3 (aeseloere)`: Så leder vi. Kig i kasserne og bunkerne.
 - [ ] `k5-sorter-slut.4 (fodnote)`: ¹ Husk i øvrigt at gemme dit spil i menuen. Din gemmekode er noget af det smukkeste, jeg har set længe. Især bindestregerne.
-- [ ] `k5-rum.opgavetekst`: Find de tre messingskilte, og find koden til kartoteksskabet.
+- [ ] `k5-rum.opgavetekst`: Find de fire ting på listen. Så kan du åbne kartoteksskabet.
 - [ ] `k5-rum.kasse1`: Mellem kartotekskortene ligger et lille messingskilt. Det er koldt og glat. Du lægger det i tasken.
-- [ ] `k5-rum.kasse1.ting`: Et messingskilt
+- [ ] `k5-rum.kasse1.ting`: Messingskiltet Jeg
 - [ ] `k5-rum.kasse2`: Under hylden, bag en sok fra en gammel roman, ligger endnu et messingskilt. Du lægger det i tasken.
-- [ ] `k5-rum.kasse2.ting`: Et messingskilt mere
+- [ ] `k5-rum.kasse2.ting`: Messingskiltet Han
 - [ ] `k5-rum.bunke`: I den nederste bog i bunken ligger et messingskilt som bogmærke. Du lægger det i tasken.
-- [ ] `k5-rum.bunke.ting`: Det tredje messingskilt
-- [ ] `k5-rum.seddel`: Det er en gammel seddel med Fru Fodnotes lille, pæne skrift.
+- [ ] `k5-rum.bunke.ting`: Messingskiltet Hun
+- [ ] `k5-rum.seddel`: Det er en gammel seddel med Fru Fodnotes lille, pæne skrift. Du lægger den i tasken.
+- [ ] `k5-rum.seddel.ting`: Fru Fodnotes gamle seddel
 - [ ] `k5-rum.seddel.1`: Jeg sorterer fodnoter hver morgen.
 - [ ] `k5-rum.seddel.2`: Han kommer altid for sent.
 - [ ] `k5-rum.seddel.3`: Jeg støver bøgerne af.
 - [ ] `k5-rum.seddel.4`: Hun har en meget lille støvekost.
 - [ ] `k5-rum.seddel.5`: Jeg kan godt lide stilhed.
 - [ ] `k5-rum.seddel.6`: Hun synes, at arkivet er for mørkt.
-- [ ] `k5-rum.laas.mangler`: Kartoteksskabet har tre små, tomme rammer i låsen. Der mangler noget, før du kan prøve koden.
-- [ ] `k5-rum.laas.gaade`: Du sætter de tre messingskilte i rammerne. Så lyser tre tal-hjul op. Under dem står der: "Jeg, han, hun. Hvor mange sætninger begynder med hvert ord i min gamle seddel?"
+- [ ] `k5-rum.laas.mangler`: Kartoteksskabet har tre små, tomme rammer i låsen. Der mangler noget, før du kan prøve låsen. Led i rummet.
+- [ ] `k5-rum.laas.gaade`: Se på det første ord i hver sætning på sedlen. Tæl, hvor mange der begynder med jeg, han og hun. Drej hvert hjul, til tallet passer.
 - [ ] `k5-rum.laas.aabnet`: Tal-hjulene klikker på plads. Kartoteksskabet glider til side, og bag det er en lem i gulvet.
-- [ ] `k5-rum.laas.regel`: Læs sedlen igen, og se på det første ord i hver sætning. En jeg-sætning fortæller om den, der skriver. En han- eller hun-sætning fortæller om en anden.
+- [ ] `k5-rum.laas.regel`: Se på det første ord i hver sætning. En jeg-sætning fortæller om den, der skriver. En han- eller hun-sætning fortæller om en anden.
 - [ ] `k5-rum.laas.eksempel`: "Jeg støver bøgerne af" begynder med jeg. "Han kommer altid for sent" begynder med han.
 - [ ] `k5-lem.1 (fodnote)`: ¹ Jeg vidste godt, at koden var 312. Jeg ville bare se, om du kunne finde den. ² Det er ikke sandt. Jeg havde glemt den.
 - [ ] `k5-lem.2 (aeseloere)`: Lemmen fører ned til det inderste arkiv. Kom.

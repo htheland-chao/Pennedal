@@ -166,11 +166,10 @@ test('kapitel 5: Fodnoternes kælder, bøgerne, kartoteksskabet, Den Tvivlende S
     await rum.getByRole('button', { name: 'Luk' }).click();
   }
   await gaaTil(page, 'kartotek');
-  await rum.getByLabel('Kode').fill('123');
-  await rum.getByRole('button', { name: 'Prøv koden' }).click();
+  await rum.getByRole('button', { name: 'Prøv låsen' }).click();
   await expect(rum.locator('.besked-fejl')).toContainText('første ord');
-  await rum.getByLabel('Kode').fill('312');
-  await rum.getByRole('button', { name: 'Prøv koden' }).click();
+  for (const [navn, tal] of [['jeg', '3'], ['han', '1'], ['hun', '2']]) await rum.getByLabel(`Antal: Sætninger med ${navn}`).fill(tal);
+  await rum.getByRole('button', { name: 'Prøv låsen' }).click();
   await rum.getByRole('button', { name: 'Videre' }).click();
   await laesDialog(page);
 

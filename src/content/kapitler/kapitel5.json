@@ -176,30 +176,32 @@
       "del": 2,
       "sted": "arkivet",
       "objekt": null,
-      "opgavetekst": "Find de tre messingskilte, og find koden til kartoteksskabet.",
+      "opgavetekst": "Find de fire ting på listen. Så kan du åbne kartoteksskabet.",
       "faerdighed": "fort.fortaeller_tid",
       "fund": [
         {
           "objekt": "kasse1",
           "ting": "skilt-jeg",
-          "tingNavn": "Et messingskilt",
+          "tingNavn": "Messingskiltet Jeg",
           "tekst": "Mellem kartotekskortene ligger et lille messingskilt. Det er koldt og glat. Du lægger det i tasken."
         },
         {
           "objekt": "kasse2",
           "ting": "skilt-han",
-          "tingNavn": "Et messingskilt mere",
+          "tingNavn": "Messingskiltet Han",
           "tekst": "Under hylden, bag en sok fra en gammel roman, ligger endnu et messingskilt. Du lægger det i tasken."
         },
         {
           "objekt": "bunke",
           "ting": "skilt-hun",
-          "tingNavn": "Det tredje messingskilt",
+          "tingNavn": "Messingskiltet Hun",
           "tekst": "I den nederste bog i bunken ligger et messingskilt som bogmærke. Du lægger det i tasken."
         },
         {
           "objekt": "seddel",
-          "tekst": "Det er en gammel seddel med Fru Fodnotes lille, pæne skrift.",
+          "ting": "seddel-fodnote",
+          "tingNavn": "Fru Fodnotes gamle seddel",
+          "tekst": "Det er en gammel seddel med Fru Fodnotes lille, pæne skrift. Du lægger den i tasken.",
           "laesning": [
             "Jeg sorterer fodnoter hver morgen.",
             "Han kommer altid for sent.",
@@ -212,11 +214,17 @@
       ],
       "laas": {
         "objekt": "kartotek",
-        "kraever": ["skilt-jeg", "skilt-han", "skilt-hun"],
-        "mangler": "Kartoteksskabet har tre små, tomme rammer i låsen. Der mangler noget, før du kan prøve koden.",
-        "gaade": "Du sætter de tre messingskilte i rammerne. Så lyser tre tal-hjul op. Under dem står der: \"Jeg, han, hun. Hvor mange sætninger begynder med hvert ord i min gamle seddel?\"",
-        "svar": ["312", "3 1 2", "3-1-2"],
-        "regel": "Læs sedlen igen, og se på det første ord i hver sætning. En jeg-sætning fortæller om den, der skriver. En han- eller hun-sætning fortæller om en anden.",
+        "kraever": ["skilt-jeg", "skilt-han", "skilt-hun", "seddel-fodnote"],
+        "mangler": "Kartoteksskabet har tre små, tomme rammer i låsen. Der mangler noget, før du kan prøve låsen. Led i rummet.",
+        "klar": "Du har fundet det hele. Gå hen til kartoteksskabet, og åbn låsen.",
+        "seddel": "seddel",
+        "gaade": "Se på det første ord i hver sætning på sedlen. Tæl, hvor mange der begynder med jeg, han og hun. Drej hvert hjul, til tallet passer.",
+        "hjul": [
+          { "navn": "Sætninger med jeg", "find": "Jeg", "svar": 3 },
+          { "navn": "Sætninger med han", "find": "Han", "svar": 1 },
+          { "navn": "Sætninger med hun", "find": "Hun", "svar": 2 }
+        ],
+        "regel": "Se på det første ord i hver sætning. En jeg-sætning fortæller om den, der skriver. En han- eller hun-sætning fortæller om en anden.",
         "eksempel": "\"Jeg støver bøgerne af\" begynder med jeg. \"Han kommer altid for sent\" begynder med han.",
         "aabnet": "Tal-hjulene klikker på plads. Kartoteksskabet glider til side, og bag det er en lem i gulvet."
       }

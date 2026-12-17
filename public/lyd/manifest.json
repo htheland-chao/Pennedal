@@ -189,13 +189,6 @@
       "lavet": "2026-11-19",
       "model": "gemini-3.8-flash-lite-tts"
     },
-    "00571c88454902": {
-      "figur": "fortaeller",
-      "tekst": "Typeskabet har tre tomme huller: et rundt, et som en krog og et langt og smalt. Der mangler noget, før du kan prøve låsen.",
-      "fil": "00571c88454902.ogg",
-      "kilde": "Kapitel 2 / k2-rum.laas.mangler",
-      "lavet": "2026-11-03"
-    },
     "0057a1d8dbc57a": {
       "figur": "fodnote",
       "tekst": "¹ Ingen har været deroppe i hundrede år. ² Jeg har heller ikke. Jeg bor nederst.",
@@ -1534,13 +1527,6 @@
       "lavet": "2026-11-19",
       "model": "gemini-3.8-flash-lite-tts"
     },
-    "02f85d226b1561": {
-      "figur": "fortaeller",
-      "tekst": "Klip Portvagtens og-orme over, så porten åbner sig.",
-      "fil": "02f85d226b1561.ogg",
-      "kilde": "Kapitel 2 / k2-ogorm.opgavetekst",
-      "lavet": "2026-11-03"
-    },
     "02f89939c146c2": {
       "figur": "fortaeller",
       "tekst": "Pennedal er et land af papir.",
@@ -1955,13 +1941,6 @@
       "lavet": "2026-11-18",
       "model": "gemini-3.8-flash-tts"
     },
-    "03bd726e4962d4": {
-      "figur": "fortaeller",
-      "tekst": "Find de tre messingskilte, og find koden til kartoteksskabet.",
-      "fil": "03bd726e4962d4.ogg",
-      "kilde": "Kapitel 5 / k5-rum.opgavetekst",
-      "lavet": "2026-11-12"
-    },
     "03d1c4d97b49a2": {
       "figur": "fortaeller",
       "tekst": "Hvilket ord rimer ikke på sko?",
@@ -2060,13 +2039,6 @@
       "kilde": "Svar / genre.gyser.tre mistænkte",
       "lavet": "2026-11-19",
       "model": "gemini-3.8-flash-tts"
-    },
-    "04017bbc66a643": {
-      "figur": "fortaeller",
-      "tekst": "Det er en gammel seddel med Fru Fodnotes lille, pæne skrift.",
-      "fil": "04017bbc66a643.ogg",
-      "kilde": "Kapitel 5 / k5-rum.seddel",
-      "lavet": "2026-11-12"
     },
     "04059905e9adb2": {
       "figur": "aeseloere",
@@ -3287,13 +3259,6 @@
       "lavet": "2026-11-19",
       "model": "gemini-3.8-flash-lite-tts"
     },
-    "065b114ccff9e8": {
-      "figur": "fortaeller",
-      "tekst": "Du sætter de tre messingskilte i rammerne. Så lyser tre tal-hjul op. Under dem står der: \"Jeg, han, hun. Hvor mange sætninger begynder med hvert ord i min gamle seddel?\"",
-      "fil": "065b114ccff9e8.ogg",
-      "kilde": "Kapitel 5 / k5-rum.laas.gaade",
-      "lavet": "2026-11-12"
-    },
     "065e45b76fb25b": {
       "figur": "aeseloere",
       "tekst": "Vi kan lede efter dem. Hvide blade med et ord på. De ligger her i lysningen.",
@@ -3740,13 +3705,6 @@
       "fil": "073d198a594df7.ogg",
       "kilde": "Beskeder / hviske.eksempel.mand",
       "lavet": "2026-11-05"
-    },
-    "0743c543b1a964": {
-      "figur": "aeseloere",
-      "tekst": "Regel: Tæl tegnene i Klattens seddel. Et punktum står efter en sætning, der fortæller noget. Et spørgsmålstegn står efter et spørgsmål. Et udråbstegn står efter et råb.",
-      "fil": "0743c543b1a964.ogg",
-      "kilde": "Kapitel 2 / k2-rum.laas.regel",
-      "lavet": "2026-11-03"
     },
     "0747fd9e246a59": {
       "figur": "aeseloere",
@@ -5299,13 +5257,6 @@
       "lavet": "2026-11-20",
       "model": "gemini-3.8-flash-lite-tts"
     },
-    "0ab1d525ba7adc": {
-      "figur": "fortaeller",
-      "tekst": "Du glatter sedlen ud. Den er skrevet med store, klodsede bogstaver og fuld af blækklatter.",
-      "fil": "0ab1d525ba7adc.ogg",
-      "kilde": "Kapitel 2 / k2-rum.seddel",
-      "lavet": "2026-11-03"
-    },
     "0ab97d0ba83e2e": {
       "figur": "klatten",
       "tekst": "Han sagde, at jeg var en dårlig tjener. At jeg aldrig bliver færdig med noget.",
@@ -5358,13 +5309,6 @@
       "fil": "0ad6ff39bbbd2c.ogg",
       "kilde": "Kapitel 3 / halvsang.start.2",
       "lavet": "2026-11-09"
-    },
-    "0ad7794f870320": {
-      "figur": "aeseloere",
-      "tekst": "Regel: Læs sedlen igen, og se på det første ord i hver sætning. En jeg-sætning fortæller om den, der skriver. En han- eller hun-sætning fortæller om en anden.",
-      "fil": "0ad7794f870320.ogg",
-      "kilde": "Kapitel 5 / k5-rum.laas.regel",
-      "lavet": "2026-11-12"
     },
     "0add01c9f202e7": {
       "figur": "aeseloere",
@@ -5577,13 +5521,6 @@
       "fil": "0b4782feffe4fe.ogg",
       "kilde": "Kapitel 7 / lupsspor.start.1",
       "lavet": "2026-11-12"
-    },
-    "0b4786fe9b3f2c": {
-      "figur": "aeseloere",
-      "tekst": "Eksempel: Klatten snublede. Hatten fløj af.",
-      "fil": "0b4786fe9b3f2c.ogg",
-      "kilde": "Beskeder / ogorm.eksempel",
-      "lavet": "2026-11-05"
     },
     "0b4a123c8cb416": {
       "figur": "fodnote",
@@ -6109,13 +6046,6 @@
       "fil": "0c446ad99290a7.ogg",
       "kilde": "Beskeder / kamp.stumming.eksempel.kold",
       "lavet": "2026-11-13"
-    },
-    "0c4bc7cbab2613": {
-      "figur": "aeseloere",
-      "tekst": "Her binder \"og\" to ting sammen i samme sætning, fx \"brød og smør\". Det \"og\" skal blive.",
-      "fil": "0c4bc7cbab2613.ogg",
-      "kilde": "Beskeder / ogorm.fejl.bliv",
-      "lavet": "2026-11-04"
     },
     "0c4f0da51d985c": {
       "figur": "aeseloere",
@@ -6904,13 +6834,6 @@
       "lavet": "2026-11-17",
       "model": "gemini-3.8-flash-tts"
     },
-    "0dc086d0a56642": {
-      "figur": "aeseloere",
-      "tekst": "Eksempel: \"Er det nok?\" har ét spørgsmålstegn. \"Hilsen K.\" har ét punktum.",
-      "fil": "0dc086d0a56642.ogg",
-      "kilde": "Kapitel 2 / k2-rum.laas.eksempel",
-      "lavet": "2026-11-03"
-    },
     "0dca1e2735d508": {
       "figur": "klatten",
       "tekst": "Jeg tager med jer. Ikke fordi I er mine venner. Den Frygtelige har bare ikke andet at lave.",
@@ -6969,13 +6892,6 @@
       "kilde": "Svar / ikkerim.ring.rund",
       "lavet": "2026-11-16",
       "model": "gemini-3.8-flash-tts"
-    },
-    "0df307982219e8": {
-      "figur": "fortaeller",
-      "tekst": "Og-ormen har spist punktummerne og sat \"og\" i stedet. Klip ormen over med saksen, der hvor én tanke slutter, og en ny begynder.",
-      "fil": "0df307982219e8.ogg",
-      "kilde": "Opgaver / ogorm.klip.instruks",
-      "lavet": "2026-11-08"
     },
     "0df3e9c38cfb0c": {
       "figur": "fortaeller",
@@ -7593,13 +7509,6 @@
       "kilde": "Beskeder / bro.fejl.placering.5.loesning",
       "lavet": "2026-11-05"
     },
-    "0f32cc49049ea1": {
-      "figur": "aeseloere",
-      "tekst": "Klip den over med punktummer. Og husk: Ordet efter et punktum vågner kun, hvis det får stort begyndelsesbogstav.",
-      "fil": "0f32cc49049ea1.ogg",
-      "kilde": "Kapitel 1 / k1-klatten.5",
-      "lavet": "2026-10-31"
-    },
     "0f394ed36a48c2": {
       "figur": "fortaeller",
       "tekst": "I den nederste bog i bunken ligger et messingskilt som bogmærke. Du lægger det i tasken.",
@@ -7759,13 +7668,6 @@
       "kilde": "Svar / genre.sf.rigtig",
       "lavet": "2026-11-19",
       "model": "gemini-3.8-flash-tts"
-    },
-    "0f93418eb0b7a6": {
-      "figur": "fortaeller",
-      "tekst": "Kære chef.",
-      "fil": "0f93418eb0b7a6.ogg",
-      "kilde": "Kapitel 2 / k2-rum.seddel.1",
-      "lavet": "2026-11-03"
     },
     "0f9a7164d87655": {
       "figur": "aeseloere",
@@ -8245,13 +8147,6 @@
       "lavet": "2026-11-18",
       "model": "gemini-3.8-flash-tts"
     },
-    "103af3e3c75355": {
-      "figur": "fortaeller",
-      "tekst": "Kartoteksskabet har tre små, tomme rammer i låsen. Der mangler noget, før du kan prøve koden.",
-      "fil": "103af3e3c75355.ogg",
-      "kilde": "Kapitel 5 / k5-rum.laas.mangler",
-      "lavet": "2026-11-12"
-    },
     "10410174121b60": {
       "figur": "aeseloere",
       "tekst": "Planke 5 står forkert. Hvad ser hovedpersonen, når den magiske verden begynder?",
@@ -8710,13 +8605,6 @@
       "fil": "1121c114d68b00.ogg",
       "kilde": "Kapitel 3 / viskestien.intro.4",
       "lavet": "2026-11-09"
-    },
-    "11224dac6e19e1": {
-      "figur": "fortaeller",
-      "tekst": "Hilsen K.",
-      "fil": "11224dac6e19e1.ogg",
-      "kilde": "Kapitel 2 / k2-rum.seddel.7",
-      "lavet": "2026-11-03"
     },
     "1122ebac14f24b": {
       "figur": "fortaeller",
@@ -9388,13 +9276,6 @@
       "lavet": "2026-11-19",
       "model": "gemini-3.8-flash-lite-tts"
     },
-    "1276f9c2b47629": {
-      "figur": "aeseloere",
-      "tekst": "Regel: Når en tanke er færdig, sætter du punktum. Den næste sætning starter med stort begyndelsesbogstav.",
-      "fil": "1276f9c2b47629.ogg",
-      "kilde": "Beskeder / regel",
-      "lavet": "2026-11-05"
-    },
     "127915caf4870c": {
       "figur": "aeseloere",
       "tekst": "komer er ikke den rigtige stavemåde. Se på reglen.",
@@ -9648,20 +9529,6 @@
       "fil": "12fb7d5e30cbfd.ogg",
       "kilde": "Kapitel 6 / k6-doer.1",
       "lavet": "2026-11-10"
-    },
-    "130160da336586": {
-      "figur": "aeseloere",
-      "tekst": "Låsen sidder fast. Koden passer ikke endnu.",
-      "fil": "130160da336586.ogg",
-      "kilde": "Beskeder / rum.forkert",
-      "lavet": "2026-11-03"
-    },
-    "1303743bdb4321": {
-      "figur": "aeseloere",
-      "tekst": "Midt i en sætning skal ordet have lille begyndelsesbogstav. Kun navne og ordet efter et punktum har stort.",
-      "fil": "1303743bdb4321.ogg",
-      "kilde": "Beskeder / ogorm.fejl.lille",
-      "lavet": "2026-11-04"
     },
     "130dcaf8dba9a5": {
       "figur": "aeseloere",
@@ -10031,13 +9898,6 @@
       "kilde": "Tasken / rimsten",
       "lavet": "2026-11-01"
     },
-    "13b4581b7b1972": {
-      "figur": "aeseloere",
-      "tekst": "Ormen er stadig for lang. Find et \"og\", der står mellem to hele sætninger, og sæt punktum dér.",
-      "fil": "13b4581b7b1972.ogg",
-      "kilde": "Beskeder / ogorm.fejl.mangler",
-      "lavet": "2026-11-04"
-    },
     "13b4c8e1189c2d": {
       "figur": "fortaeller",
       "tekst": "Råberen har en vigtig besked.",
@@ -10052,13 +9912,6 @@
       "kilde": "Svar / ekko.sky",
       "lavet": "2026-11-16",
       "model": "gemini-3.8-flash-lite-tts"
-    },
-    "13b9687ead0e1e": {
-      "figur": "fortaeller",
-      "tekst": "Find det, der passer i typeskabets tre huller, og find koden.",
-      "fil": "13b9687ead0e1e.ogg",
-      "kilde": "Kapitel 2 / k2-rum.opgavetekst",
-      "lavet": "2026-11-03"
     },
     "13bb20132c7818": {
       "figur": "fortaeller",
@@ -13289,13 +13142,6 @@
       "lavet": "2026-11-20",
       "model": "gemini-3.8-flash-lite-tts"
     },
-    "19f6fbcacac372": {
-      "figur": "fortaeller",
-      "tekst": "Du sætter de tre tegn i hullerne. Så lyser tre tal-hjul op. Under dem står der: \"Punktum, spørgsmålstegn, udråbstegn. Tæl dem i det sidste brev.\"",
-      "fil": "19f6fbcacac372.ogg",
-      "kilde": "Kapitel 2 / k2-rum.laas.gaade",
-      "lavet": "2026-11-03"
-    },
     "19fff6694c519b": {
       "figur": "fortaeller",
       "tekst": "Hvilket ord rimer på lampe?",
@@ -13363,13 +13209,6 @@
       "fil": "1a17ace0ad9077.ogg",
       "kilde": "Kapitel 2 / k2-jagt.3",
       "lavet": "2026-10-31"
-    },
-    "1a1919e6876b60": {
-      "figur": "fortaeller",
-      "tekst": "Klip Og-ormen over på Klattens skilt.",
-      "fil": "1a1919e6876b60.ogg",
-      "kilde": "Kapitel 1 / k1-ogorm.opgavetekst",
-      "lavet": "2026-11-01"
     },
     "1a1c718001992c": {
       "figur": "fortaeller",
@@ -13978,13 +13817,6 @@
       "fil": "1b57541b8b2e6b.ogg",
       "kilde": "Kapitel 4 / rimfodsaetning.start.3",
       "lavet": "2026-11-12"
-    },
-    "1b642476006d1a": {
-      "figur": "aeseloere",
-      "tekst": "Navne har altid stort begyndelsesbogstav.",
-      "fil": "1b642476006d1a.ogg",
-      "kilde": "Beskeder / ogorm.fejl.navn",
-      "lavet": "2026-11-04"
     },
     "1b677ec0877a4b": {
       "figur": "aeseloere",
@@ -14834,13 +14666,6 @@
       "kilde": "Kampsvar / stumming.hvid",
       "lavet": "2026-11-19",
       "model": "gemini-3.8-flash-tts"
-    },
-    "1d241eabe0c6dd": {
-      "figur": "aeseloere",
-      "tekst": "Efter et punktum starter en ny sætning. Den skal have stort begyndelsesbogstav.",
-      "fil": "1d241eabe0c6dd.ogg",
-      "kilde": "Beskeder / ogorm.fejl.stort",
-      "lavet": "2026-11-04"
     },
     "1d24de01141517": {
       "figur": "aeseloere",
@@ -16201,13 +16026,6 @@
       "kilde": "Minder / minde.streger.2.mild",
       "lavet": "2026-11-03"
     },
-    "1f9c0c37d8cc65": {
-      "figur": "fortaeller",
-      "tekst": "Pas på: Nogle \"og\" binder to ting sammen i samme sætning, fx \"brød og smør\". De skal blive stående.",
-      "fil": "1f9c0c37d8cc65.ogg",
-      "kilde": "Opgaver / ogorm.pas.paa",
-      "lavet": "2026-11-04"
-    },
     "1f9df81817586e": {
       "figur": "aeseloere",
       "tekst": "Ja. gris rimer på is. De lyder ens til sidst.",
@@ -16486,6 +16304,6 @@
     }
   },
   "model": "gemini-3.8-flash-tts",
-  "i_alt": 2177,
-  "mangler": 0
+  "i_alt": 2190,
+  "mangler": 39
 }

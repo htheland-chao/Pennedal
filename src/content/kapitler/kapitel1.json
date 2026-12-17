@@ -326,7 +326,7 @@
         { "taler": "aeseloere", "tekst": "Han er ikke frygtelig. Han er bare klattet.", "udtryk": "glad" },
         { "taler": "klatten", "tekst": "Jeg har skrevet en ny vejviser og den er perfekt og den er lang og den slutter aldrig og ...", "bevidstFejl": true, "udtryk": "glad" },
         { "taler": "aeseloere", "tekst": "Det er Og-ormen. Hver gang nogen binder sætninger sammen med \"og\", bliver den længere. Til sidst spærrer den hele vejen." },
-        { "taler": "aeseloere", "tekst": "Klip den over med punktummer. Og husk: Ordet efter et punktum vågner kun, hvis det får stort begyndelsesbogstav." }
+        { "taler": "aeseloere", "tekst": "Klip den over, hver gang en ny sætning begynder. Så kommer punktummerne tilbage." }
       ]
     },
     {
@@ -335,7 +335,7 @@
       "del": 2,
       "sted": "pennedal",
       "objekt": "skilt",
-      "opgavetekst": "Klip Og-ormen over på Klattens skilt.",
+      "opgavetekst": "Gå hen til Klattens skilt, og klip Og-ormen i korte sætninger.",
       "mekanik": "ogorm",
       "faerdighed": "tegn.punktum_stort",
       "antal": 3

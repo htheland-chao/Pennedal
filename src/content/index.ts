@@ -1,3 +1,4 @@
+import type { Hjul } from '../mechanics/kodelaas';
 import type { Betingelse } from '../engine/betingelse';
 import type { Handling } from '../engine/film/typer';
 import type { FejlType, KorrekturTekst } from '../mechanics/korrektur';
@@ -244,8 +245,12 @@ export type RumTrin = FaellesTrin & {
     kraever: string[];
     mangler: string;
     gaade: string;
-    /** Rigtige svar (store og små bogstaver og mellemrum tæller ikke). */
-    svar: string[];
+    /** Det, spilleren skal gøre, når alt er fundet. Står i panelet. */
+    klar: string;
+    /** Objektet med den seddel, der tælles i. Den står ved siden af låsen. */
+    seddel: string;
+    /** Tal-hjulene, i den rækkefølge de står. */
+    hjul: Hjul[];
     regel: string;
     eksempel: string;
     aabnet: string;
@@ -287,8 +292,9 @@ export type StumtOrd = {
 };
 export const stumme = stummeData as { faerdighed: string; regler: Record<'d' | 'h' | 'v', string>; ord: StumtOrd[] };
 
-export type OgTekst = { id: string; niveau: number; tekst: string };
-export const ogorm = ogormData as { faerdighed: string; tekster: OgTekst[] };
+/** alene: for hvert og{b} det stykke, der ikke kan stå alene. */
+export type OgTekst = { id: string; niveau: number; tekst: string; alene?: string[] };
+export const ogorm = ogormData as { faerdighed: string; oevelse: string; tekster: OgTekst[] };
 export const raaber = raaberData as { faerdighed: string; saetninger: { id: string; niveau: number; tekst: string; tegn: '.' | '?' | '!' }[] };
 
 export type Traek = 'problem' | 'portal' | 'verden' | 'konflikt' | 'loesning' | 'hjemkomst';

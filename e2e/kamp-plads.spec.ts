@@ -28,9 +28,11 @@ for (const { navn, width, height } of SKAERME) {
     for (const v of await vaesner.all()) {
       // Billedets ramme er større end figuren, så kun de synlige pixel tæller med.
       const daekket = await v.evaluate(async (el, kort) => {
-        const img = el as HTMLImageElement;
+        const b = el.getBoundingClientRect();
+        // En kopi: figuren skifter billede, mens den trækker vejret, og så afbryder browseren decode() på den selv.
+        const img = new Image();
+        img.src = (el as HTMLImageElement).src;
         await img.decode();
-        const b = img.getBoundingClientRect();
         const c = document.createElement('canvas');
         c.width = img.naturalWidth;
         c.height = img.naturalHeight;

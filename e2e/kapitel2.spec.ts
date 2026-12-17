@@ -72,7 +72,7 @@ test('kapitel 2: Råberens tegn, escape room, jagten over tagene og mørket', as
 
   // Escape room i trykkeriet.
   await page.goto('/?hop=k2-rum');
-  await expect(page.getByText('Din taske')).toBeVisible();
+  await expect(page.getByText('Det skal du finde')).toBeVisible();
   // Minderne fra kapitel 1 og 2 kan ses igen i tasken.
   await page.getByRole('button', { name: /^Taske/ }).click();
   const taske = page.locator('dialog.taske-vindue');
@@ -93,14 +93,24 @@ test('kapitel 2: Råberens tegn, escape room, jagten over tagene og mørket', as
     await expect(page.locator('dialog.rum-vindue')).toBeVisible({ timeout: 15_000 });
     await page.locator('dialog.rum-vindue').getByRole('button', { name: 'Luk' }).click();
   }
-  await expect(page.locator('.taske li')).toHaveCount(3);
+  await expect(page.locator('.hud .findeliste .fundet')).toHaveCount(4);
+  await expect(page.locator('.hud .naeste-tekst')).toContainText('Gå hen til typeskabet');
   await gaaTil(page, 'typeskab');
   const laas = page.locator('dialog.rum-vindue');
-  await laas.getByLabel('Kode').fill('123');
-  await laas.getByRole('button', { name: 'Prøv koden' }).click();
-  await expect(laas.locator('.besked-fejl')).toContainText('Tæl tegnene');
-  await laas.getByLabel('Kode').fill('421');
-  await laas.getByRole('button', { name: 'Prøv koden' }).click();
+  // Sedlen står ved siden af låsen, og hvert hjul siger, om det passer.
+  await expect(laas.locator('.seddel')).toContainText('De ligger i en stor sæk.');
+  await laas.getByLabel('Antal: Punktummer').fill('3');
+  await laas.getByRole('button', { name: 'Prøv låsen' }).click();
+  await expect(laas.locator('.tal-hjul.passer')).toHaveCount(1);
+  await expect(laas.locator('.tal-hjul.passer-ikke')).toHaveCount(2);
+  await laas.getByRole('button', { name: 'Én mere: Spørgsmålstegn' }).click();
+  await laas.getByRole('button', { name: 'Prøv låsen' }).click();
+  await laas.getByRole('button', { name: 'Vis mig, hvad jeg skal tælle' }).click();
+  await expect(laas.locator('.seddel mark')).toHaveCount(3);
+  await page.screenshot({ path: `${BILLEDER}/k2-02-laas.png` });
+  await laas.getByRole('button', { name: 'Én mere: Spørgsmålstegn' }).click();
+  await laas.getByRole('button', { name: 'Én mere: Udråbstegn' }).click();
+  await laas.getByRole('button', { name: 'Prøv låsen' }).click();
   await page.screenshot({ path: `${BILLEDER}/k2-02-rum.png` });
   await laas.getByRole('button', { name: 'Videre' }).click();
   await laesDialog(page);

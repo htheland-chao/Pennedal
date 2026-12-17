@@ -3,6 +3,7 @@ import { avatarnavn, hentKapitel, kapitler, t, type RumTrin, type Trin, type Val
 import { opfyldt } from '../engine/betingelse';
 import type { GemtSpil, Indstillinger } from '../data/gem';
 import { afslutTrin, aktueltSted, aktueltTrin, kapitelSlut } from '../engine/kapitel';
+import { rumTing } from '../components/rum/Findeliste';
 import { minderFor, nyeTing, taskeFor, type TingId } from '../engine/taske';
 import { medSkaar } from '../engine/frivillig';
 import { KampVindue } from '../components/KampVindue';
@@ -344,7 +345,7 @@ export function Verden({ spil, opdater, indstillinger, andetVindueAabent, onMenu
         naer={naer}
         objektNavn={objektNavn}
         aktivtNavn={aktivtNavn}
-        rumTing={taske.map((k) => spil.valg[`taske.${k}`])}
+        rumTing={rum ? rumTing(rum, taske) : []}
         antalTing={tingITasken.length + taske.length}
         taskeKnap={taskeKnap}
         taskePuls={taskePuls}
@@ -373,6 +374,7 @@ export function Verden({ spil, opdater, indstillinger, andetVindueAabent, onMenu
           rum={rum}
           visning={rumVindue}
           sted={sted}
+          taske={taske}
           onSvar={(r, f) => onSvar(rum.faerdighed, r, f)}
           onAaben={rumAabnet}
           onLuk={() => setRumVindue(null)}

@@ -484,7 +484,7 @@
       "del": 1,
       "sted": "byporten",
       "objekt": "port",
-      "opgavetekst": "Klip Portvagtens og-orme over, så porten åbner sig.",
+      "opgavetekst": "Gå hen til porten, og klip Portvagtens og-orme i korte sætninger.",
       "mekanik": "ogorm",
       "faerdighed": "tegn.punktum_stort",
       "antal": 3
@@ -737,7 +737,7 @@
       "del": 3,
       "sted": "trykkeriet",
       "objekt": null,
-      "opgavetekst": "Find det, der passer i typeskabets tre huller, og find koden.",
+      "opgavetekst": "Find de fire ting på listen. Så kan du åbne typeskabet.",
       "faerdighed": "laes.praecision",
       "fund": [
         {
@@ -760,15 +760,18 @@
         },
         {
           "objekt": "seddel",
-          "tekst": "Du glatter sedlen ud. Den er skrevet med store, klodsede bogstaver og fuld af blækklatter.",
+          "ting": "seddel-k",
+          "tingNavn": "En krøllet seddel",
+          "tekst": "Du glatter sedlen ud. Den er skrevet med store, klodsede bogstaver og fuld af blækklatter. Du lægger den i tasken.",
           "laesning": [
-            "Kære chef.",
+            "Kære chef",
             "Jeg har taget alle punktummerne.",
+            "De ligger i en stor sæk.",
             "Er det nok?",
             "Skal jeg også tage spørgsmålstegnene?",
             "Byen larmer helt vildt nu!",
             "Jeg gemmer sækken på taget.",
-            "Hilsen K."
+            "Hilsen K"
           ]
         }
       ],
@@ -777,17 +780,20 @@
         "kraever": [
           "punktum",
           "spoergsmaalstegn",
-          "udraabstegn"
+          "udraabstegn",
+          "seddel-k"
         ],
-        "mangler": "Typeskabet har tre tomme huller: et rundt, et som en krog og et langt og smalt. Der mangler noget, før du kan prøve låsen.",
-        "gaade": "Du sætter de tre tegn i hullerne. Så lyser tre tal-hjul op. Under dem står der: \"Punktum, spørgsmålstegn, udråbstegn. Tæl dem i det sidste brev.\"",
-        "svar": [
-          "421",
-          "4 2 1",
-          "4-2-1"
+        "mangler": "Typeskabet har tre tomme huller og en lås med tre tal-hjul. Der mangler noget, før du kan prøve låsen. Led i rummet.",
+        "klar": "Du har fundet det hele. Gå hen til typeskabet, og åbn låsen.",
+        "seddel": "seddel",
+        "gaade": "Tæl tegnene i sedlen. Drej hvert hjul, til tallet passer.",
+        "hjul": [
+          { "navn": "Punktummer", "find": ".", "svar": 3 },
+          { "navn": "Spørgsmålstegn", "find": "?", "svar": 2 },
+          { "navn": "Udråbstegn", "find": "!", "svar": 1 }
         ],
-        "regel": "Tæl tegnene i Klattens seddel. Et punktum står efter en sætning, der fortæller noget. Et spørgsmålstegn står efter et spørgsmål. Et udråbstegn står efter et råb.",
-        "eksempel": "\"Er det nok?\" har ét spørgsmålstegn. \"Hilsen K.\" har ét punktum.",
+        "regel": "Tæl ét slags tegn ad gangen. Et punktum står efter en sætning, der fortæller noget. Et spørgsmålstegn står efter et spørgsmål. Et udråbstegn står efter et råb.",
+        "eksempel": "\"Er det nok?\" slutter med et spørgsmålstegn. Det tæller som ét.",
         "aabnet": "Tal-hjulene klikker på plads. Typeskabet glider til side, og bag det står en stige op til en lem i loftet."
       }
     },
