@@ -128,6 +128,14 @@
       "lavet": "2026-11-18",
       "model": "gemini-3.8-flash-lite-tts"
     },
+    "00439b2a35960c": {
+      "figur": "fortaeller",
+      "tekst": "Tæl tegnene i sedlen. Drej hvert hjul, til tallet passer.",
+      "fil": "00439b2a35960c.ogg",
+      "kilde": "Kapitel 2 / k2-rum.laas.gaade",
+      "lavet": "2026-12-17",
+      "model": "gemini-3.8-flash-tts"
+    },
     "0045e0974c1f2f": {
       "figur": "blaekling",
       "tekst": "Lad være med at kigge så meget på mig. Jeg er lavet af ord med bogstaver, man ikke kan høre. Find det stumme bogstav, så bliver jeg stille.",
@@ -315,6 +323,14 @@
       "fil": "00a972eec620aa.ogg",
       "kilde": "Kapitel 5 / k5-sorter.opgavetekst",
       "lavet": "2026-11-12"
+    },
+    "00ac4ad7a8c9c7": {
+      "figur": "aeseloere",
+      "tekst": "Se på stykket: \"Koldt i skoven.\" Det kan ikke stå alene. Lim ormen sammen dér.",
+      "fil": "00ac4ad7a8c9c7.ogg",
+      "kilde": "Og-ormen / og-4b.alene",
+      "lavet": "2026-12-17",
+      "model": "gemini-3.8-flash-tts"
     },
     "00aec53d034f9a": {
       "figur": "aeseloere",
@@ -869,6 +885,14 @@
       "lavet": "2026-11-27",
       "model": "gemini-3.8-flash-tts"
     },
+    "01d701a6e861bb": {
+      "figur": "fortaeller",
+      "tekst": "Lav den lange sætning om til korte sætninger.",
+      "fil": "01d701a6e861bb.ogg",
+      "kilde": "Opgaver / ogorm.klip.instruks",
+      "lavet": "2026-12-17",
+      "model": "gemini-3.8-flash-tts"
+    },
     "01d83d4d1a7cfd": {
       "figur": "aeseloere",
       "tekst": "kat rimer faktisk på nat. Sig dem højt. De lyder ens til sidst.",
@@ -1084,6 +1108,14 @@
       "fil": "02224d96add638.ogg",
       "kilde": "Synonymer / fjende",
       "lavet": "2026-11-04"
+    },
+    "0222da1d5964c1": {
+      "figur": "fortaeller",
+      "tekst": "Tryk på det \"og\", der lyser.",
+      "fil": "0222da1d5964c1.ogg",
+      "kilde": "Opgaver / ogorm.oev.foer.2",
+      "lavet": "2026-12-17",
+      "model": "gemini-3.8-flash-tts"
     },
     "0224e84c376a8d": {
       "figur": "fortaeller",
@@ -1549,6 +1581,14 @@
       "lavet": "2026-11-16",
       "model": "gemini-3.8-flash-tts"
     },
+    "0305eeb95fe3d4": {
+      "figur": "fortaeller",
+      "tekst": "Vi gik ned ad stien og blade og kviste knasede under vores fødder",
+      "fil": "0305eeb95fe3d4.ogg",
+      "kilde": "Og-ormen / og-2a.0-1",
+      "lavet": "2026-12-17",
+      "model": "gemini-3.8-flash-tts"
+    },
     "0309fcdcef489b": {
       "figur": "fortaeller",
       "tekst": "På den sidste side står der: Skyggen ledte efter et sted at høre til. Og så ...",
@@ -1654,6 +1694,14 @@
       "kilde": "Og-ormen / og-4b.3-3",
       "lavet": "2026-11-20",
       "model": "gemini-3.8-flash-lite-tts"
+    },
+    "033b5c5efc4408": {
+      "figur": "aeseloere",
+      "tekst": "Se på stykket: \"Floden.\" Det kan ikke stå alene. Lim ormen sammen dér.",
+      "fil": "033b5c5efc4408.ogg",
+      "kilde": "Og-ormen / og-1a.alene",
+      "lavet": "2026-12-17",
+      "model": "gemini-3.8-flash-tts"
     },
     "033ebb5f5825f4": {
       "figur": "raaber",
@@ -2024,6 +2072,14 @@
       "lavet": "2026-11-19",
       "model": "gemini-3.8-flash-tts"
     },
+    "0403f37f3e272c": {
+      "figur": "aeseloere",
+      "tekst": "Se på stykket: \"Gik hjem.\" Det kan ikke stå alene. Lim ormen sammen dér.",
+      "fil": "0403f37f3e272c.ogg",
+      "kilde": "Og-ormen / og-5a.alene",
+      "lavet": "2026-12-17",
+      "model": "gemini-3.8-flash-tts"
+    },
     "04059905e9adb2": {
       "figur": "aeseloere",
       "tekst": "Ja. Der skal stå strand. Du kan ikke høre d, men det skal med.",
@@ -2067,6 +2123,14 @@
       "fil": "0420f7aa5553ba.ogg",
       "kilde": "Kapitel 4 / rimfodsaetning.efter.1",
       "lavet": "2026-11-12"
+    },
+    "04247e3daad3ec": {
+      "figur": "aeseloere",
+      "tekst": "Se på stykket: \"Væggen.\" Det kan ikke stå alene. Lim ormen sammen dér.",
+      "fil": "04247e3daad3ec.ogg",
+      "kilde": "Og-ormen / og-1b.alene",
+      "lavet": "2026-12-17",
+      "model": "gemini-3.8-flash-tts"
     },
     "0427c6a58fb947": {
       "figur": "aeseloere",
@@ -2129,6 +2193,14 @@
       "fil": "043eb005adaeff.ogg",
       "kilde": "Kapitel 4 / k4-moerke.4",
       "lavet": "2026-11-09"
+    },
+    "04401fdd5a07d6": {
+      "figur": "aeseloere",
+      "tekst": "Regel: Tæl ét slags tegn ad gangen. Et punktum står efter en sætning, der fortæller noget. Et spørgsmålstegn står efter et spørgsmål. Et udråbstegn står efter et råb.",
+      "fil": "04401fdd5a07d6.ogg",
+      "kilde": "Kapitel 2 / k2-rum.laas.regel",
+      "lavet": "2026-12-17",
+      "model": "gemini-3.8-flash-tts"
     },
     "0441477db146b9": {
       "figur": "aeseloere",
@@ -2630,6 +2702,14 @@
       "kilde": "Kapitel 6 / k6-doer.5",
       "lavet": "2026-11-10"
     },
+    "05242a11d81cf6": {
+      "figur": "fortaeller",
+      "tekst": "Kartoteksskabet har tre små, tomme rammer i låsen. Der mangler noget, før du kan prøve låsen. Led i rummet.",
+      "fil": "05242a11d81cf6.ogg",
+      "kilde": "Kapitel 5 / k5-rum.laas.mangler",
+      "lavet": "2026-12-17",
+      "model": "gemini-3.8-flash-tts"
+    },
     "0525c2c39efcfc": {
       "figur": "aeseloere",
       "tekst": "lommer rimer faktisk på sommer. Sig dem højt. De lyder ens til sidst.",
@@ -3113,6 +3193,14 @@
       "kilde": "Beskeder / bro.fejl.placering.3.portal",
       "lavet": "2026-11-05"
     },
+    "0613161e8f927e": {
+      "figur": "fortaeller",
+      "tekst": "hatten fløj af hans hoved og den landede i mudder og vand.",
+      "fil": "0613161e8f927e.ogg",
+      "kilde": "Og-ormen / og-2b.1-2",
+      "lavet": "2026-12-17",
+      "model": "gemini-3.8-flash-tts"
+    },
     "06193382ffab45": {
       "figur": "fortaeller",
       "tekst": "Ingen havde set brevet, før det lå på bordet foran hende.",
@@ -3128,6 +3216,14 @@
       "kilde": "Halvsætninger / s04",
       "lavet": "2026-11-14",
       "model": "gemini-3.8-flash-lite-tts"
+    },
+    "062008716172cc": {
+      "figur": "fortaeller",
+      "tekst": "Klatten drypper blæk på gulvet og væggen og hans sko er helt sorte.",
+      "fil": "062008716172cc.ogg",
+      "kilde": "Og-ormen / og-1b.0-1",
+      "lavet": "2026-12-17",
+      "model": "gemini-3.8-flash-tts"
     },
     "06211d658911c9": {
       "figur": "holm",
@@ -3228,6 +3324,14 @@
       "lavet": "2026-11-19",
       "model": "gemini-3.8-flash-lite-tts"
     },
+    "06529c0608dfe8": {
+      "figur": "fortaeller",
+      "tekst": "Æseløre fløj op i træet og han kiggede ud over skoven og floden.",
+      "fil": "06529c0608dfe8.ogg",
+      "kilde": "Og-ormen / og-1a.0-1",
+      "lavet": "2026-12-17",
+      "model": "gemini-3.8-flash-tts"
+    },
     "065433f4b78e4f": {
       "figur": "raaber",
       "tekst": "Jeg ved godt, hvem der tog dem.",
@@ -3281,6 +3385,14 @@
       "kilde": "Svar / genre.krimi.en skygge bag gardinet",
       "lavet": "2026-11-18",
       "model": "gemini-3.8-flash-lite-tts"
+    },
+    "067892d56ae1f2": {
+      "figur": "fortaeller",
+      "tekst": "Du har fundet det hele. Gå hen til kartoteksskabet, og åbn låsen.",
+      "fil": "067892d56ae1f2.ogg",
+      "kilde": "Kapitel 5 / k5-rum.laas.klar",
+      "lavet": "2026-12-17",
+      "model": "gemini-3.8-flash-tts"
     },
     "067ae06a23edc7": {
       "figur": "fortaeller",
@@ -3538,6 +3650,14 @@
       "kilde": "Svar / korrektur.k15.trappen",
       "lavet": "2026-11-18",
       "model": "gemini-3.8-flash-lite-tts"
+    },
+    "06f1075045637b": {
+      "figur": "aeseloere",
+      "tekst": "Se på stykket: \"Klart.\" Det kan ikke stå alene. Lim ormen sammen dér.",
+      "fil": "06f1075045637b.ogg",
+      "kilde": "Og-ormen / og-5c.alene",
+      "lavet": "2026-12-17",
+      "model": "gemini-3.8-flash-tts"
     },
     "06f2ccc235136c": {
       "figur": "aeseloere",
@@ -4082,6 +4202,14 @@
       "lavet": "2026-11-17",
       "model": "gemini-3.8-flash-tts"
     },
+    "07f45988a3ffa2": {
+      "figur": "fortaeller",
+      "tekst": "Klip! Nu er der to sætninger. Punktummet og det store bogstav kom af sig selv.",
+      "fil": "07f45988a3ffa2.ogg",
+      "kilde": "Opgaver / ogorm.oev.efter.1",
+      "lavet": "2026-12-17",
+      "model": "gemini-3.8-flash-tts"
+    },
     "07f526cf8ee496": {
       "figur": "vims",
       "tekst": "Hvis du vil have hjælp, kan jeg viske en forkert mulighed ud. Bare spørg. Undskyld.",
@@ -4103,6 +4231,14 @@
       "fil": "07f7f0a4c0b4df.ogg",
       "kilde": "Svar / rim.top.kop",
       "lavet": "2026-11-17",
+      "model": "gemini-3.8-flash-tts"
+    },
+    "07fda0ab309a66": {
+      "figur": "fortaeller",
+      "tekst": "Tryk på \"Tjek ormen\", når du er færdig.",
+      "fil": "07fda0ab309a66.ogg",
+      "kilde": "Opgaver / ogorm.trin.3",
+      "lavet": "2026-12-17",
       "model": "gemini-3.8-flash-tts"
     },
     "080793ee908001": {
@@ -4143,6 +4279,14 @@
       "kilde": "Svar / fortsaet.f01.rigtig",
       "lavet": "2026-11-17",
       "model": "gemini-3.8-flash-lite-tts"
+    },
+    "0817f483f9fc17": {
+      "figur": "fortaeller",
+      "tekst": "Skuffen hviskede og knirkede",
+      "fil": "0817f483f9fc17.ogg",
+      "kilde": "Og-ormen / og-1c.0-0",
+      "lavet": "2026-12-17",
+      "model": "gemini-3.8-flash-tts"
     },
     "081ab082bc95c0": {
       "figur": "aeseloere",
@@ -4224,6 +4368,14 @@
       "fil": "0859b035bf554b.ogg",
       "kilde": "Kapitel 1 / k1-logbog.saetninger",
       "lavet": "2026-11-17",
+      "model": "gemini-3.8-flash-tts"
+    },
+    "085e5b4db81bf4": {
+      "figur": "aeseloere",
+      "tekst": "Klip den over, hver gang en ny sætning begynder. Så kommer punktummerne tilbage.",
+      "fil": "085e5b4db81bf4.ogg",
+      "kilde": "Kapitel 1 / k1-klatten.5",
+      "lavet": "2026-12-17",
       "model": "gemini-3.8-flash-tts"
     },
     "085ff4c5160ec7": {
@@ -4393,6 +4545,14 @@
       "lavet": "2026-11-16",
       "model": "gemini-3.8-flash-lite-tts"
     },
+    "08d540fcbc74fa": {
+      "figur": "fortaeller",
+      "tekst": "Vi gik ned ad stien og blade og kviste knasede under vores fødder og en ugle tudede i mørket.",
+      "fil": "08d540fcbc74fa.ogg",
+      "kilde": "Og-ormen / og-2a.0-2",
+      "lavet": "2026-12-17",
+      "model": "gemini-3.8-flash-tts"
+    },
     "08da0fe9f04f11": {
       "figur": "aeseloere",
       "tekst": "Ja. sten rimer ikke på sol. Slutningen lyder anderledes.",
@@ -4407,6 +4567,14 @@
       "fil": "08dfa5c3ab0ebf.ogg",
       "kilde": "Svar / ikkerim.sky.skib",
       "lavet": "2026-11-17",
+      "model": "gemini-3.8-flash-tts"
+    },
+    "08eef04a928f07": {
+      "figur": "fortaeller",
+      "tekst": "De ligger i en stor sæk.",
+      "fil": "08eef04a928f07.ogg",
+      "kilde": "Kapitel 2 / k2-rum.seddel.3",
+      "lavet": "2026-12-17",
       "model": "gemini-3.8-flash-tts"
     },
     "08f04894dec4d2": {
@@ -4633,6 +4801,14 @@
       "fil": "0972f940ab450f.ogg",
       "kilde": "Kapitel 3 / k3-moerke.3",
       "lavet": "2026-11-01"
+    },
+    "097418996b4a12": {
+      "figur": "aeseloere",
+      "tekst": "Se på stykket: \"Spiste.\" Det kan ikke stå alene. Lim ormen sammen dér.",
+      "fil": "097418996b4a12.ogg",
+      "kilde": "Og-ormen / og-4a.alene",
+      "lavet": "2026-12-17",
+      "model": "gemini-3.8-flash-tts"
     },
     "0974887e19f997": {
       "figur": "aeseloere",
@@ -4942,6 +5118,14 @@
       "kilde": "Titelkort / kapitel 4",
       "lavet": "2026-11-13"
     },
+    "0a078a3d14d993": {
+      "figur": "aeseloere",
+      "tekst": "Se på stykket: \"Vand.\" Det kan ikke stå alene. Lim ormen sammen dér.",
+      "fil": "0a078a3d14d993.ogg",
+      "kilde": "Og-ormen / og-2b.alene",
+      "lavet": "2026-12-17",
+      "model": "gemini-3.8-flash-tts"
+    },
     "0a0ae21bd6ba58": {
       "figur": "fortaeller",
       "tekst": "Stemmen holder op midt i sætningen. Stilheden bagefter er værre end ordene.",
@@ -5031,6 +5215,14 @@
       "kilde": "Svar / rim.hus.hul",
       "lavet": "2026-11-15",
       "model": "gemini-3.8-flash-lite-tts"
+    },
+    "0a462a24db8ff4": {
+      "figur": "aeseloere",
+      "tekst": "Se på stykket: \"Et viskelæder.\" Det kan ikke stå alene. Lim ormen sammen dér.",
+      "fil": "0a462a24db8ff4.ogg",
+      "kilde": "Og-ormen / og-2d.alene",
+      "lavet": "2026-12-17",
+      "model": "gemini-3.8-flash-tts"
     },
     "0a53d7ceb0da59": {
       "figur": "aeseloere",
@@ -5504,6 +5696,14 @@
       "kilde": "Svar / rim.sang.sæk",
       "lavet": "2026-11-16",
       "model": "gemini-3.8-flash-lite-tts"
+    },
+    "0b4da33a2e2686": {
+      "figur": "fortaeller",
+      "tekst": "Klatten drypper blæk på gulvet og væggen",
+      "fil": "0b4da33a2e2686.ogg",
+      "kilde": "Og-ormen / og-1b.0-0",
+      "lavet": "2026-12-17",
+      "model": "gemini-3.8-flash-tts"
     },
     "0b4e14dc6706b2": {
       "figur": "fortaeller",
@@ -6000,6 +6200,14 @@
       "lavet": "2026-11-18",
       "model": "gemini-3.8-flash-tts"
     },
+    "0c40981c4860d1": {
+      "figur": "fortaeller",
+      "tekst": "Det andet \"og\" skal blive. Det binder kun brød og smør sammen, og \"smør\" er ikke en hel sætning.",
+      "fil": "0c40981c4860d1.ogg",
+      "kilde": "Opgaver / ogorm.oev.efter.2",
+      "lavet": "2026-12-17",
+      "model": "gemini-3.8-flash-tts"
+    },
     "0c446ad99290a7": {
       "figur": "aeseloere",
       "tekst": "Eksempel: Andre ord med samme slags stumme bogstav: mand, hund, land.",
@@ -6203,6 +6411,14 @@
       "kilde": "Kapitel 2 / k2-opslag.k2-opslag-1",
       "lavet": "2026-11-03"
     },
+    "0c8f441299a082": {
+      "figur": "aeseloere",
+      "tekst": "Se på stykket: \"Pen.\" Det kan ikke stå alene. Lim ormen sammen dér.",
+      "fil": "0c8f441299a082.ogg",
+      "kilde": "Og-ormen / og-5b.alene",
+      "lavet": "2026-12-17",
+      "model": "gemini-3.8-flash-tts"
+    },
     "0c915d23778b68": {
       "figur": "aeseloere",
       "tekst": "Og nej, jeg kan ikke bare flyve dig over. Jeg er lavet af papir. Har du nogensinde set papir bære et menneske?",
@@ -6313,6 +6529,14 @@
       "kilde": "Kapitel 7 / k7-grumsen.4",
       "lavet": "2026-11-10"
     },
+    "0cbeec1cb9d080": {
+      "figur": "fortaeller",
+      "tekst": "han kiggede ud over skoven og floden.",
+      "fil": "0cbeec1cb9d080.ogg",
+      "kilde": "Og-ormen / og-1a.1-1",
+      "lavet": "2026-12-17",
+      "model": "gemini-3.8-flash-tts"
+    },
     "0cc0f6852b165d": {
       "figur": "rimfod",
       "tekst": "Ekkoet i kløften har stjålet min ro. Det råber forkerte rim, både én gang og to.",
@@ -6327,6 +6551,14 @@
       "kilde": "Svar / ikkerim.sang.lang",
       "lavet": "2026-11-16",
       "model": "gemini-3.8-flash-lite-tts"
+    },
+    "0cccc233bd79a6": {
+      "figur": "aeseloere",
+      "tekst": "Eksempel: \"Klatten snublede og hatten fløj af\" bliver til: \"Klatten snublede. Hatten fløj af.\"",
+      "fil": "0cccc233bd79a6.ogg",
+      "kilde": "Beskeder / ogorm.eksempel",
+      "lavet": "2026-12-17",
+      "model": "gemini-3.8-flash-tts"
     },
     "0cd2f75ee80902": {
       "figur": "aeseloere",
@@ -6778,6 +7010,14 @@
       "lavet": "2026-11-17",
       "model": "gemini-3.8-flash-tts"
     },
+    "0dc363a6de0d58": {
+      "figur": "fortaeller",
+      "tekst": "blade og kviste knasede under vores fødder og en ugle tudede i mørket.",
+      "fil": "0dc363a6de0d58.ogg",
+      "kilde": "Og-ormen / og-2a.1-2",
+      "lavet": "2026-12-17",
+      "model": "gemini-3.8-flash-tts"
+    },
     "0dca1e2735d508": {
       "figur": "klatten",
       "tekst": "Jeg tager med jer. Ikke fordi I er mine venner. Den Frygtelige har bare ikke andet at lave.",
@@ -6942,6 +7182,14 @@
       "fil": "0e1eb5f9bf24bd.ogg",
       "kilde": "Kampsvar / stumming.held.spoergsmaal",
       "lavet": "2026-11-19",
+      "model": "gemini-3.8-flash-tts"
+    },
+    "0e35b48e612aee": {
+      "figur": "fortaeller",
+      "tekst": "Læs stykkerne. Kan hvert stykke stå alene? Hvis ikke, så tryk på \"Lim\".",
+      "fil": "0e35b48e612aee.ogg",
+      "kilde": "Opgaver / ogorm.trin.2",
+      "lavet": "2026-12-17",
       "model": "gemini-3.8-flash-tts"
     },
     "0e3c30cb6791d9": {
@@ -7382,6 +7630,14 @@
       "fil": "0f10f914aaef66.ogg",
       "kilde": "Klattens tekster / k02.1",
       "lavet": "2026-11-14",
+      "model": "gemini-3.8-flash-tts"
+    },
+    "0f12775cb62e3b": {
+      "figur": "fortaeller",
+      "tekst": "Læs ormen. Tryk på et \"og\", hvor en ny sætning begynder. Så klipper saksen.",
+      "fil": "0f12775cb62e3b.ogg",
+      "kilde": "Opgaver / ogorm.trin.1",
+      "lavet": "2026-12-17",
       "model": "gemini-3.8-flash-tts"
     },
     "0f12c8e1417924": {
@@ -9007,6 +9263,14 @@
       "kilde": "Kapitel 8 / k8-halvsaetning.opgavetekst",
       "lavet": "2026-11-12"
     },
+    "11fbfa2fd4dd48": {
+      "figur": "fortaeller",
+      "tekst": "Se på det første ord i hver sætning på sedlen. Tæl, hvor mange der begynder med jeg, han og hun. Drej hvert hjul, til tallet passer.",
+      "fil": "11fbfa2fd4dd48.ogg",
+      "kilde": "Kapitel 5 / k5-rum.laas.gaade",
+      "lavet": "2026-12-17",
+      "model": "gemini-3.8-flash-tts"
+    },
     "11ffa6a9b86580": {
       "figur": "ord",
       "tekst": "sand",
@@ -9076,12 +9340,28 @@
       "lavet": "2026-11-18",
       "model": "gemini-3.8-flash-tts"
     },
+    "121c9708d4701f": {
+      "figur": "aeseloere",
+      "tekst": "Se på stykket: \"Knirkede.\" Det kan ikke stå alene. Lim ormen sammen dér.",
+      "fil": "121c9708d4701f.ogg",
+      "kilde": "Og-ormen / og-1c.alene",
+      "lavet": "2026-12-17",
+      "model": "gemini-3.8-flash-tts"
+    },
     "121f098738da98": {
       "figur": "klatten",
       "tekst": "Fint. Jeg gider heller ikke jeres hjælp.",
       "fil": "121f098738da98.ogg",
       "kilde": "Kapitel 3 / k3-klatten.valg2.2",
       "lavet": "2026-11-01"
+    },
+    "1226321e6adee4": {
+      "figur": "aeseloere",
+      "tekst": "Se på stykket: \"Æseløre.\" Det kan ikke stå alene. Lim ormen sammen dér.",
+      "fil": "1226321e6adee4.ogg",
+      "kilde": "Og-ormen / og-3a.alene",
+      "lavet": "2026-12-17",
+      "model": "gemini-3.8-flash-tts"
     },
     "1228cf9f88dca3": {
       "figur": "aeseloere",
@@ -9458,6 +9738,14 @@
       "kilde": "Kapitel 6 / k6-doer.1",
       "lavet": "2026-11-10"
     },
+    "12ff4368872996": {
+      "figur": "aeseloere",
+      "tekst": "Se på stykket: \"Blade.\" Det kan ikke stå alene. Lim ormen sammen dér.",
+      "fil": "12ff4368872996.ogg",
+      "kilde": "Og-ormen / og-2a.alene",
+      "lavet": "2026-12-17",
+      "model": "gemini-3.8-flash-tts"
+    },
     "130dcaf8dba9a5": {
       "figur": "aeseloere",
       "tekst": "spisede er ikke den rigtige stavemåde. Læs reglen, og prøv igen.",
@@ -9576,6 +9864,14 @@
       "fil": "134badf042fc69.ogg",
       "kilde": "Kampsvar / stumming.land",
       "lavet": "2026-11-19",
+      "model": "gemini-3.8-flash-tts"
+    },
+    "135af532a85018": {
+      "figur": "aeseloere",
+      "tekst": "Et af stykkerne er stadig for langt. Det lyser. Læs det igen, og find det sted, hvor en ny sætning begynder.",
+      "fil": "135af532a85018.ogg",
+      "kilde": "Beskeder / ogorm.fejl.mangler",
+      "lavet": "2026-12-17",
       "model": "gemini-3.8-flash-tts"
     },
     "135c0c66aed21d": {
@@ -9994,6 +10290,14 @@
       "kilde": "Minder / minde.godnat.4",
       "lavet": "2026-11-13"
     },
+    "13dfcfb9f3b38f": {
+      "figur": "fortaeller",
+      "tekst": "den landede i mudder og vand.",
+      "fil": "13dfcfb9f3b38f.ogg",
+      "kilde": "Og-ormen / og-2b.2-2",
+      "lavet": "2026-12-17",
+      "model": "gemini-3.8-flash-tts"
+    },
     "13e00ea15847a9": {
       "figur": "fortaeller",
       "tekst": "I nat drømte jeg, at chefen kom tilbage.",
@@ -10210,6 +10514,22 @@
       "fil": "14487bfdc0584e.ogg",
       "kilde": "Kapitel 5 / k5-tvivl-moede.1",
       "lavet": "2026-11-09"
+    },
+    "144e1f9cd4347c": {
+      "figur": "fortaeller",
+      "tekst": "Og-ormen har spist punktummet og sat \"og\" i stedet. Derfor er sætningen alt for lang.",
+      "fil": "144e1f9cd4347c.ogg",
+      "kilde": "Opgaver / ogorm.oev.foer.1",
+      "lavet": "2026-12-17",
+      "model": "gemini-3.8-flash-tts"
+    },
+    "1453eb5530d2c1": {
+      "figur": "aeseloere",
+      "tekst": "Regel: Se på det første ord i hver sætning. En jeg-sætning fortæller om den, der skriver. En han- eller hun-sætning fortæller om en anden.",
+      "fil": "1453eb5530d2c1.ogg",
+      "kilde": "Kapitel 5 / k5-rum.laas.regel",
+      "lavet": "2026-12-17",
+      "model": "gemini-3.8-flash-tts"
     },
     "14554f3772805f": {
       "figur": "aeseloere",
@@ -10677,6 +10997,14 @@
       "kilde": "Stumme bogstaver / kold",
       "lavet": "2026-10-31"
     },
+    "156aba7cbc5d24": {
+      "figur": "fortaeller",
+      "tekst": "Det blev mørkt og koldt i skoven",
+      "fil": "156aba7cbc5d24.ogg",
+      "kilde": "Og-ormen / og-4b.0-0",
+      "lavet": "2026-12-17",
+      "model": "gemini-3.8-flash-tts"
+    },
     "156b7b9d5d3290": {
       "figur": "aeseloere",
       "tekst": "Regel: Efter l kan v være stumt. Du kan ikke høre v'et, men det skal med.",
@@ -10705,6 +11033,14 @@
       "kilde": "Genrer / g1",
       "lavet": "2026-11-14",
       "model": "gemini-3.8-flash-lite-tts"
+    },
+    "1571c899972ab7": {
+      "figur": "fortaeller",
+      "tekst": "Skuffen hviskede og knirkede og lyden kom nærmere.",
+      "fil": "1571c899972ab7.ogg",
+      "kilde": "Og-ormen / og-1c.0-1",
+      "lavet": "2026-12-17",
+      "model": "gemini-3.8-flash-tts"
     },
     "15783b44779169": {
       "figur": "fortaeller",
@@ -10920,6 +11256,14 @@
       "lavet": "2026-11-19",
       "model": "gemini-3.8-flash-tts"
     },
+    "15dea78fe14492": {
+      "figur": "aeseloere",
+      "tekst": "Låsen sidder fast. Se, hvilke hjul der ikke passer, og tæl igen.",
+      "fil": "15dea78fe14492.ogg",
+      "kilde": "Beskeder / rum.forkert",
+      "lavet": "2026-12-17",
+      "model": "gemini-3.8-flash-tts"
+    },
     "15e16010fa3069": {
       "figur": "aeseloere",
       "tekst": "den sov. passer ikke helt. Læs sætningen igen, og se på reglen.",
@@ -11128,6 +11472,14 @@
       "kilde": "Kampsvar / tvivl.f02",
       "lavet": "2026-11-19",
       "model": "gemini-3.8-flash-lite-tts"
+    },
+    "16547c9d767be4": {
+      "figur": "fortaeller",
+      "tekst": "Gå hen til Klattens skilt, og klip Og-ormen i korte sætninger.",
+      "fil": "16547c9d767be4.ogg",
+      "kilde": "Kapitel 1 / k1-ogorm.opgavetekst",
+      "lavet": "2026-12-17",
+      "model": "gemini-3.8-flash-tts"
     },
     "165fe07d5180ad": {
       "figur": "aeseloere",
@@ -11574,12 +11926,36 @@
       "lavet": "2026-11-27",
       "model": "gemini-3.8-flash-tts"
     },
+    "171d70a62c3f76": {
+      "figur": "aeseloere",
+      "tekst": "Eksempel: \"Er det nok?\" slutter med et spørgsmålstegn. Det tæller som ét.",
+      "fil": "171d70a62c3f76.ogg",
+      "kilde": "Kapitel 2 / k2-rum.laas.eksempel",
+      "lavet": "2026-12-17",
+      "model": "gemini-3.8-flash-tts"
+    },
     "1722e425dd1a37": {
       "figur": "klatten",
       "tekst": "Den Frygtelige er her også. Selvfølgelig. Hvem skulle ellers lave klatter?",
       "fil": "1722e425dd1a37.ogg",
       "kilde": "Kapitel 8 / k8-ankomst.8",
       "lavet": "2026-11-11"
+    },
+    "17257f989b303f": {
+      "figur": "fortaeller",
+      "tekst": "Du glatter sedlen ud. Den er skrevet med store, klodsede bogstaver og fuld af blækklatter. Du lægger den i tasken.",
+      "fil": "17257f989b303f.ogg",
+      "kilde": "Kapitel 2 / k2-rum.seddel",
+      "lavet": "2026-12-17",
+      "model": "gemini-3.8-flash-tts"
+    },
+    "1729bf2553b9c2": {
+      "figur": "fortaeller",
+      "tekst": "Det blev mørkt og koldt i skoven og træerne begyndte at hviske",
+      "fil": "1729bf2553b9c2.ogg",
+      "kilde": "Og-ormen / og-4b.0-1",
+      "lavet": "2026-12-17",
+      "model": "gemini-3.8-flash-tts"
     },
     "172a8dbe2b7e5c": {
       "figur": "aeseloere",
@@ -12990,6 +13366,14 @@
       "lavet": "2026-11-17",
       "model": "gemini-3.8-flash-tts"
     },
+    "19ebfb5bb73d4b": {
+      "figur": "aeseloere",
+      "tekst": "Se på stykket: \"Kappen med.\" Det kan ikke stå alene. Lim ormen sammen dér.",
+      "fil": "19ebfb5bb73d4b.ogg",
+      "kilde": "Og-ormen / og-2c.alene",
+      "lavet": "2026-12-17",
+      "model": "gemini-3.8-flash-tts"
+    },
     "19ecd28455c494": {
       "figur": "aeseloere",
       "tekst": "Ja. Det staves Hvorfor.",
@@ -13119,6 +13503,14 @@
       "kilde": "Historiebroen / bro-raeven.problem",
       "lavet": "2026-11-05"
     },
+    "1a25e8384175ef": {
+      "figur": "fortaeller",
+      "tekst": "Klatten snublede over en rod og hatten fløj af hans hoved og den landede i mudder og vand.",
+      "fil": "1a25e8384175ef.ogg",
+      "kilde": "Og-ormen / og-2b.0-2",
+      "lavet": "2026-12-17",
+      "model": "gemini-3.8-flash-tts"
+    },
     "1a2896ca367ca1": {
       "figur": "aeseloere",
       "tekst": "Vi skal finde ud af, hvem det er, og stoppe det. Og skuffen kaldte på dig. Det gør den ikke uden grund.",
@@ -13246,6 +13638,14 @@
       "fil": "1a65ff866d02d1.ogg",
       "kilde": "Kapitel 1 / k1-klatten.4",
       "lavet": "2026-10-31"
+    },
+    "1a66bc036038a2": {
+      "figur": "fortaeller",
+      "tekst": "Hilsen K",
+      "fil": "1a66bc036038a2.ogg",
+      "kilde": "Kapitel 2 / k2-rum.seddel.8",
+      "lavet": "2026-12-17",
+      "model": "gemini-3.8-flash-tts"
     },
     "1a672f2feb9995": {
       "figur": "fortaeller",
@@ -13530,6 +13930,14 @@
       "kilde": "Opgaver / hviske.instruks.vaelg",
       "lavet": "2026-11-04"
     },
+    "1af2884a276ec3": {
+      "figur": "aeseloere",
+      "tekst": "Regel: Klip, når der står en hel sætning på begge sider af \"og\". En hel sætning kan stå alene.",
+      "fil": "1af2884a276ec3.ogg",
+      "kilde": "Beskeder / regel",
+      "lavet": "2026-12-17",
+      "model": "gemini-3.8-flash-tts"
+    },
     "1af654d0b108bb": {
       "figur": "fortaeller",
       "tekst": "Klap ordet krokodille. Hvor mange stavelser har det?",
@@ -13615,6 +14023,14 @@
       "lavet": "2026-11-18",
       "model": "gemini-3.8-flash-lite-tts"
     },
+    "1b2ec1b47cbe59": {
+      "figur": "aeseloere",
+      "tekst": "Se på stykket: \"Hvidt over dalen.\" Det kan ikke stå alene. Lim ormen sammen dér.",
+      "fil": "1b2ec1b47cbe59.ogg",
+      "kilde": "Og-ormen / og-3b.alene",
+      "lavet": "2026-12-17",
+      "model": "gemini-3.8-flash-tts"
+    },
     "1b301927939651": {
       "figur": "fortaeller",
       "tekst": "Stummingen giver slip på bogstaverne og bliver helt stille.",
@@ -13668,6 +14084,14 @@
       "kilde": "Beskeder / genre.eksempel.sf",
       "lavet": "2026-11-14",
       "model": "gemini-3.8-flash-lite-tts"
+    },
+    "1b4635884df316": {
+      "figur": "fortaeller",
+      "tekst": "Find de fire ting på listen. Så kan du åbne typeskabet.",
+      "fil": "1b4635884df316.ogg",
+      "kilde": "Kapitel 2 / k2-rum.opgavetekst",
+      "lavet": "2026-12-17",
+      "model": "gemini-3.8-flash-tts"
     },
     "1b4dae82a2412b": {
       "figur": "aeseloere",
@@ -14084,12 +14508,28 @@
       "lavet": "2026-11-14",
       "model": "gemini-3.8-flash-tts"
     },
+    "1c1b1d64efe8f9": {
+      "figur": "fortaeller",
+      "tekst": "Typeskabet har tre tomme huller og en lås med tre tal-hjul. Der mangler noget, før du kan prøve låsen. Led i rummet.",
+      "fil": "1c1b1d64efe8f9.ogg",
+      "kilde": "Kapitel 2 / k2-rum.laas.mangler",
+      "lavet": "2026-12-17",
+      "model": "gemini-3.8-flash-tts"
+    },
     "1c1b7c6e41c71b": {
       "figur": "aeseloere",
       "tekst": "Planke 4 står forkert. Hvordan løser hovedpersonen selv problemet?",
       "fil": "1c1b7c6e41c71b.ogg",
       "kilde": "Beskeder / bro.fejl.placering.4.loesning",
       "lavet": "2026-11-05"
+    },
+    "1c1f3bc563e0db": {
+      "figur": "fortaeller",
+      "tekst": "Det blev mørkt og koldt i skoven og træerne begyndte at hviske og Æseløre krøb ind under din jakke og han rystede som et blad.",
+      "fil": "1c1f3bc563e0db.ogg",
+      "kilde": "Og-ormen / og-4b.0-3",
+      "lavet": "2026-12-17",
+      "model": "gemini-3.8-flash-tts"
     },
     "1c1ff62f998141": {
       "figur": "klatten",
@@ -14318,6 +14758,14 @@
       "lavet": "2026-11-17",
       "model": "gemini-3.8-flash-lite-tts"
     },
+    "1c9bb4adc62b2d": {
+      "figur": "fortaeller",
+      "tekst": "blade og kviste knasede under vores fødder",
+      "fil": "1c9bb4adc62b2d.ogg",
+      "kilde": "Og-ormen / og-2a.1-1",
+      "lavet": "2026-12-17",
+      "model": "gemini-3.8-flash-tts"
+    },
     "1c9ca19c0866d3": {
       "figur": "ufaerdige",
       "tekst": "Jeg kan give jer en slutning. Hver af jer. Alt, I skal gøre, er at gå med mig.",
@@ -14486,12 +14934,28 @@
       "lavet": "2026-11-19",
       "model": "gemini-3.8-flash-tts"
     },
+    "1cfaba4e504a27": {
+      "figur": "fortaeller",
+      "tekst": "Det blev mørkt og koldt i skoven og træerne begyndte at hviske og Æseløre krøb ind under din jakke",
+      "fil": "1cfaba4e504a27.ogg",
+      "kilde": "Og-ormen / og-4b.0-2",
+      "lavet": "2026-12-17",
+      "model": "gemini-3.8-flash-tts"
+    },
     "1d0046aa204e8c": {
       "figur": "holm",
       "tekst": "Tag min logbog med. Måske får du brug for den.",
       "fil": "1d0046aa204e8c.ogg",
       "kilde": "Kapitel 1 / k1-holm-2.3",
       "lavet": "2026-11-01"
+    },
+    "1d06dba37a550e": {
+      "figur": "fortaeller",
+      "tekst": "Gå hen til porten, og klip Portvagtens og-orme i korte sætninger.",
+      "fil": "1d06dba37a550e.ogg",
+      "kilde": "Kapitel 2 / k2-ogorm.opgavetekst",
+      "lavet": "2026-12-17",
+      "model": "gemini-3.8-flash-tts"
     },
     "1d0912169426c5": {
       "figur": "fortaeller",
@@ -14592,6 +15056,14 @@
       "fil": "1d417cff4d2ad5.ogg",
       "kilde": "Kapitel 2 / k2-brev.opgavetekst",
       "lavet": "2026-11-03"
+    },
+    "1d47ecff7740c9": {
+      "figur": "fortaeller",
+      "tekst": "Find de fire ting på listen. Så kan du åbne kartoteksskabet.",
+      "fil": "1d47ecff7740c9.ogg",
+      "kilde": "Kapitel 5 / k5-rum.opgavetekst",
+      "lavet": "2026-12-17",
+      "model": "gemini-3.8-flash-tts"
     },
     "1d49e3b0e1868f": {
       "figur": "fortaeller",
@@ -14702,6 +15174,14 @@
       "fil": "1d74103700bcdc.ogg",
       "kilde": "Titelkort / kapitel 5",
       "lavet": "2026-11-13"
+    },
+    "1d7b53ff6d57d8": {
+      "figur": "fortaeller",
+      "tekst": "Kære chef",
+      "fil": "1d7b53ff6d57d8.ogg",
+      "kilde": "Kapitel 2 / k2-rum.seddel.1",
+      "lavet": "2026-12-17",
+      "model": "gemini-3.8-flash-tts"
     },
     "1d7c0631b28f17": {
       "figur": "fortaeller",
@@ -15165,6 +15645,14 @@
       "lavet": "2026-11-17",
       "model": "gemini-3.8-flash-tts"
     },
+    "1e544408e51682": {
+      "figur": "aeseloere",
+      "tekst": "Se på stykket: \"Ost.\" Det kan ikke stå alene. Lim ormen sammen dér.",
+      "fil": "1e544408e51682.ogg",
+      "kilde": "Og-ormen / og-4a.alene",
+      "lavet": "2026-12-17",
+      "model": "gemini-3.8-flash-tts"
+    },
     "1e5521813e1bfd": {
       "figur": "fortaeller",
       "tekst": "Hvilket ord rimer på sne?",
@@ -15223,6 +15711,14 @@
       "fil": "1e60c685902f20.ogg",
       "kilde": "Svar / synonym.beroemt.spoergsmaal",
       "lavet": "2026-11-15",
+      "model": "gemini-3.8-flash-tts"
+    },
+    "1e654e25ea85c5": {
+      "figur": "fortaeller",
+      "tekst": "Det er en gammel seddel med Fru Fodnotes lille, pæne skrift. Du lægger den i tasken.",
+      "fil": "1e654e25ea85c5.ogg",
+      "kilde": "Kapitel 5 / k5-rum.seddel",
+      "lavet": "2026-12-17",
       "model": "gemini-3.8-flash-tts"
     },
     "1e67cd8aa98df8": {
@@ -15804,6 +16300,14 @@
       "lavet": "2026-11-14",
       "model": "gemini-3.8-flash-lite-tts"
     },
+    "1f6bb59dd1137e": {
+      "figur": "fortaeller",
+      "tekst": "Du har fundet det hele. Gå hen til typeskabet, og åbn låsen.",
+      "fil": "1f6bb59dd1137e.ogg",
+      "kilde": "Kapitel 2 / k2-rum.laas.klar",
+      "lavet": "2026-12-17",
+      "model": "gemini-3.8-flash-tts"
+    },
     "1f6bb786f3ccb0": {
       "figur": "aeseloere",
       "tekst": "Ja. igel rimer ikke på is. Slutningen lyder anderledes.",
@@ -16169,5 +16673,5 @@
   },
   "model": "gemini-3.8-flash-tts",
   "i_alt": 2197,
-  "mangler": 63
+  "mangler": 0
 }
